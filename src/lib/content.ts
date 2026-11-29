@@ -1,0 +1,821 @@
+export type Lang = "es" | "en";
+
+export type L = Record<Lang, string>;
+
+export const profile = {
+  name: "Roque J. Rivas",
+  handle: "rockyet12",
+  role: {
+    es: "Desarrollador Full Stack · Docente",
+    en: "Full Stack Developer · Teacher",
+  } satisfies L,
+  location: {
+    es: "Buenos Aires, Argentina · Remoto",
+    en: "Buenos Aires, Argentina · Remote",
+  } satisfies L,
+  email: "junior.rivaset12d1@gmail.com",
+  phone: "(54) 11 3793-1152",
+  phoneHref: "+541137931152",
+  github: "https://github.com/rockyet12",
+  githubHandle: "github.com/rockyet12",
+  linkedin: "",
+  instagram: "",
+};
+
+export type SocialLink = {
+  key: "github" | "linkedin" | "instagram";
+  label: string;
+  href: string;
+  handle?: string;
+};
+
+const allSocials: SocialLink[] = [
+  { key: "github", label: "GitHub", href: profile.github, handle: "rockyet12" },
+  { key: "linkedin", label: "LinkedIn", href: profile.linkedin },
+  { key: "instagram", label: "Instagram", href: profile.instagram },
+];
+
+export const socials: SocialLink[] = allSocials.filter((s) => Boolean(s.href));
+
+export const nav = {
+  about: { es: "Sobre mí", en: "About" } as L,
+  work: { es: "Proyectos", en: "Work" } as L,
+  stack: { es: "Stack", en: "Stack" } as L,
+  lab: { es: "Código", en: "Code" } as L,
+  teaching: { es: "Docencia", en: "Teaching" } as L,
+  contact: { es: "Contacto", en: "Contact" } as L,
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  tagline: L;
+  summary: L;
+  status: L;
+  statusTone: "active" | "done" | "learning";
+  stack: string[];
+  highlights: L[];
+  metrics?: { value: string; label: L }[];
+  repo?: string;
+  demo?: string;
+  private?: boolean;
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "gius-crew",
+    name: "Giu's Crew",
+    tagline: {
+      es: "Plataforma de pedidos para una hamburguesería, con lógica de negocio bien modelada.",
+      en: "Ordering platform for a burger shop, with well-modelled business logic.",
+    },
+    summary: {
+      es: "Backend en .NET 10 organizado con Clean Architecture y DDD. El dominio modela pedidos, pagos, reembolsos, comprobantes y un programa de puntos con invariantes propias. Cada regla se cubre con pruebas antes de avanzar a la siguiente etapa.",
+      en: "A .NET 10 backend built with Clean Architecture and DDD. The domain models orders, payments, refunds, receipts and a loyalty program with its own invariants. Every rule is covered by tests before moving to the next stage.",
+    },
+    status: {
+      es: "Dominio y Aplicación completos · 277 tests en verde",
+      en: "Domain & Application complete · 277 tests green",
+    },
+    statusTone: "active",
+    stack: [".NET 10", "C#", "Clean Architecture", "DDD", "xUnit", "Moq", "PostgreSQL"],
+    highlights: [
+      {
+        es: "14 entidades de dominio con validaciones encapsuladas e invariantes protegidas.",
+        en: "14 domain entities with encapsulated validation and protected invariants.",
+      },
+      {
+        es: "277 pruebas automatizadas: 215 de dominio y 62 de aplicación, todas en verde.",
+        en: "277 automated tests: 215 for the domain and 62 for the application layer, all green.",
+      },
+      {
+        es: "Patrón Result para modelar errores sin usar excepciones como flujo de control.",
+        en: "Result pattern to model errors without using exceptions as control flow.",
+      },
+      {
+        es: "Un handler por caso de uso y contratos de persistencia desacoplados de la infraestructura.",
+        en: "One handler per use case and persistence contracts decoupled from infrastructure.",
+      },
+      {
+        es: "Ciclo de vida de pagos separado del estado del pedido, con historial de transiciones.",
+        en: "Payment lifecycle kept separate from order state, with a full transition history.",
+      },
+    ],
+    metrics: [
+      { value: "14", label: { es: "entidades", en: "entities" } },
+      { value: "277", label: { es: "tests", en: "tests" } },
+      { value: "71", label: { es: "commits", en: "commits" } },
+    ],
+    repo: "https://github.com/rockyet12/Burguer-GIU",
+    featured: true,
+  },
+  {
+    slug: "gunter-bar",
+    name: "Gunter Bar",
+    tagline: {
+      es: "Sistema de gestión para un bar: catálogo, carrito, pedidos y panel de vendedor.",
+      en: "Bar management system: catalog, cart, orders and a seller dashboard.",
+    },
+    summary: {
+      es: "Aplicación full-stack con API en .NET 9 y dos frontends en React 19 + TypeScript: uno para clientes y otro para vendedores. La API sigue Clean Architecture con un patrón de casos de uso, autenticación JWT con refresh tokens, validación con FluentValidation y persistencia en MySQL. Incluye health checks y métricas con Prometheus, y todo se levanta con Docker Compose.",
+      en: "Full-stack application with a .NET 9 API and two React 19 + TypeScript frontends: one for customers and one for sellers. The API follows Clean Architecture with a use-case pattern, JWT authentication with refresh tokens, FluentValidation and MySQL persistence. It includes health checks and Prometheus metrics, and everything runs with Docker Compose.",
+    },
+    status: { es: "Funcional · en pulido", en: "Working · being polished" },
+    statusTone: "active",
+    stack: [".NET 9", "ASP.NET Core", "Casos de uso", "EF Core", "MySQL", "JWT", "React 19", "TypeScript", "Vite", "Docker"],
+    highlights: [
+      {
+        es: "API en cuatro capas (Domain, Application, Infrastructure, Presentation) con 7 controladores.",
+        en: "Four-layer API (Domain, Application, Infrastructure, Presentation) with 7 controllers.",
+      },
+      {
+        es: "Autenticación JWT con refresh tokens, validación con FluentValidation y manejo de errores centralizado.",
+        en: "JWT authentication with refresh tokens, FluentValidation and centralized error handling.",
+      },
+      {
+        es: "Dos aplicaciones React 19 independientes según el rol del usuario, sobre la misma API.",
+        en: "Two independent React 19 apps by user role, both consuming the same API.",
+      },
+      {
+        es: "Health checks y métricas de Prometheus para pedidos, latencia y errores.",
+        en: "Health checks and Prometheus metrics for orders, latency and errors.",
+      },
+      {
+        es: "Docker Compose con MySQL, API y ambos frontends listos para levantar con un comando.",
+        en: "Docker Compose with MySQL, the API and both frontends running with a single command.",
+      },
+    ],
+    metrics: [
+      { value: "14k", label: { es: "líneas C#", en: "C# lines" } },
+      { value: "7", label: { es: "controladores", en: "controllers" } },
+      { value: "2", label: { es: "frontends", en: "frontends" } },
+    ],
+    repo: "https://github.com/rockyet12/Gunter-Bar",
+    featured: true,
+  },
+  {
+    slug: "blazor-jwt",
+    name: "BlazorJwtDemo",
+    tagline: {
+      es: "Autenticación JWT completa en .NET 10 con Blazor y panel de administración.",
+      en: "Complete JWT authentication on .NET 10 with Blazor and an admin panel.",
+    },
+    summary: {
+      es: "Demo full-stack que implementa el ciclo de vida completo de los tokens: access token de 15 minutos, refresh de 7 días con rotación y detección de reutilización, hash SHA-256 en base de datos y bloqueo de cuentas. Incluye API con Minimal APIs, interfaz Blazor y panel de administración por roles.",
+      en: "Full-stack demo implementing the full token lifecycle: 15-minute access tokens, 7-day refresh tokens with rotation and reuse detection, SHA-256 hashing in the database and account lockout. It ships an API built with Minimal APIs, a Blazor UI and a role-based admin panel.",
+    },
+    status: { es: "Completo · código a pedido", en: "Complete · code on request" },
+    statusTone: "done",
+    stack: [".NET 10", "Blazor", "Minimal APIs", "Identity", "JWT", "EF Core", "SQLite", "Scalar", "xUnit"],
+    highlights: [
+      {
+        es: "Rotación de refresh tokens con detección de reutilización.",
+        en: "Refresh token rotation with reuse detection.",
+      },
+      {
+        es: "Bloqueo de cuenta tras 5 intentos fallidos y rate limiting por IP.",
+        en: "Account lockout after 5 failed attempts and per-IP rate limiting.",
+      },
+      {
+        es: "Panel de administración con métricas, búsqueda paginada y gestión de roles.",
+        en: "Admin panel with metrics, paginated search and role management.",
+      },
+      {
+        es: "Rate limiting por IP con ventana fija para proteger login y registro.",
+        en: "Per-IP fixed-window rate limiting protecting login and registration.",
+      },
+      {
+        es: "Documentación interactiva de la API con OpenAPI y Scalar.",
+        en: "Interactive API documentation with OpenAPI and Scalar.",
+      },
+    ],
+    private: true,
+    featured: true,
+  },
+  {
+    slug: "agua-vida",
+    name: "AguaVida",
+    tagline: {
+      es: "Reporte ciudadano de problemas de agua con mapa, fotos y geolocalización.",
+      en: "Citizen reporting of water issues with a map, photos and geolocation.",
+    },
+    summary: {
+      es: "Aplicación web para reportar fugas y problemas de suministro. Backend en Node.js con Firebase (Auth y Firestore), frontend en HTML, CSS y JavaScript con Bootstrap, y un mapa interactivo con Leaflet y OpenStreetMap. Incluye subida de hasta cinco fotos por reporte y una API REST documentada.",
+      en: "Web app to report leaks and supply problems. Node.js backend with Firebase (Auth and Firestore), an HTML/CSS/JavaScript frontend with Bootstrap, and an interactive map built on Leaflet and OpenStreetMap. It supports up to five photos per report and a documented REST API.",
+    },
+    status: { es: "Desplegado y operativo", en: "Deployed and running" },
+    statusTone: "done",
+    stack: ["Node.js", "Express", "Firebase Auth", "Firestore", "Leaflet", "Bootstrap", "JavaScript"],
+    highlights: [
+      {
+        es: "Autenticación con Firebase Auth y persistencia en Firestore.",
+        en: "Authentication with Firebase Auth and Firestore persistence.",
+      },
+      {
+        es: "Mapa interactivo y geolocalización de cada reporte.",
+        en: "Interactive map and geolocation for every report.",
+      },
+      {
+        es: "Subida de imágenes con validación de tamaño y tipo.",
+        en: "Image uploads with size and type validation.",
+      },
+      {
+        es: "API REST con más de 12 endpoints documentados y probados.",
+        en: "REST API with 12+ documented and tested endpoints.",
+      },
+    ],
+    repo: "https://github.com/rockyet12/AguaVida-",
+    demo: "https://aguavida.vercel.app",
+    featured: true,
+  },
+  {
+    slug: "cocina",
+    name: "Cocina",
+    tagline: {
+      es: "API de recetas con REST y GraphQL sobre Clean Architecture.",
+      en: "Recipe API with REST and GraphQL on top of Clean Architecture.",
+    },
+    summary: {
+      es: "Proyecto pensado para enseñar cómo se estructura una solución .NET en capas: dominio, aplicación con validadores y DTOs, infraestructura con EF Core y MySQL, y presentación MVC. Expone los mismos datos por REST y por GraphQL con HotChocolate.",
+      en: "A project built to teach how a layered .NET solution is structured: domain, application with validators and DTOs, infrastructure with EF Core and MySQL, and an MVC presentation layer. The same data is exposed through REST and GraphQL with HotChocolate.",
+    },
+    status: { es: "Completo · material de clase", en: "Complete · class material" },
+    statusTone: "done",
+    stack: [".NET", "ASP.NET Core MVC", "HotChocolate", "GraphQL", "EF Core", "MySQL"],
+    highlights: [
+      {
+        es: "Cinco proyectos separados por responsabilidad.",
+        en: "Five projects split by responsibility.",
+      },
+      {
+        es: "REST y GraphQL (queries y mutations) sobre el mismo dominio.",
+        en: "REST and GraphQL (queries and mutations) over the same domain.",
+      },
+      {
+        es: "EF Core con MySQL y validadores en la capa de aplicación.",
+        en: "EF Core with MySQL and validators in the application layer.",
+      },
+    ],
+    private: true,
+    featured: true,
+  },
+  {
+    slug: "vuelos-tsukuyomi",
+    name: "Vuelos Tsukuyomi",
+    tagline: {
+      es: "E-commerce de viajes full-stack con roles y panel de ventas.",
+      en: "Full-stack travel e-commerce with roles and a sales dashboard.",
+    },
+    summary: {
+      es: "Aplicación completa con backend en ASP.NET Core y frontend en React. Tres roles con permisos distintos —cliente, vendedor y gerente—, autenticación JWT con contraseñas hasheadas, carrito de compras y un reporte de ventas para el gerente.",
+      en: "Full application with an ASP.NET Core backend and a React frontend. Three roles with distinct permissions — customer, seller and manager —, JWT authentication with hashed passwords, a shopping cart and a sales report for managers.",
+    },
+    status: { es: "Funcional · proyecto académico", en: "Working · academic project" },
+    statusTone: "done",
+    stack: ["ASP.NET Core", "C#", "EF Core", "JWT", "React", "JavaScript"],
+    highlights: [
+      {
+        es: "Autorización por roles validada en el backend, no solo en la interfaz.",
+        en: "Role-based authorization enforced in the backend, not just the UI.",
+      },
+      {
+        es: "Carrito de compras con alta, baja y modificación de ítems.",
+        en: "Shopping cart with add, remove and update operations.",
+      },
+      {
+        es: "Panel de reportes de ventas para el rol gerente.",
+        en: "Sales reporting dashboard for the manager role.",
+      },
+    ],
+    repo: "https://github.com/rockyet12/Vuelos-Tsukuyomi",
+    featured: true,
+  },
+];
+
+export type OtherProject = {
+  name: string;
+  description: L;
+  stack: string[];
+  repo?: string;
+  demo?: string;
+};
+
+export const otherProjects: OtherProject[] = [
+  {
+    name: "Tienda don Pedro",
+    description: {
+      es: "API CRUD de productos con REST, Swagger y GraphQL (HotChocolate) sobre EF Core y MySQL. Proyecto guía para POO.",
+      en: "Product CRUD API with REST, Swagger and GraphQL (HotChocolate) on EF Core and MySQL. A guide project for OOP classes.",
+    },
+    stack: ["ASP.NET Core", "REST", "GraphQL", "Swagger", "EF Core"],
+    repo: "https://github.com/rockyet12/Tienda-don-Pedro",
+  },
+  {
+    name: "Vida Agua",
+    description: {
+      es: "Formulario web en Next.js 16, TypeScript y Tailwind para reportar problemas de cañerías. Desplegado en Vercel.",
+      en: "Web form built with Next.js 16, TypeScript and Tailwind to report pipe problems. Deployed on Vercel.",
+    },
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    repo: "https://github.com/rockyet12/Vida-agua",
+    demo: "https://vida-agua.vercel.app",
+  },
+  {
+    name: "Inventario",
+    description: {
+      es: "API de inventario organizada en capas (Domain, Application, Infrastructure) para practicar separación de responsabilidades.",
+      en: "Inventory API organized in layers (Domain, Application, Infrastructure) to practice separation of concerns.",
+    },
+    stack: [".NET", "C#", "Clean Architecture"],
+  },
+  {
+    name: "css-animation",
+    description: {
+      es: "Experimentos de animaciones con CSS puro, sin librerías.",
+      en: "Experiments with pure CSS animations, no libraries.",
+    },
+    stack: ["CSS", "HTML"],
+    repo: "https://github.com/rockyet12/css-animation",
+    demo: "https://css-animation-nine-nu.vercel.app",
+  },
+  {
+    name: "BD-cine",
+    description: {
+      es: "Primer proyecto de base de datos relacional con C#, de mis inicios en 2023.",
+      en: "My first relational database project with C#, from 2023.",
+    },
+    stack: ["C#", "SQL"],
+    repo: "https://github.com/rockyet12/BD-cine",
+  },
+];
+
+export type SkillGroup = {
+  title: L;
+  icon: string;
+  items: string[];
+  note: L;
+  learning?: boolean;
+};
+
+export const skills: SkillGroup[] = [
+  {
+    title: { es: "Backend", en: "Backend" },
+    icon: "server",
+    items: [
+      "C#",
+      ".NET 9 / 10",
+      "ASP.NET Core",
+      "Minimal APIs",
+      "Controllers",
+      "EF Core",
+      "LINQ",
+      "GraphQL",
+      "REST",
+      "JWT",
+      "Identity",
+      "Rate limiting",
+    ],
+    note: {
+      es: "APIs en capas, autenticación con tokens, autorización por roles y acceso a datos con EF Core.",
+      en: "Layered APIs, token authentication, role-based authorization and data access with EF Core.",
+    },
+  },
+  {
+    title: { es: "Frontend", en: "Frontend" },
+    icon: "browser",
+    items: [
+      "React 19",
+      "Next.js 16",
+      "TypeScript",
+      "JavaScript",
+      "React Router",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "React Hook Form",
+      "Axios",
+      "Lucide",
+      "Blazor",
+    ],
+    note: {
+      es: "Interfaces con React y Next.js, formularios validados y animaciones; más Blazor en el ecosistema .NET.",
+      en: "Interfaces with React and Next.js, validated forms and animations; plus Blazor in the .NET ecosystem.",
+    },
+  },
+  {
+    title: { es: "Arquitectura y pruebas", en: "Architecture & testing" },
+    icon: "layers",
+    items: [
+      "Clean Architecture",
+      "DDD",
+      "SOLID",
+      "Repository",
+      "Unit of Work",
+      "Result pattern",
+      "Casos de uso",
+      "xUnit",
+      "Moq",
+      "FluentAssertions",
+    ],
+    note: {
+      es: "Separación por capas, agregados con invariantes y 277 tests automatizados en el proyecto principal.",
+      en: "Layered separation, aggregates with invariants and 277 automated tests on the main project.",
+    },
+  },
+  {
+    title: { es: "Datos", en: "Data" },
+    icon: "database",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "SQLite",
+      "EF Core Migrations",
+      "Fluent API",
+      "Npgsql",
+      "Pomelo",
+      "SQL",
+    ],
+    note: {
+      es: "Modelado relacional, configuraciones con Fluent API, migraciones y consultas traducidas por EF Core.",
+      en: "Relational modelling, Fluent API configuration, migrations and EF Core-translated queries.",
+    },
+  },
+  {
+    title: { es: "IA y LLMs", en: "AI & LLMs" },
+    icon: "spark",
+    items: [
+      "OpenAI API",
+      "Anthropic Claude",
+      "Prompt engineering",
+      "RAG",
+      "Embeddings",
+      "Ollama",
+      "MCP",
+      "Agentes de código",
+    ],
+    note: {
+      es: "Formación AI-Native en Generación T y uso diario de LLMs para programar, revisar y documentar.",
+      en: "AI-Native training at Generación T and daily use of LLMs to code, review and document.",
+    },
+    learning: true,
+  },
+  {
+    title: { es: "Infraestructura y herramientas", en: "Infrastructure & tooling" },
+    icon: "terminal",
+    items: [
+      "Docker",
+      "Docker Compose",
+      "Git",
+      "GitHub",
+      "Linux",
+      "Vercel",
+      "Swagger / OpenAPI",
+      "Scalar",
+      "Health checks",
+      "Prometheus",
+      "Serilog",
+      "FluentValidation",
+      "Redis",
+    ],
+    note: {
+      es: "Contenedores, documentación de API, validación y observabilidad con métricas y health checks.",
+      en: "Containers, API documentation, validation and observability with metrics and health checks.",
+    },
+  },
+];
+
+export const teaching = {
+  role: {
+    es: "Docente de Laboratorio de POO y Redes",
+    en: "Teacher of OOP Lab and Networking",
+  },
+  place: {
+    es: "Escuela Técnica N.° 12 D.E. 1.° · Buenos Aires",
+    en: "Technical School No. 12 · Buenos Aires",
+  },
+  intro: {
+    es: "Enseñar me obliga a entender de verdad. Explicar Clean Architecture, JWT o el modelo TCP/IP a alguien que recién empieza es la mejor forma de consolidar lo que aprendo programando.",
+    en: "Teaching forces me to truly understand. Explaining Clean Architecture, JWT or the TCP/IP model to someone just starting out is the best way to consolidate what I learn by building.",
+  },
+  stats: [
+    { value: "126", label: { es: "materiales en PDF", en: "PDF materials" } },
+    { value: "20", label: { es: "clases de POO", en: "OOP classes" } },
+    { value: "9", label: { es: "módulos de Redes", en: "network modules" } },
+  ],
+  blocks: [
+    {
+      title: { es: "Programación Orientada a Objetos", en: "Object-Oriented Programming" },
+      body: {
+        es: "Programa completo con 10 clases teóricas y 10 prácticas, más una serie de materiales explicativos sobre APIs, REST, SQL, EF Core, Swagger y CRUD. Cada tema termina en un proyecto que se ejecuta.",
+        en: "A full syllabus with 10 theory and 10 practice classes, plus a series of explainers on APIs, REST, SQL, EF Core, Swagger and CRUD. Every topic ends in a project students actually run.",
+      },
+      tags: ["C#", ".NET", "APIs", "EF Core", "SQL"],
+    },
+    {
+      title: { es: "Redes", en: "Networking" },
+      body: {
+        es: "Trayecto con Cisco Packet Tracer y Wireshark: topologías, direccionamiento IP, interconexión con routers, análisis de tráfico y seguridad con ACL y port security. Cierra con un trabajo práctico final con ejemplo resuelto.",
+        en: "A track using Cisco Packet Tracer and Wireshark: topologies, IP addressing, router interconnection, traffic analysis and security with ACLs and port security. It closes with a final assignment including a solved example.",
+      },
+      tags: ["Packet Tracer", "Wireshark", "TCP/IP", "ACL", "Seguridad"],
+    },
+    {
+      title: { es: "Material propio", en: "Original materials" },
+      body: {
+        es: "Escribí más de 120 documentos de clase, con enunciados, ejemplos resueltos y criterios de corrección, para que los alumnos puedan estudiar sin depender de apuntes externos.",
+        en: "I wrote more than 120 class documents, with assignments, solved examples and grading criteria, so students can study without relying on external notes.",
+      },
+      tags: ["Documentación", "Didáctica", "Evaluación"],
+    },
+  ],
+};
+
+export type Experience = {
+  role: L;
+  org: L;
+  period: L;
+  current?: boolean;
+  bullets: L[];
+  kind: "dev" | "tech" | "service" | "teaching";
+};
+
+export const experience: Experience[] = [
+  {
+    role: { es: "Desarrollador Full Stack", en: "Full Stack Developer" },
+    org: { es: "Proyectos personales", en: "Personal projects" },
+    period: { es: "2023 — Actualidad", en: "2023 — Present" },
+    current: true,
+    kind: "dev",
+    bullets: [
+      {
+        es: "Desarrollo de aplicaciones web full stack con .NET (ASP.NET Core / Web API) y React + TypeScript.",
+        en: "Full stack web application development with .NET (ASP.NET Core / Web API) and React + TypeScript.",
+      },
+      {
+        es: "Implementación de Clean Architecture, principios SOLID y código limpio.",
+        en: "Clean Architecture, SOLID principles and clean code.",
+      },
+      {
+        es: "Diseño y documentación de APIs REST con Swagger / OpenAPI.",
+        en: "REST API design and documentation with Swagger / OpenAPI.",
+      },
+      {
+        es: "Modelado y optimización de consultas en PostgreSQL y MySQL.",
+        en: "Data modelling and query optimisation on PostgreSQL and MySQL.",
+      },
+      {
+        es: "Testing manual (funcional, regresión e integración) y validación de endpoints.",
+        en: "Manual testing (functional, regression and integration) plus endpoint validation.",
+      },
+    ],
+  },
+  {
+    role: {
+      es: "Docente — Laboratorio de POO y Redes",
+      en: "Teacher — OOP Lab & Networking",
+    },
+    org: {
+      es: "Escuela Técnica N.° 12 D.E. 1.° · Buenos Aires",
+      en: "Technical School No. 12 · Buenos Aires",
+    },
+    period: { es: "Actualidad", en: "Present" },
+    current: true,
+    kind: "teaching",
+    bullets: [
+      {
+        es: "Dictado del laboratorio de Programación Orientada a Objetos con C# y .NET: clases, ejercicios y corrección de proyectos.",
+        en: "Taught the Object-Oriented Programming lab with C# and .NET: classes, exercises and project reviews.",
+      },
+      {
+        es: "Dictado de Redes con Cisco Packet Tracer y Wireshark: topologías, direccionamiento IP, routing, análisis de tráfico y seguridad con ACL.",
+        en: "Taught networking with Cisco Packet Tracer and Wireshark: topologies, IP addressing, routing, traffic analysis and ACL security.",
+      },
+      {
+        es: "Autoría de más de 120 materiales de estudio con enunciados, ejemplos resueltos y criterios de corrección.",
+        en: "Authored 120+ study materials with assignments, solved examples and grading criteria.",
+      },
+      {
+        es: "Acompañamiento de alumnos en la resolución de problemas y en la defensa de sus trabajos prácticos.",
+        en: "Supported students in problem solving and in defending their coursework.",
+      },
+    ],
+  },
+  {
+    role: { es: "Técnico Informático Freelance", en: "Freelance IT Technician" },
+    org: { es: "Trabajo independiente", en: "Self-employed" },
+    period: { es: "2020 — Actualidad", en: "2020 — Present" },
+    current: true,
+    kind: "tech",
+    bullets: [
+      {
+        es: "Diagnóstico, ensamblaje y configuración de equipos informáticos (hardware y software).",
+        en: "Diagnostics, assembly and configuration of computer equipment (hardware and software).",
+      },
+      {
+        es: "Reducción del 60% en tiempos de reparación mediante un diagnóstico eficiente.",
+        en: "Reduced repair times by 60% through efficient diagnostics.",
+      },
+      {
+        es: "Soporte técnico remoto y resolución de incidencias en Windows y Linux.",
+        en: "Remote technical support and incident resolution on Windows and Linux.",
+      },
+    ],
+  },
+];
+
+export type Education = {
+  title: L;
+  org: L;
+  period: L;
+  detail?: L;
+  link?: string;
+  status: "done" | "ongoing";
+};
+
+export const education: Education[] = [
+  {
+    title: {
+      es: "Desarrollo Full Stack (AI-Native)",
+      en: "Full Stack Development (AI-Native)",
+    },
+    org: { es: "Generación T · generaciont.org", en: "Generación T · generaciont.org" },
+    period: { es: "2025 — 2026", en: "2025 — 2026" },
+    detail: {
+      es: "Formación práctica en desarrollo full stack con enfoque en tecnologías actuales e inteligencia artificial como herramienta de desarrollo. Construcción de proyectos reales (frontend, backend y APIs).",
+      en: "Hands-on full stack training focused on current technologies and artificial intelligence as a development tool. Building real projects (frontend, backend and APIs).",
+    },
+    link: "https://generaciont.org",
+    status: "ongoing",
+  },
+  {
+    title: { es: "Técnico en Computación", en: "Computer Technician" },
+    org: {
+      es: "ET12 DEI «Libertador Gral. José de San Martín» (CABA)",
+      en: "ET12 DEI «Libertador Gral. José de San Martín» (Buenos Aires)",
+    },
+    period: { es: "2019 — 2025", en: "2019 — 2025" },
+    status: "done",
+  },
+];
+
+export const languages: { name: L; level: L }[] = [
+  { name: { es: "Español", en: "Spanish" }, level: { es: "Nativo", en: "Native" } },
+  { name: { es: "Guaraní", en: "Guaraní" }, level: { es: "Nativo", en: "Native" } },
+  {
+    name: { es: "Inglés", en: "English" },
+    level: {
+      es: "Técnico · lectura de documentación y comunicación básica",
+      en: "Technical · reads documentation, basic communication",
+    },
+  },
+];
+
+export const softSkills: L[] = [
+  { es: "Atención al detalle", en: "Attention to detail" },
+  { es: "Comunicación clara", en: "Clear communication" },
+  { es: "Responsabilidad", en: "Responsibility" },
+  { es: "Adaptabilidad", en: "Adaptability" },
+  { es: "Trabajo en equipo", en: "Teamwork" },
+  { es: "Resolución de problemas", en: "Problem solving" },
+  { es: "Orientación al cliente", en: "Customer focus" },
+];
+
+export const about = {
+  lead: {
+    es: "Soy desarrollador full stack y docente en una escuela técnica de Buenos Aires. Construyo aplicaciones con C# y .NET en el backend y React + Next.js en el frontend, y llevo cinco años trabajando con gente: dando clases, resolviendo problemas técnicos y aprendiendo oficios distintos. Me adapto rápido a cualquier puesto y me tomo en serio lo que me dan.",
+    en: "I'm a full stack developer and a teacher at a technical school in Buenos Aires. I build applications with C# and .NET on the backend and React + Next.js on the frontend, and I've spent five years working with people: teaching, solving technical problems and learning different trades. I adapt quickly to any role and take seriously whatever I'm given.",
+  },
+  body: {
+    es: "Empecé enseñando POO y redes, y seguí construyendo cada vez más: de una API CRUD a un sistema full stack con autenticación, Docker y dos frontends. Doy clases de laboratorio de POO y de Redes, y desde 2020 trabajo como técnico informático freelance — dos actividades donde aprendí a explicar con claridad, cumplir plazos y resolver problemas concretos. Hoy curso la formación AI-Native de Generación T y busco sumarme a un equipo donde pueda aportar desde el primer día, en el rol que haga falta.",
+    en: "I started out teaching OOP and networking, and kept building bigger things: from a CRUD API to a full stack system with authentication, Docker and two frontends. I teach the OOP lab and networking, and I've worked as a freelance IT technician since 2020 — two roles where I learned to explain things clearly, meet deadlines and solve concrete problems. I'm currently in Generación T's AI-Native program and looking to join a team where I can contribute from day one, in whatever role is needed.",
+  },
+  values: [
+    {
+      title: { es: "Aprendo rápido", en: "I learn fast" },
+      body: {
+        es: "Paso de un taller de hardware a una API en .NET sin drama. Si el puesto pide algo que no sé, lo estudio y lo aplico.",
+        en: "I go from a hardware bench to a .NET API without drama. If the role needs something I don't know, I study it and apply it.",
+      },
+    },
+    {
+      title: { es: "Cumplo", en: "I follow through" },
+      body: {
+        es: "Cinco años dando clases y arreglando equipos me enseñaron a terminar lo que empiezo y a avisar a tiempo si algo se complica.",
+        en: "Five years teaching and fixing computers taught me to finish what I start and to flag problems early.",
+      },
+    },
+    {
+      title: { es: "Sumo al equipo", en: "I add to the team" },
+      body: {
+        es: "Me llevo bien con la gente, pregunto cuando no entiendo y comparto lo que sé. No necesito que me digan todo dos veces.",
+        en: "I get along with people, ask when I don't understand and share what I know. I don't need to be told things twice.",
+      },
+    },
+  ],
+};
+
+export const ui = {
+  available: { es: "Abierto a trabajo remoto", en: "Open to remote work" },
+  heroKicker: {
+    es: "Desarrollador Full Stack · Remoto",
+    en: "Full Stack Developer · Remote",
+  },
+  heroTitleA: { es: "Listo para sumar", en: "Ready to join" },
+  heroTitleB: { es: "a tu equipo.", en: "your team." },
+  heroSub: {
+    es: "Full stack con C# y .NET, React y Next.js. Trabajo 100% remoto, en horario de tarde-noche: doy clases en colegios por la mañana y desarrollo después. Aprendo rápido, cumplo plazos y me adapto a lo que el puesto necesite.",
+    en: "Full stack with C# and .NET, React and Next.js. I work fully remote, in the afternoon-evening: I teach at schools in the morning and build afterwards. I learn fast, meet deadlines and adapt to whatever the role needs.",
+  },
+  ctaWork: { es: "Ver proyectos", en: "See projects" },
+  ctaCv: { es: "Descargar CV (PDF)", en: "Download CV (PDF)" },
+  ctaContact: { es: "Hablemos", en: "Get in touch" },
+  aboutLabel: { es: "Sobre mí", en: "About" },
+  workLabel: { es: "Proyectos seleccionados", en: "Selected work" },
+  workIntro: {
+    es: "Una selección de lo que construí. En cada tarjeta indico el estado real del proyecto, sin inflar lo que falta.",
+    en: "A selection of what I've built. Each card states the project's real status — no inflating what's missing.",
+  },
+  stackLabel: { es: "Stack técnico", en: "Technical stack" },
+  stackIntro: {
+    es: "Las herramientas que uso para construir y probar, agrupadas por área.",
+    en: "The tools I use to build and test, grouped by area.",
+  },
+  teachingLabel: { es: "Docencia", en: "Teaching" },
+  labLabel: { es: "Bajo el capó · código real", en: "Under the hood · real code" },
+  labIntro: {
+    es: "No alcanza con la lista de tecnologías. Elegí un tema y mirá el código que escribí en mis proyectos: cada fragmento sale de un archivo real del repositorio, no de un ejemplo de manual.",
+    en: "A list of technologies isn't enough. Pick a topic and read the code I actually wrote: every snippet comes from a real file in the repository, not a textbook example.",
+  },
+  otherLabel: { es: "Otros proyectos", en: "Other projects" },
+  contactLabel: { es: "Contacto", en: "Contact" },
+  contactTitle: {
+    es: "¿Buscás a alguien para un puesto remoto?",
+    en: "Looking for someone for a remote role?",
+  },
+  contactBody: {
+    es: "Trabajo 100% remoto y me adapto a horarios de tarde-noche, porque doy clases por la mañana. Estoy abierto a desarrollo full stack, backend .NET, frontend React, soporte técnico o lo que surja. Escribime y coordinamos una charla.",
+    en: "I work fully remote and can adapt to afternoon-evening hours, since I teach in the morning. I'm open to full stack development, .NET backend, React frontend, technical support or whatever comes up. Send me a message and let's talk.",
+  },
+  emailMe: { es: "Escribime", en: "Email me" },
+  codeOnRequest: { es: "Código a pedido", en: "Code on request" },
+  viewRepo: { es: "Repositorio", en: "Repository" },
+  viewDemo: { es: "Demo", en: "Live demo" },
+  status: { es: "Estado", en: "Status" },
+  highlights: { es: "Qué hice", en: "What I built" },
+  footerNote: {
+    es: "Diseñado y construido con Next.js, TypeScript y Tailwind CSS.",
+    en: "Designed and built with Next.js, TypeScript and Tailwind CSS.",
+  },
+  backToTop: { es: "Volver arriba", en: "Back to top" },
+  langToggle: { es: "EN", en: "ES" },
+  langToggleLabel: { es: "Switch to English", en: "Cambiar a español" },
+  printHint: { es: "Se abre el diálogo de impresión: elegí «Guardar como PDF».", en: "Your print dialog opens — choose “Save as PDF”." },
+};
+
+export const availability = {
+  title: { es: "Disponibilidad", en: "Availability" },
+  items: [
+    {
+      label: { es: "Modalidad", en: "Work mode" },
+      value: { es: "100% remoto", en: "100% remote" },
+    },
+    {
+      label: { es: "Franja horaria", en: "Time window" },
+      value: {
+        es: "14 a 22 hs (GMT-3), de lunes a viernes",
+        en: "2 pm–10 pm (GMT-3), Monday to Friday",
+      },
+    },
+    {
+      label: { es: "Zona horaria", en: "Time zone" },
+      value: { es: "GMT-3 · solapamiento con LATAM, EE. UU. y Europa", en: "GMT-3 · overlaps LATAM, US and Europe" },
+    },
+    {
+      label: { es: "Inicio", en: "Start" },
+      value: { es: "Inmediato · part-time o full-time", en: "Immediate · part-time or full-time" },
+    },
+  ],
+  note: {
+    es: "Por la mañana doy clases en colegios técnicos. El resto del día lo dedico a desarrollo, así que un puesto remoto de tarde o noche encaja perfecto con mi rutina.",
+    en: "I teach at technical schools in the morning. The rest of the day goes to development, so a remote afternoon or evening role fits perfectly with my routine.",
+  },
+};
+
+export const terminal = {
+  es: {
+    whoami: "Roque J. Rivas — Desarrollador Full Stack & Docente",
+    stack: "C# · .NET · ASP.NET Core · EF Core · React 19 · Next.js 16 · TypeScript",
+    stack2: "Clean Architecture · DDD · xUnit · Docker · PostgreSQL · OpenAI / Claude",
+    projects: "gius-crew/   gunter-bar/   blazor-jwt/   agua-vida/",
+    closing: "Abierto a mi primera oportunidad como desarrollador.",
+  },
+  en: {
+    whoami: "Roque J. Rivas — Full Stack Developer & Teacher",
+    stack: "C# · .NET · ASP.NET Core · EF Core · React 19 · Next.js 16 · TypeScript",
+    stack2: "Clean Architecture · DDD · xUnit · Docker · PostgreSQL · OpenAI / Claude",
+    projects: "gius-crew/   gunter-bar/   blazor-jwt/   agua-vida/",
+    closing: "Open to my first opportunity as a developer.",
+  },
+};
