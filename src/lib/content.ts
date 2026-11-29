@@ -18,8 +18,8 @@ export const profile = {
   phoneHref: "+541137931152",
   github: "https://github.com/rockyet12",
   githubHandle: "github.com/rockyet12",
-  linkedin: "",
-  instagram: "",
+  linkedin: "https://www.linkedin.com/in/roque-rivas-777-rg",
+  instagram: "https://www.instagram.com/rocky.tech777",
 };
 
 export type SocialLink = {
@@ -31,8 +31,8 @@ export type SocialLink = {
 
 const allSocials: SocialLink[] = [
   { key: "github", label: "GitHub", href: profile.github, handle: "rockyet12" },
-  { key: "linkedin", label: "LinkedIn", href: profile.linkedin },
-  { key: "instagram", label: "Instagram", href: profile.instagram },
+  { key: "linkedin", label: "LinkedIn", href: profile.linkedin, handle: "linkedin" },
+  { key: "instagram", label: "Instagram", href: profile.instagram, handle: "@rocky.tech777" },
 ];
 
 export const socials: SocialLink[] = allSocials.filter((s) => Boolean(s.href));
