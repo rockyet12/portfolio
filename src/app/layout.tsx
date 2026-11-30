@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/components/lang-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { ProfileDialogProvider } from "@/components/profile-dialog";
 import { profile, socials } from "@/lib/content";
 
 const geistSans = Geist({
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#0b0a09",
   colorScheme: "dark",
 };
 
@@ -118,7 +119,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LangProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <ProfileDialogProvider>
+            <SmoothScroll>{children}</SmoothScroll>
+          </ProfileDialogProvider>
         </LangProvider>
       </body>
     </html>

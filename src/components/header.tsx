@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
+import { useProfileDialog } from "@/components/profile-dialog";
 import { nav, socials, profile } from "@/lib/content";
 import { IconGithub, IconInstagram, IconLinkedin } from "@/components/icons";
 
@@ -25,6 +25,7 @@ const langs = ["es", "en"] as const;
 
 export function Header() {
   const { lang, setLang, t } = useLang();
+  const { open: openProfile } = useProfileDialog();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("");
@@ -103,25 +104,29 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-16 w-full max-w-[92rem] items-center gap-5 px-5 sm:px-8 lg:h-[4.5rem] lg:gap-8 lg:px-12">
-          <Link
-            href="#top"
-            onClick={() => setMenu(false)}
-            className="group flex shrink-0 items-center gap-3"
-            aria-label={`${profile.name} — ${t({ es: "inicio", en: "top" })}`}
+          <button
+            type="button"
+            onClick={() => {
+              setMenu(false);
+              openProfile();
+            }}
+            aria-haspopup="dialog"
+            aria-label={`${profile.name} — ${t({ es: "ver perfil", en: "view profile" })}`}
+            className="group flex shrink-0 items-center gap-3 text-left"
           >
             <span aria-hidden="true" className="relative flex size-2 items-center justify-center">
-              <span className="absolute inline-flex size-2 rounded-full bg-accent/25" />
+              <span className="absolute inline-flex size-2 rounded-full bg-accent/25 transition-transform duration-300 group-hover:scale-150" />
               <span className="relative inline-flex size-1 rounded-full bg-accent" />
             </span>
             <span className="flex items-baseline gap-2">
-              <span className="text-[0.94rem] font-medium tracking-[-0.015em] text-fg">
+              <span className="text-[0.94rem] font-medium tracking-[-0.015em] text-fg transition-colors group-hover:text-accent">
                 Roque Rivas
               </span>
-              <span className="hidden font-mono text-[0.6rem] tracking-[0.14em] text-muted/80 sm:inline">
+              <span className="hidden font-mono text-[0.6rem] tracking-[0.14em] text-muted/80 transition-colors group-hover:text-accent/80 sm:inline">
                 / dev
               </span>
             </span>
-          </Link>
+          </button>
 
           <nav
             className="hidden flex-1 items-center justify-center md:flex"
