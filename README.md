@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio — Roque J. Rivas
 
-## Getting Started
+Portafolio personal de un desarrollador full stack: proyectos reales, código real y disponibilidad declarada sin adornos.
 
-First, run the development server:
+**En vivo:** https://rockyet12.github.io/portfolio/
+
+## Stack
+
+- **Next.js 16** con App Router y exportación estática (`output: "export"`)
+- **React 19** y **TypeScript**
+- **Tailwind CSS 4**
+- **GSAP** + **ScrollTrigger** para las animaciones de entrada
+- **Lenis** para scroll suave
+- **GitHub Pages** con GitHub Actions
+
+## Cómo correrlo
 
 ```bash
+npm install --include=dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> El flag `--include=dev` importa si tu entorno define `NODE_ENV=production`: sin él, npm omite las dependencias de desarrollo y Tailwind no compila.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build
 
-## Learn More
+```bash
+npm run build          # build normal (sin basePath)
+GITHUB_PAGES=true npm run build   # build para GitHub Pages (basePath /portfolio)
+```
 
-To learn more about Next.js, take a look at the following resources:
+El resultado queda en `out/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Cada push a `main` dispara `.github/workflows/deploy.yml`, que corre lint, typecheck, build, y publica en GitHub Pages.
 
-## Deploy on Vercel
+## Estructura
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/            layout, página principal y /cv
+  components/     secciones, hero, header, dialogs y laboratorio de código
+  lib/
+    content.ts    todo el texto bilingüe (ES/EN) y los datos del perfil
+    code-samples.ts  fragmentos reales extraídos de los repositorios
+docs/
+  content-strategy.md  plan de contenido para Instagram y LinkedIn
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Accesibilidad
+
+El sitio pasa auditoría con axe-core: 0 violaciones, incluyendo contraste WCAG AA.
+
+## Bilingüe
+
+Todo el contenido vive en `src/lib/content.ts` como pares `{ es, en }`. El idioma se persiste en `localStorage` y se aplica con `LangProvider`.
