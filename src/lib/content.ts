@@ -31,7 +31,7 @@ export type SocialLink = {
 
 const allSocials: SocialLink[] = [
   { key: "github", label: "GitHub", href: profile.github, handle: "rockyet12" },
-  { key: "linkedin", label: "LinkedIn", href: profile.linkedin, handle: "linkedin" },
+  { key: "linkedin", label: "LinkedIn", href: profile.linkedin, handle: "LinkedIn" },
   { key: "instagram", label: "Instagram", href: profile.instagram, handle: "@rocky.tech777" },
 ];
 
@@ -39,12 +39,85 @@ export const socials: SocialLink[] = allSocials.filter((s) => Boolean(s.href));
 
 export const nav = {
   about: { es: "Sobre mí", en: "About" } as L,
+  services: { es: "Servicios", en: "Services" } as L,
   work: { es: "Proyectos", en: "Work" } as L,
   stack: { es: "Stack", en: "Stack" } as L,
   lab: { es: "Código", en: "Code" } as L,
   teaching: { es: "Docencia", en: "Teaching" } as L,
   contact: { es: "Contacto", en: "Contact" } as L,
 };
+
+export type Service = {
+  number: string;
+  title: L;
+  body: L;
+  deliverables: L[];
+  icon: "server" | "browser" | "layers" | "database";
+};
+
+export const services: Service[] = [
+  {
+    number: "01",
+    icon: "server",
+    title: { es: "Backend y APIs", en: "Backend & APIs" },
+    body: {
+      es: "Diseño y construyo APIs en .NET con las que otros equipos pueden trabajar: autenticación, roles, validación y datos bien modelados.",
+      en: "I design and build .NET APIs other teams can work with: authentication, roles, validation and well-modelled data.",
+    },
+    deliverables: [
+      { es: "APIs REST con Clean Architecture", en: "REST APIs with Clean Architecture" },
+      { es: "Autenticación JWT y roles", en: "JWT auth and roles" },
+      { es: "PostgreSQL / MySQL con EF Core", en: "PostgreSQL / MySQL with EF Core" },
+      { es: "Tests automatizados", en: "Automated tests" },
+    ],
+  },
+  {
+    number: "02",
+    icon: "browser",
+    title: { es: "Frontends en React", en: "React frontends" },
+    body: {
+      es: "Interfaces con React, Next.js y TypeScript: rápidas, accesibles y responsivas, conectadas a tu API o a la que construyamos juntos.",
+      en: "Interfaces with React, Next.js and TypeScript: fast, accessible and responsive, wired to your API or to one we build together.",
+    },
+    deliverables: [
+      { es: "React 19 / Next.js", en: "React 19 / Next.js" },
+      { es: "TypeScript de punta a punta", en: "End-to-end TypeScript" },
+      { es: "Diseño responsivo y accesible", en: "Responsive and accessible UI" },
+      { es: "Formularios validados", en: "Validated forms" },
+    ],
+  },
+  {
+    number: "03",
+    icon: "layers",
+    title: { es: "Mantenimiento y correcciones", en: "Maintenance & fixes" },
+    body: {
+      es: "Tomo proyectos que ya existen y los ordeno: arreglo bugs, agrego tests, mejoro el rendimiento y documento lo que faltaba.",
+      en: "I take over existing projects and tidy them up: fix bugs, add tests, improve performance and document what was missing.",
+    },
+    deliverables: [
+      { es: "Diagnóstico y plan de trabajo", en: "Diagnosis and work plan" },
+      { es: "Corrección de bugs", en: "Bug fixing" },
+      { es: "Tests de regresión", en: "Regression tests" },
+      { es: "Documentación técnica", en: "Technical documentation" },
+    ],
+  },
+  {
+    number: "04",
+    icon: "database",
+    title: { es: "Integración con IA", en: "AI integration" },
+    body: {
+      es: "Sumo IA a productos que ya funcionan: búsqueda semántica, resúmenes automáticos o asistentes, con un alcance claro y medible.",
+      en: "I add AI to products that already work: semantic search, automatic summaries or assistants, with a clear, measurable scope.",
+    },
+    deliverables: [
+      { es: "OpenAI / Claude API", en: "OpenAI / Claude API" },
+      { es: "RAG sobre tus datos", en: "RAG over your data" },
+      { es: "Evaluación de resultados", en: "Result evaluation" },
+      { es: "Costos bajo control", en: "Costs under control" },
+    ],
+  },
+];
+
 
 export type Project = {
   slug: string;
@@ -786,21 +859,27 @@ export const about = {
 };
 
 export const ui = {
-  available: { es: "Abierto a trabajo remoto", en: "Open to remote work" },
+  available: { es: "Disponible para proyectos", en: "Available for projects" },
   heroKicker: {
-    es: "Desarrollador Full Stack · Remoto",
-    en: "Full Stack Developer · Remote",
+    es: "Desarrollo Full Stack · Remoto",
+    en: "Full Stack Development · Remote",
   },
   heroTitleA: { es: "Listo para sumar", en: "Ready to join" },
   heroTitleB: { es: "a tu equipo.", en: "your team." },
   heroSub: {
-    es: "Full stack con C# y .NET, React y Next.js. Trabajo 100% remoto, en horario de tarde-noche: doy clases en colegios por la mañana y desarrollo después. Aprendo rápido, cumplo plazos y me adapto a lo que el puesto necesite.",
-    en: "Full stack with C# and .NET, React and Next.js. I work fully remote, in the afternoon-evening: I teach at schools in the morning and build afterwards. I learn fast, meet deadlines and adapt to whatever the role needs.",
+    es: "Construyo backend .NET y frontends React que aguantan producción. Trabajo 100% remoto, con entregas claras y plazos que se cumplen. Si tenés un sistema que arreglar o uno nuevo que sacar adelante, hablemos.",
+    en: "I build .NET backends and React frontends that hold up in production. Fully remote, with clear deliverables and deadlines that are met. If you have a system to fix or a new one to ship, let's talk.",
   },
   ctaWork: { es: "Ver proyectos", en: "See projects" },
+  ctaServices: { es: "Ver servicios", en: "See services" },
   ctaCv: { es: "Descargar CV (PDF)", en: "Download CV (PDF)" },
   ctaContact: { es: "Hablemos", en: "Get in touch" },
   aboutLabel: { es: "Sobre mí", en: "About" },
+  servicesLabel: { es: "Servicios", en: "Services" },
+  servicesIntro: {
+    es: "En qué te puedo ayudar. Si tu caso no encaja en ninguna, escribime igual: lo evaluamos juntos.",
+    en: "Where I can help. If your case doesn't fit any of these, write anyway: we'll figure it out together.",
+  },
   workLabel: { es: "Proyectos seleccionados", en: "Selected work" },
   workIntro: {
     es: "Una selección de lo que construí. En cada tarjeta indico el estado real del proyecto, sin inflar lo que falta.",
@@ -820,12 +899,16 @@ export const ui = {
   otherLabel: { es: "Otros proyectos", en: "Other projects" },
   contactLabel: { es: "Contacto", en: "Contact" },
   contactTitle: {
-    es: "¿Buscás a alguien para un puesto remoto?",
-    en: "Looking for someone for a remote role?",
+    es: "¿Tenés un proyecto en mente?",
+    en: "Got a project in mind?",
   },
   contactBody: {
-    es: "Trabajo 100% remoto y me adapto a horarios de tarde-noche, porque doy clases por la mañana. Estoy abierto a desarrollo full stack, backend .NET, frontend React, soporte técnico o lo que surja. Escribime y coordinamos una charla.",
-    en: "I work fully remote and can adapt to afternoon-evening hours, since I teach in the morning. I'm open to full stack development, .NET backend, React frontend, technical support or whatever comes up. Send me a message and let's talk.",
+    es: "Contame qué necesitás: un sistema nuevo, algo que hay que arreglar o una integración con IA. Te respondo con un alcance claro y un presupuesto, sin vueltas. Trabajo 100% remoto.",
+    en: "Tell me what you need: a new system, something to fix, or an AI integration. I reply with a clear scope and a quote, no runaround. Fully remote.",
+  },
+  contactReply: {
+    es: "Respondo en menos de 24 h hábiles.",
+    en: "I reply within 24 business hours.",
   },
   emailMe: { es: "Escribime", en: "Email me" },
   codeOnRequest: { es: "Código a pedido", en: "Code on request" },

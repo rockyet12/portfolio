@@ -7,6 +7,7 @@ import {
   skills,
   otherProjects,
   teaching,
+  services,
   ui,
   experience,
   profile,
@@ -188,12 +189,77 @@ export function About() {
   );
 }
 
+export function Services() {
+  const { t } = useLang();
+  const Icon = iconMap.server;
+
+  return (
+    <section id="services" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <SectionHead number="02" title={t(ui.servicesLabel)} note={t(ui.servicesIntro)} />
+
+      <div className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
+        {services.map((service, index) => {
+          const ServiceIcon = iconMap[service.icon as keyof typeof iconMap] ?? Icon;
+          return (
+            <GsapReveal key={service.title.es} delay={index * 0.05}>
+              <article className="group flex h-full flex-col bg-ink px-0 py-7 transition-colors sm:px-7 sm:first:pl-0 sm:[&:nth-child(2)]:pr-0 sm:[&:nth-child(3)]:pl-0 sm:[&:nth-child(4)]:pr-0">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 place-items-center border border-line-2 bg-ink-2 text-accent transition-colors group-hover:border-accent/50">
+                    <ServiceIcon width={18} height={18} />
+                  </span>
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[0.6rem] text-accent">{service.number}</span>
+                    <h3 className="text-[1.05rem] font-medium text-fg">{t(service.title)}</h3>
+                  </div>
+                </div>
+
+                <p className="mt-4 max-w-md text-[0.88rem] leading-relaxed text-muted">
+                  {t(service.body)}
+                </p>
+
+                <ul className="mt-5 grid gap-1.5 sm:grid-cols-2">
+                  {service.deliverables.map((item) => (
+                    <li
+                      key={item.es}
+                      className="flex gap-2 text-[0.8rem] leading-relaxed text-fg/75"
+                    >
+                      <span aria-hidden="true" className="text-fig">
+                        —
+                      </span>
+                      <span>{t(item)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </GsapReveal>
+          );
+        })}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          href="#contact"
+          className="group inline-flex items-center gap-2 bg-fg px-4 py-2.5 font-mono text-[0.7rem] tracking-[0.04em] text-ink transition-opacity hover:opacity-85"
+        >
+          {t(ui.ctaContact)}
+          <IconArrowRight
+            width={13}
+            height={13}
+            className="transition-transform duration-300 group-hover:translate-x-0.5"
+          />
+        </a>
+        <p className="font-mono text-[0.66rem] text-muted">{t(ui.contactReply)}</p>
+      </div>
+    </section>
+  );
+}
+
 export function Work() {
   const { t } = useLang();
 
   return (
     <section id="work" className="mx-auto w-full max-w-[92rem] px-5 pt-16 pb-20 sm:px-8 sm:pt-20 sm:pb-28 lg:px-12">
-      <SectionHead number="02" title={t(ui.workLabel)} note={t(ui.workIntro)} />
+      <SectionHead number="03" title={t(ui.workLabel)} note={t(ui.workIntro)} />
 
       <div className="grid gap-4 sm:gap-5">
         {projects.map((project, index) => (
@@ -225,7 +291,7 @@ export function Stack() {
   const { t } = useLang();
   return (
     <section id="stack" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-      <SectionHead number="03" title={t(ui.stackLabel)} note={t(ui.stackIntro)} />
+      <SectionHead number="04" title={t(ui.stackLabel)} note={t(ui.stackIntro)} />
 
       <div className="border-t border-line">
         {skills.map((group, index) => {
@@ -274,7 +340,7 @@ export function Teaching() {
   const { t } = useLang();
   return (
     <section id="teaching" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-      <SectionHead number="05" title={t(ui.teachingLabel)} />
+      <SectionHead number="06" title={t(ui.teachingLabel)} />
 
       <div className="grid grid-cols-12 gap-x-4 gap-y-12">
         <GsapReveal className="col-span-12 lg:col-span-5">

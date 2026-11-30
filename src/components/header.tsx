@@ -14,10 +14,10 @@ const socialIcon = {
 
 const items = [
   { id: "about", label: nav.about },
+  { id: "services", label: nav.services },
   { id: "work", label: nav.work },
   { id: "stack", label: nav.stack },
   { id: "lab", label: nav.lab },
-  { id: "teaching", label: nav.teaching },
   { id: "contact", label: nav.contact },
 ];
 

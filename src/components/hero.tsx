@@ -126,14 +126,17 @@ export function Hero() {
             <p data-hero-fade className="max-w-sm text-[0.95rem] leading-relaxed text-muted">
               {t(ui.heroSub)}
             </p>
-            <div data-hero-fade className="flex flex-wrap items-center gap-5">
-              <a href="#work" className="group -my-2 inline-flex items-center gap-2 py-2 text-[0.92rem] text-fg">
-                <span className="link-underline">{t(ui.ctaWork)}</span>
+            <div data-hero-fade className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="#services" className="group -my-2 inline-flex items-center gap-2 py-2 text-[0.92rem] text-fg">
+                <span className="link-underline">{t(ui.ctaServices)}</span>
                 <IconArrowRight
                   width={15}
                   height={15}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
+              </a>
+              <a href="#work" className="link-underline -my-2 py-2 text-[0.92rem] text-muted transition-colors hover:text-fg">
+                {t(ui.ctaWork)}
               </a>
               <Link
                 href="/cv"

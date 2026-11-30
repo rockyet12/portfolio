@@ -75,7 +75,7 @@ export function CodeLab() {
     <section id="lab" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-baseline sm:justify-between">
         <div className="flex items-baseline gap-5">
-          <span className="font-mono text-[0.68rem] text-muted">04</span>
+          <span className="font-mono text-[0.68rem] text-muted">05</span>
           <h2 className="display text-[2.2rem] sm:text-[3.1rem]">{t(ui.labLabel)}</h2>
         </div>
         <p className="max-w-xs text-[0.86rem] leading-relaxed text-muted sm:text-right">
