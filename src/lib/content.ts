@@ -148,8 +148,8 @@ export const projects: Project[] = [
       en: "A tool that analyses any GitHub repository and scores it out of 100 across six dimensions: testing, structure, documentation, automation, dependencies and hygiene. The score comes from a rule engine that runs offline, so the same repository always gets the same number. An optional AI layer writes a summary but never changes the score: the result stays auditable. .NET 10 backend with Clean Architecture and a React 19 + TypeScript frontend.",
     },
     status: {
-      es: "Publicado · CI en verde · 37 tests",
-      en: "Published · CI green · 37 tests",
+      es: "Publicado · CI en verde · 38 tests",
+      en: "Published · CI green · 38 tests",
     },
     statusTone: "active",
     stack: [".NET 10", "ASP.NET Core", "Clean Architecture", "React 19", "TypeScript", "Docker", "GitHub Actions", "OpenAI"],
@@ -159,8 +159,8 @@ export const projects: Project[] = [
         en: "Deterministic rule engine: same repository, same score. The AI writes prose and never adds points.",
       },
       {
-        es: "37 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
-        en: "37 tests across rules, evaluator, parser and the use case, using test doubles and no network.",
+        es: "38 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
+        en: "38 tests across rules, evaluator, parser and the use case, using test doubles and no network.",
       },
       {
         es: "Clean Architecture con dependencias hacia adentro: el dominio no referencia ningún framework.",
@@ -176,7 +176,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "37", label: { es: "tests", en: "tests" } },
+      { value: "38", label: { es: "tests", en: "tests" } },
       { value: "6", label: { es: "dimensiones", en: "dimensions" } },
       { value: "100", label: { es: "puntos", en: "points" } },
     ],
@@ -812,8 +812,8 @@ export const about = {
     en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 14 entidades de dominio y 277 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 37 tests y CI en verde. Doy clases de POO y Redes desde 2023 y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
-    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 14 domain entities and 277 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 37 tests and green CI. I teach OOP and Networking since 2023 and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
+    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 14 entidades de dominio y 277 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
+    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 14 domain entities and 277 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
   },
   facts: [
     {

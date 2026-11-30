@@ -142,7 +142,7 @@ export function CodeLab() {
                   <code>
                     {lines.map((tokens, i) => (
                       <div key={i} className="flex">
-                        <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-line-2">
+                        <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-muted">
                           {i + 1}
                         </span>
                         <span className="whitespace-pre">

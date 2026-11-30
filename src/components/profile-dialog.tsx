@@ -63,7 +63,7 @@ const copy = {
   projects: { es: "Proyectos", en: "Projects" },
   tests: { es: "Tests en verde", en: "Green tests" },
   materials: { es: "Materiales", en: "Materials" },
-  years: { es: "Años de exp.", en: "Years exp." },
+  years: { es: "Años trabajando", en: "Years working" },
   technologies: { es: "Tecnologías", en: "Technologies" },
   ongoing: { es: "En curso", en: "Ongoing" },
   copyEmail: { es: "Copiar", en: "Copy" },
@@ -138,7 +138,7 @@ function StackChart() {
     <div>
       <div className="flex items-baseline justify-between gap-4">
         <p className="mono-xs">{t(copy.distribution)}</p>
-        <p className="hidden font-mono text-[0.58rem] text-muted/70 sm:block">
+        <p className="hidden font-mono text-[0.58rem] text-muted/85 sm:block">
           {t(copy.distributionHint)}
         </p>
       </div>
@@ -170,7 +170,7 @@ function StackChart() {
                   </span>
                   <span
                     className={`font-mono text-[0.62rem] transition-colors ${
-                      isActive ? "text-fig" : "text-muted/70"
+                      isActive ? "text-fig" : "text-muted/85"
                     }`}
                   >
                     {count}
@@ -301,7 +301,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
       { value: String(totalProjects), label: copy.projects },
       { value: "277", label: copy.tests },
       { value: "120+", label: copy.materials },
-      { value: "5+", label: copy.years },
+      { value: "6+", label: copy.years },
       { value: String(uniqueTech), label: copy.technologies },
     ],
     [totalProjects, uniqueTech]
@@ -561,7 +561,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
                   <IconMail width={14} height={14} className="text-muted" />
                 )}
                 <span className="break-all">{profile.email}</span>
-                <span className="font-mono text-[0.56rem] tracking-[0.06em] text-muted/70 uppercase">
+                <span className="font-mono text-[0.56rem] tracking-[0.06em] text-muted/85 uppercase">
                   {t(copied ? copy.copied : copy.copyEmail)}
                 </span>
               </button>

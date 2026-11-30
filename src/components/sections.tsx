@@ -311,7 +311,7 @@ export function Stack() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.6rem] text-muted/70">
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.6rem] text-muted/85">
                       <Icon width={10} height={10} />
                       {group.items.length} {t({ es: "tecnologías", en: "technologies" })}
                     </p>
@@ -578,7 +578,7 @@ export function Footer() {
         </div>
       </div>
 
-      <p className="mt-8 border-t border-line pt-5 font-mono text-[0.62rem] text-muted/70">
+      <p className="mt-8 border-t border-line pt-5 font-mono text-[0.62rem] text-muted/85">
         © {new Date().getFullYear()} {profile.name} · {t(ui.footerNote)}
       </p>
     </footer>

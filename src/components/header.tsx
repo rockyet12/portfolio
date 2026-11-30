@@ -130,7 +130,7 @@ export function Header() {
               <span className="text-[0.94rem] font-medium tracking-[-0.015em] text-fg transition-colors group-hover:text-accent">
                 Roque Rivas
               </span>
-              <span className="hidden font-mono text-[0.6rem] tracking-[0.14em] text-muted/80 transition-colors group-hover:text-accent/80 sm:inline">
+              <span className="hidden font-mono text-[0.6rem] tracking-[0.14em] text-muted transition-colors group-hover:text-accent/80 sm:inline">
                 / dev
               </span>
             </span>

@@ -94,7 +94,7 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
             }`}
             {...(open ? {} : { inert: true })}
           >
-            <p className="font-mono text-[0.6rem] leading-relaxed text-muted/70">
+            <p className="font-mono text-[0.6rem] leading-relaxed text-muted/85">
               {project.stack.join(" · ")}
             </p>
 

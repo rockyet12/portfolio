@@ -199,12 +199,12 @@ export function ProjectCard({
           >
             <div className="relative z-10 flex min-h-0 flex-1 flex-col">
               <div className="relative shrink-0 overflow-hidden border-b border-line/80">
-                <div className="pointer-events-none absolute inset-0 opacity-[0.32]">
+                <div className="pointer-events-none absolute inset-0 hidden opacity-[0.32] sm:block">
                   <div className="h-full [&>div]:h-full [&>div]:rounded-none [&>div]:border-0">
                     <ProjectArt slug={project.slug} />
                   </div>
                 </div>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/85 to-ink-2/50" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/92 to-ink-2/70" />
                 <div className="relative flex items-start justify-between gap-4 px-5 pt-16 pb-4 sm:px-7 sm:pt-20">
                   <div className="min-w-0">
                     <span className="font-mono text-[0.58rem] tracking-[0.16em] text-muted uppercase">
