@@ -58,7 +58,7 @@ function CopyButton({ code }: { code: string }) {
           setCopied(false);
         }
       }}
-      className="font-mono text-[0.62rem] text-muted transition-colors hover:text-accent"
+      className="-my-2 -mr-1 inline-flex items-center px-2 py-2 font-mono text-[0.62rem] text-muted transition-colors hover:text-accent"
     >
       {copied ? t({ es: "copiado", en: "copied" }) : t({ es: "copiar", en: "copy" })}
     </button>
@@ -86,7 +86,7 @@ export function CodeLab() {
       <div className="grid grid-cols-12 gap-x-4 gap-y-6">
         <GsapReveal className="col-span-12 min-w-0 lg:col-span-3">
           <div
-            className="flex max-w-full gap-x-5 overflow-x-auto pb-1 lg:flex-col lg:gap-y-0 lg:overflow-visible lg:pb-0"
+            className="flex max-w-full flex-wrap gap-x-5 gap-y-0 md:flex-col md:flex-nowrap md:overflow-visible md:pb-0"
             role="tablist"
             aria-label={t(ui.labLabel)}
           >
@@ -97,19 +97,19 @@ export function CodeLab() {
                 role="tab"
                 aria-selected={sample.id === activeId}
                 onClick={() => setActiveId(sample.id)}
-                className={`group flex shrink-0 items-baseline gap-3 border-b border-line py-3 text-left transition-colors lg:w-full ${
+                className={`group flex shrink-0 items-baseline gap-3 border-b border-line py-3 text-left transition-colors md:w-full ${
                   sample.id === activeId ? "text-fg" : "text-muted hover:text-fg/80"
                 }`}
               >
                 <span className="font-mono text-[0.58rem] text-muted">
                   0{index + 1}
                 </span>
-                <span className="text-[0.84rem] whitespace-nowrap">
+                <span className="text-[0.84rem] md:whitespace-normal">
                   {t(sample.title)}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`ml-auto hidden h-px w-4 shrink-0 transition-all lg:block ${
+                  className={`ml-auto hidden h-px w-4 shrink-0 transition-all md:block ${
                     sample.id === activeId ? "bg-accent" : "bg-line-2"
                   }`}
                 />
@@ -117,7 +117,7 @@ export function CodeLab() {
             ))}
           </div>
 
-          <p className="mt-6 hidden max-w-xs text-[0.8rem] leading-relaxed text-muted lg:block">
+          <p className="mt-6 hidden max-w-xs text-[0.8rem] leading-relaxed text-muted md:block">
             {t(active.subtitle)}
           </p>
         </GsapReveal>
@@ -136,29 +136,35 @@ export function CodeLab() {
               <CopyButton code={active.code} />
             </div>
 
-            <div className="max-h-[540px] overflow-auto">
-              <pre className="w-max min-w-full p-4 font-mono text-[0.7rem] leading-[1.7] sm:p-5 sm:text-[0.74rem]">
-                <code>
-                  {lines.map((tokens, i) => (
-                    <div key={i} className="flex">
-                      <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-line-2">
-                        {i + 1}
-                      </span>
-                      <span className="whitespace-pre">
-                        {tokens.map((token, j) => (
-                          <span key={j} className={token.cls}>
-                            {token.text}
-                          </span>
-                        ))}
-                      </span>
-                    </div>
-                  ))}
-                </code>
-              </pre>
+            <div className="relative">
+              <div className="max-h-[540px] overflow-auto">
+                <pre className="w-max min-w-full p-4 font-mono text-[0.7rem] leading-[1.7] sm:p-5 sm:text-[0.74rem]">
+                  <code>
+                    {lines.map((tokens, i) => (
+                      <div key={i} className="flex">
+                        <span className="mr-4 inline-block w-6 shrink-0 select-none text-right text-line-2">
+                          {i + 1}
+                        </span>
+                        <span className="whitespace-pre">
+                          {tokens.map((token, j) => (
+                            <span key={j} className={token.cls}>
+                              {token.text}
+                            </span>
+                          ))}
+                        </span>
+                      </div>
+                    ))}
+                  </code>
+                </pre>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-ink-2 to-transparent"
+              />
             </div>
           </div>
 
-          <div className="mt-5 lg:hidden">
+          <div className="mt-5 md:hidden">
             <p className="text-[0.84rem] leading-relaxed text-fg/85">
               {t(active.subtitle)}
             </p>

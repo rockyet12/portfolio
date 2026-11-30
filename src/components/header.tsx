@@ -83,8 +83,16 @@ export function Header() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenu(false);
     };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setMenu(false);
+    };
+    mq.addEventListener("change", onChange);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      mq.removeEventListener("change", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menu]);
 
   return (
@@ -129,7 +137,7 @@ export function Header() {
           </button>
 
           <nav
-            className="hidden flex-1 items-center justify-center md:flex"
+            className="hidden flex-1 items-center justify-center lg:flex"
             aria-label={t({ es: "Secciones", en: "Sections" })}
           >
             {items.map((item) => (
@@ -156,7 +164,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="text-muted transition-colors hover:text-fg"
+                    className="-m-2 grid size-9 place-items-center text-muted transition-colors hover:text-fg"
                   >
                     <Icon width={16} height={16} />
                   </a>
@@ -177,7 +185,7 @@ export function Header() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`px-2 py-1 font-mono text-[0.6rem] tracking-[0.1em] transition-colors ${
+                  className={`px-3 py-2 font-mono text-[0.6rem] tracking-[0.1em] transition-colors ${
                     lang === code
                       ? "bg-fg/10 text-fg"
                       : "text-muted hover:text-fg"
@@ -191,7 +199,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMenu((value) => !value)}
-              className="-mr-1.5 grid size-9 place-items-center border border-line text-muted transition-colors hover:border-line-2 hover:text-fg md:hidden"
+              className="-mr-1.5 grid size-9 place-items-center border border-line text-muted transition-colors hover:border-line-2 hover:text-fg lg:hidden"
               aria-label={
                 menu
                   ? t({ es: "Cerrar menú", en: "Close menu" })
@@ -230,7 +238,7 @@ export function Header() {
       {menu && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-5 pt-24 pb-10 sm:px-8 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-5 pt-24 pb-10 sm:px-8 lg:hidden"
         >
           <nav className="flex flex-col" aria-label={t({ es: "Secciones", en: "Sections" })}>
             {items.map((item, index) => (

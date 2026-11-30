@@ -362,7 +362,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <div
-      className="overlay-in fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/80 p-4 backdrop-blur-md sm:items-center sm:p-6"
+      className="overlay-in fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-ink/80 p-3 backdrop-blur-md sm:p-6"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -373,21 +373,21 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-dialog-title"
-        className="dialog-in relative my-auto w-full max-w-3xl overflow-hidden border border-line-2 bg-ink-2 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
+        className="dialog-in relative flex max-h-[calc(100dvh-2rem)] w-full max-w-3xl flex-col overflow-hidden border border-line-2 bg-ink-2 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] sm:max-h-[calc(100dvh-3rem)]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-7">
-          <div className="flex items-center gap-4">
-            <span className="grid size-14 shrink-0 place-items-center border border-line-2 bg-ink font-mono text-[0.95rem] tracking-wide text-accent">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <span className="grid size-12 shrink-0 place-items-center border border-line-2 bg-ink font-mono text-[0.9rem] tracking-wide text-accent sm:size-14 sm:text-[0.95rem]">
               {initials}
             </span>
-            <div>
-              <h2 id="profile-dialog-title" className="text-[1.3rem] font-medium text-fg">
+            <div className="min-w-0">
+              <h2 id="profile-dialog-title" className="truncate text-[1.1rem] font-medium text-fg sm:text-[1.3rem]">
                 {profile.name}
               </h2>
-              <p className="mt-0.5 font-mono text-[0.68rem] text-muted">
+              <p className="mt-0.5 font-mono text-[0.64rem] text-muted sm:text-[0.68rem]">
                 {t(profile.role)}
               </p>
-              <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.6rem] text-fig">
+              <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.58rem] text-fig sm:text-[0.6rem]">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-fig" />
                 {t(ui.available)}
               </p>
@@ -398,7 +398,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label={t(copy.close)}
-            className="-mr-1 grid size-8 shrink-0 place-items-center border border-line text-muted transition-colors hover:border-line-2 hover:text-fg"
+            className="grid size-9 shrink-0 place-items-center border border-line text-muted transition-colors hover:border-line-2 hover:text-fg"
           >
             <svg
               width="14"
@@ -414,7 +414,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-5">
+        <div className="grid shrink-0 grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-5">
           {stats.map((stat, index) => (
             <div
               key={stat.value + stat.label.es}
@@ -459,7 +459,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
           ))}
         </div>
 
-        <div className="max-h-[calc(100vh-21rem)] overflow-y-auto px-5 py-6 sm:px-7">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
           {tab === "profile" && (
             <div key="profile" className="panel-swap grid gap-8 sm:grid-cols-2">
               <div>
@@ -539,7 +539,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="border-t border-line px-5 py-4 sm:px-7">
+        <div className="shrink-0 border-t border-line px-5 py-3.5 sm:px-7 sm:py-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <button

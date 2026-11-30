@@ -233,8 +233,8 @@ export function Stack() {
           const isLearning = "learning" in group && group.learning;
           return (
             <GsapReveal key={group.title.es} delay={index * 0.04}>
-              <div className="group grid grid-cols-12 items-start gap-x-4 gap-y-4 border-b border-line py-6 lg:gap-x-6">
-                <div className="col-span-12 flex items-center gap-3.5 lg:col-span-4">
+              <div className="group grid grid-cols-12 items-start gap-x-4 gap-y-3 border-b border-line py-6 lg:gap-x-6 lg:gap-y-4">
+                <div className="col-span-9 flex items-center gap-3.5 sm:col-span-8 lg:col-span-4">
                   <StackGlyph icon={group.icon} />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -439,7 +439,7 @@ export function Contact() {
                   </dt>
                   <dd className="mt-1.5 text-[0.88rem] text-fg">
                     {detail.href ? (
-                      <a href={detail.href} className="link-underline">
+                      <a href={detail.href} className="link-underline inline-block py-1.5">
                         {detail.value}
                       </a>
                     ) : (
@@ -459,7 +459,7 @@ export function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-muted transition-colors hover:text-fg"
+                    className="-my-2 inline-flex items-center gap-2 py-2 font-mono text-[0.72rem] text-muted transition-colors hover:text-fg"
                   >
                     <Icon width={14} height={14} />
                     {social.label}
@@ -496,7 +496,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="text-muted transition-colors hover:text-accent"
+                className="-m-2 grid size-11 place-items-center text-muted transition-colors hover:text-accent"
               >
                 <Icon width={15} height={15} />
               </a>
@@ -504,7 +504,7 @@ export function Footer() {
           })}
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] text-muted transition-colors hover:text-accent"
+            className="-mr-2 inline-flex items-center gap-1.5 py-2 pr-2 pl-1 font-mono text-[0.66rem] text-muted transition-colors hover:text-accent"
           >
             <IconArrowUp width={12} height={12} />
             {t(ui.backToTop)}

@@ -184,7 +184,7 @@ export function ProjectCard({
 
       {open && typeof document !== "undefined" && createPortal(
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/80 p-4 backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-ink/80 p-3 backdrop-blur-md sm:p-6"
           role="presentation"
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
@@ -195,10 +195,10 @@ export function ProjectCard({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative my-auto w-full max-w-4xl overflow-hidden border border-line-2 bg-ink-2 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
+            className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-4xl flex-col overflow-hidden border border-line-2 bg-ink-2 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] sm:max-h-[calc(100dvh-3rem)]"
           >
-            <div className="relative z-10">
-              <div className="relative overflow-hidden border-b border-line/80">
+            <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+              <div className="relative shrink-0 overflow-hidden border-b border-line/80">
                 <div className="pointer-events-none absolute inset-0 opacity-[0.32]">
                   <div className="h-full [&>div]:h-full [&>div]:rounded-none [&>div]:border-0">
                     <ProjectArt slug={project.slug} />
@@ -239,7 +239,7 @@ export function ProjectCard({
                 </div>
               </div>
 
-              <div className="max-h-[calc(100vh-12rem)] overflow-y-auto px-5 py-6 sm:px-7">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
                 <p className="max-w-2xl text-[0.95rem] leading-relaxed text-fg/90">
                   {t(project.tagline)}
                 </p>

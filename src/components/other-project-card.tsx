@@ -30,7 +30,7 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="text-left transition-colors hover:text-accent"
+            className="-my-1 py-1 text-left transition-colors hover:text-accent"
           >
             {project.name}
           </button>
@@ -42,7 +42,7 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
           aria-controls={panelId}
           aria-label={t(open ? copy.close : copy.open)}
           tabIndex={-1}
-          className="grid size-6 place-items-center text-muted transition-colors hover:text-accent"
+          className="-mr-2 grid size-9 place-items-center text-muted transition-colors hover:text-accent"
         >
           <svg
             width="11"
