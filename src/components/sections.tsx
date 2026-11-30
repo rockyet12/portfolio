@@ -14,13 +14,17 @@ import {
   availability,
 } from "@/lib/content";
 import { GsapReveal } from "@/components/gsap-reveal";
+import { TeachingDiagram, StackGlyph, AvailabilityDiagram } from "@/components/illustrations";
+import { ProjectCard } from "@/components/project-card";
+import { OtherProjectCard } from "@/components/other-project-card";
 import {
   iconMap,
+  IconArrowRight,
   IconArrowUp,
-  IconExternal,
   IconGithub,
   IconInstagram,
   IconLinkedin,
+  IconMail,
 } from "@/components/icons";
 
 const socialIcon = {
@@ -49,48 +53,6 @@ function SectionHead({
           {note}
         </p>
       )}
-    </div>
-  );
-}
-
-export function Marquee() {
-  const { t } = useLang();
-  const words = [
-    "C#",
-    ".NET 10",
-    "ASP.NET Core",
-    "EF Core",
-    "PostgreSQL",
-    "React 19",
-    "Next.js",
-    "TypeScript",
-    "Clean Architecture",
-    "DDD",
-    "xUnit",
-    "Docker",
-    "Blazor",
-    "GraphQL",
-  ];
-  const strip = (
-    <div className="flex shrink-0 items-center">
-      {words.map((word) => (
-        <span key={word} className="flex items-center">
-          <span className="display px-5 text-[1.6rem] whitespace-nowrap text-fg/80 sm:text-[2rem]">
-            {word}
-          </span>
-          <span className="size-1 rounded-full bg-accent" />
-        </span>
-      ))}
-    </div>
-  );
-
-  return (
-    <div className="marquee overflow-hidden border-y border-line py-5">
-      <div className="marquee-track" aria-hidden="true">
-        {strip}
-        {strip}
-      </div>
-      <span className="sr-only">{t({ es: "Tecnologías", en: "Technologies" })}</span>
     </div>
   );
 }
@@ -139,10 +101,10 @@ export function About() {
               <span className="col-span-12 font-mono text-[0.66rem] text-muted sm:col-span-2">
                 {t(job.period)}
               </span>
-              <h3 className="col-span-12 text-[0.98rem] text-fg sm:col-span-6">
+              <h3 className="col-span-12 text-[0.98rem] text-fg sm:col-span-5">
                 {t(job.role)}
               </h3>
-              <span className="col-span-12 font-mono text-[0.7rem] text-muted sm:col-span-4 sm:text-right">
+              <span className="col-span-12 font-mono text-[0.7rem] text-muted sm:col-span-5 sm:text-right">
                 {t(job.org)}
               </span>
             </div>
@@ -163,108 +125,21 @@ export function Work() {
       <div className="border-t border-line">
         {projects.map((project, index) => (
           <GsapReveal key={project.slug} delay={index * 0.03}>
-            <article className="group border-b border-line py-7 sm:py-9">
-              <div className="grid grid-cols-12 items-baseline gap-x-4 gap-y-3">
-                <span className="col-span-2 font-mono text-[0.64rem] text-muted sm:col-span-1">
-                  0{index + 1}
-                </span>
-
-                <div className="col-span-10 sm:col-span-4">
-                  <h3 className="display text-[1.7rem] leading-none transition-colors group-hover:text-accent sm:text-[2.1rem]">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 font-mono text-[0.64rem] text-muted">
-                    {t(project.status)}
-                  </p>
-                </div>
-
-                <p className="col-span-12 max-w-2xl text-[0.88rem] leading-relaxed text-muted sm:col-span-5">
-                  {t(project.tagline)}
-                </p>
-
-                <div className="col-span-12 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-2 sm:justify-end">
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] text-muted transition-colors hover:text-fg"
-                    >
-                      <IconGithub width={12} height={12} />
-                      {t(ui.viewRepo)}
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] text-muted transition-colors hover:text-fg"
-                    >
-                      <IconExternal width={12} height={12} />
-                      {t(ui.viewDemo)}
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 pl-0 sm:pl-[8.33%]">
-                {project.stack.map((tech) => (
-                  <span key={tech} className="font-mono text-[0.62rem] text-muted/70">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 hidden gap-x-8 pl-0 sm:pl-[8.33%] lg:grid lg:grid-cols-2">
-                {project.highlights.slice(0, 4).map((item) => (
-                  <p
-                    key={item.es}
-                    className="flex gap-2 text-[0.78rem] leading-relaxed text-muted/90"
-                  >
-                    <span aria-hidden="true" className="text-accent">
-                      —
-                    </span>
-                    {t(item)}
-                  </p>
-                ))}
-              </div>
-            </article>
+            <ProjectCard project={project} index={index} />
           </GsapReveal>
         ))}
       </div>
 
       <div className="mt-14">
         <p className="mono-xs mb-5">{t(ui.otherLabel)}</p>
-        <div className="grid grid-cols-12 gap-x-4 gap-y-6">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-8">
           {otherProjects.map((project, index) => (
             <GsapReveal
               key={project.name}
               className="col-span-12 sm:col-span-6 lg:col-span-4"
               delay={index * 0.04}
             >
-              <div className="border-t border-line pt-3">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h4 className="text-[0.92rem] text-fg">{project.name}</h4>
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.name} en GitHub`}
-                      className="text-muted transition-colors hover:text-accent"
-                    >
-                      <IconGithub width={13} height={13} />
-                    </a>
-                  )}
-                </div>
-                <p className="mt-1.5 text-[0.8rem] leading-relaxed text-muted">
-                  {t(project.description)}
-                </p>
-                <p className="mt-2 font-mono text-[0.6rem] text-muted/60">
-                  {project.stack.join(" · ")}
-                </p>
-              </div>
+              <OtherProjectCard project={project} />
             </GsapReveal>
           ))}
         </div>
@@ -285,23 +160,31 @@ export function Stack() {
           const isLearning = "learning" in group && group.learning;
           return (
             <GsapReveal key={group.title.es} delay={index * 0.04}>
-              <div className="grid grid-cols-12 items-start gap-x-4 gap-y-3 border-b border-line py-6">
-                <div className="col-span-12 flex items-center gap-2.5 sm:col-span-3">
-                  <Icon width={14} height={14} className="text-muted" />
-                  <h3 className="text-[0.92rem] text-fg">{t(group.title)}</h3>
-                  {isLearning && (
-                    <span className="font-mono text-[0.56rem] text-warm">
-                      {t({ es: "en formación", en: "learning" })}
-                    </span>
-                  )}
+              <div className="group grid grid-cols-12 items-start gap-x-4 gap-y-4 border-b border-line py-6 lg:gap-x-6">
+                <div className="col-span-12 flex items-center gap-3.5 lg:col-span-4">
+                  <StackGlyph icon={group.icon} />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                      <h3 className="text-[0.94rem] text-fg">{t(group.title)}</h3>
+                      {isLearning && (
+                        <span className="font-mono text-[0.56rem] text-warm">
+                          {t({ es: "en formación", en: "learning" })}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.6rem] text-muted/70">
+                      <Icon width={10} height={10} />
+                      {group.items.length} {t({ es: "tecnologías", en: "technologies" })}
+                    </p>
+                  </div>
                 </div>
-                <div className="col-span-12 sm:col-span-6">
+                <div className="col-span-12 min-w-0 lg:col-span-4">
                   <p className="text-[0.82rem] leading-relaxed text-muted">
                     {t(group.note)}
                   </p>
                 </div>
-                <div className="col-span-12 sm:col-span-3">
-                  <p className="font-mono text-[0.65rem] leading-relaxed text-fg/70 sm:text-right">
+                <div className="col-span-12 min-w-0 lg:col-span-4">
+                  <p className="font-mono text-[0.65rem] leading-relaxed text-fg/70 lg:text-right">
                     {group.items.join(" · ")}
                   </p>
                 </div>
@@ -347,18 +230,26 @@ export function Teaching() {
         <div className="col-span-12 lg:col-span-6 lg:col-start-7">
           {teaching.blocks.map((block, index) => (
             <GsapReveal key={block.title.es} delay={index * 0.06}>
-              <div className="border-t border-line py-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h4 className="text-[0.95rem] font-medium text-fg">
-                    {t(block.title)}
-                  </h4>
-                  <span className="font-mono text-[0.6rem] text-muted">
-                    {block.tags.join(" / ")}
-                  </span>
+              <div className="grid grid-cols-12 items-start gap-x-5 gap-y-4 border-t border-line py-5 sm:py-6">
+                <div className="col-span-12 sm:col-span-4">
+                  <TeachingDiagram kind={block.art} />
                 </div>
-                <p className="mt-2 max-w-lg text-[0.84rem] leading-relaxed text-muted">
-                  {t(block.body)}
-                </p>
+                <div className="col-span-12 min-w-0 sm:col-span-8">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h4 className="text-[0.95rem] font-medium text-fg">
+                      {t(block.title)}
+                    </h4>
+                    <span className="hidden font-mono text-[0.6rem] text-muted sm:inline">
+                      {block.tags.join(" / ")}
+                    </span>
+                  </div>
+                  <p className="mt-2 max-w-lg text-[0.84rem] leading-relaxed text-muted">
+                    {t(block.body)}
+                  </p>
+                  <p className="mt-3 font-mono text-[0.6rem] text-muted/60 sm:hidden">
+                    {block.tags.join(" / ")}
+                  </p>
+                </div>
               </div>
             </GsapReveal>
           ))}
@@ -387,20 +278,28 @@ export function Availability() {
             <span className="mono-xs">{t(availability.title)}</span>
           </div>
 
-          <dl className="mt-8 grid grid-cols-12 gap-x-4 gap-y-6">
-            {availability.items.map((item) => (
-              <div key={item.label.es} className="col-span-6 lg:col-span-3">
-                <dt className="font-mono text-[0.58rem] tracking-wider text-muted uppercase">
-                  {t(item.label)}
-                </dt>
-                <dd className="mt-1.5 text-[0.88rem] text-fg">{t(item.value)}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 grid grid-cols-12 items-start gap-x-4 gap-y-8 lg:gap-x-8">
+            <div className="col-span-12 lg:col-span-7">
+              <dl className="grid grid-cols-12 gap-x-4 gap-y-6">
+                {availability.items.map((item) => (
+                  <div key={item.label.es} className="col-span-6 sm:col-span-3">
+                    <dt className="font-mono text-[0.58rem] tracking-wider text-muted uppercase">
+                      {t(item.label)}
+                    </dt>
+                    <dd className="mt-1.5 text-[0.88rem] text-fg">{t(item.value)}</dd>
+                  </div>
+                ))}
+              </dl>
 
-          <p className="mt-8 max-w-2xl text-[0.84rem] leading-relaxed text-muted">
-            {t(availability.note)}
-          </p>
+              <p className="mt-8 max-w-2xl text-[0.84rem] leading-relaxed text-muted">
+                {t(availability.note)}
+              </p>
+            </div>
+
+            <div className="col-span-12 lg:col-span-5">
+              <AvailabilityDiagram />
+            </div>
+          </div>
         </div>
       </GsapReveal>
     </section>
@@ -409,48 +308,93 @@ export function Availability() {
 
 export function Contact() {
   const { t } = useLang();
+  const details = [
+    {
+      label: t({ es: "Ubicación", en: "Location" }),
+      value: t(profile.location),
+    },
+    {
+      label: t({ es: "Horario", en: "Hours" }),
+      value: t({
+        es: "14 a 22 hs (GMT-3) · lunes a viernes",
+        en: "2 pm–10 pm (GMT-3) · Monday to Friday",
+      }),
+    },
+    {
+      label: t({ es: "Teléfono", en: "Phone" }),
+      value: profile.phone,
+      href: `tel:${profile.phoneHref}`,
+    },
+  ];
+
   return (
     <section id="contact" className="mx-auto w-full max-w-[92rem] px-5 pt-10 pb-20 sm:px-8 sm:pb-28 lg:px-12">
       <GsapReveal>
         <p className="mono-xs mb-8">{t(ui.contactLabel)}</p>
-        <h2 className="display max-w-4xl text-[2.4rem] leading-[0.98] sm:text-[4.4rem]">
-          {t(ui.contactTitle)}
-        </h2>
-        <p className="mt-8 max-w-xl text-[0.92rem] leading-relaxed text-muted">
-          {t(ui.contactBody)}
-        </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-8">
-          <a
-            href={`mailto:${profile.email}`}
-            className="link-underline display text-[1.15rem] text-fg sm:text-[1.4rem]"
-          >
-            {profile.email}
-          </a>
-          <a
-            href={`tel:${profile.phoneHref}`}
-            className="link-underline font-mono text-[0.78rem] text-muted"
-          >
-            {profile.phone}
-          </a>
-        </div>
+        <div className="grid grid-cols-12 gap-x-4 gap-y-12">
+          <div className="col-span-12 lg:col-span-7">
+            <h2 className="display max-w-2xl text-[2.4rem] leading-[0.98] sm:text-[4rem]">
+              {t(ui.contactTitle)}
+            </h2>
+            <p className="mt-7 max-w-lg text-[0.92rem] leading-relaxed text-muted">
+              {t(ui.contactBody)}
+            </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-6">
-          {socials.map((social) => {
-            const Icon = socialIcon[social.key];
-            return (
-              <a
-                key={social.key}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-muted transition-colors hover:text-fg"
-              >
-                <Icon width={14} height={14} />
-                {social.label}
-              </a>
-            );
-          })}
+            <a
+              href={`mailto:${profile.email}`}
+              className="group mt-10 inline-flex items-center gap-3 border-b border-line-2 pb-3 text-fg transition-colors hover:border-accent sm:gap-4"
+            >
+              <IconMail width={18} height={18} className="text-muted transition-colors group-hover:text-accent" />
+              <span className="display text-[1.25rem] leading-none break-all sm:text-[1.75rem]">
+                {profile.email}
+              </span>
+              <IconArrowRight
+                width={18}
+                height={18}
+                className="shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+              />
+            </a>
+          </div>
+
+          <div className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <dl className="border-t border-line">
+              {details.map((detail) => (
+                <div key={detail.label} className="border-b border-line py-4">
+                  <dt className="font-mono text-[0.58rem] tracking-[0.14em] text-muted uppercase">
+                    {detail.label}
+                  </dt>
+                  <dd className="mt-1.5 text-[0.88rem] text-fg">
+                    {detail.href ? (
+                      <a href={detail.href} className="link-underline">
+                        {detail.value}
+                      </a>
+                    ) : (
+                      detail.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              {socials.map((social) => {
+                const Icon = socialIcon[social.key];
+                return (
+                  <a
+                    key={social.key}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-muted transition-colors hover:text-fg"
+                  >
+                    <Icon width={14} height={14} />
+                    {social.label}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </GsapReveal>
     </section>
@@ -461,18 +405,43 @@ export function Footer() {
   const { t } = useLang();
   return (
     <footer className="mx-auto w-full max-w-[92rem] px-5 pb-10 sm:px-8 lg:px-12">
-      <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-        <p className="font-mono text-[0.66rem] text-muted">
-          © {new Date().getFullYear()} Roque J. Rivas · {t(ui.footerNote)}
-        </p>
-        <a
-          href="#top"
-          className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] text-muted transition-colors hover:text-accent"
-        >
-          <IconArrowUp width={12} height={12} />
-          {t(ui.backToTop)}
-        </a>
+      <div className="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="text-[0.92rem] text-fg">{profile.name}</p>
+          <p className="mt-1 font-mono text-[0.66rem] text-muted">
+            {t(profile.role)} · {t(profile.location)}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          {socials.map((social) => {
+            const Icon = socialIcon[social.key];
+            return (
+              <a
+                key={social.key}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="text-muted transition-colors hover:text-accent"
+              >
+                <Icon width={15} height={15} />
+              </a>
+            );
+          })}
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] text-muted transition-colors hover:text-accent"
+          >
+            <IconArrowUp width={12} height={12} />
+            {t(ui.backToTop)}
+          </a>
+        </div>
       </div>
+
+      <p className="mt-8 border-t border-line pt-5 font-mono text-[0.62rem] text-muted/70">
+        © {new Date().getFullYear()} {profile.name} · {t(ui.footerNote)}
+      </p>
     </footer>
   );
 }

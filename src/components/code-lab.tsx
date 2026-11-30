@@ -125,7 +125,7 @@ export function CodeLab() {
         <GsapReveal className="col-span-12 min-w-0 lg:col-span-9" delay={0.06}>
           <div className="min-w-0 border border-line bg-ink-2">
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <span className="size-1.5 rounded-full bg-line-2" />
                 <span className="size-1.5 rounded-full bg-line-2" />
                 <span className="size-1.5 rounded-full bg-line-2" />

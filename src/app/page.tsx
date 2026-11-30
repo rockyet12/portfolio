@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero";
 import { CodeLab } from "@/components/code-lab";
 import {
   About,
-  Marquee,
   Work,
   Stack,
   Teaching,
@@ -16,9 +15,8 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="pt-14">
+      <main className="pt-16 lg:pt-[4.5rem]">
         <Hero />
-        <Marquee />
         <About />
         <Work />
         <Stack />

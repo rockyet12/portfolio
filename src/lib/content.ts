@@ -492,8 +492,8 @@ export const teaching = {
     en: "Teacher of OOP Lab and Networking",
   },
   place: {
-    es: "Escuela Técnica N.° 12 D.E. 1.° · Buenos Aires",
-    en: "Technical School No. 12 · Buenos Aires",
+    es: "Escuela Técnica N.° 24 D.E. 17 «Defensa de Buenos Aires» · CABA",
+    en: "Technical School No. 24 D.E. 17 «Defensa de Buenos Aires» · Buenos Aires",
   },
   intro: {
     es: "Enseñar me obliga a entender de verdad. Explicar Clean Architecture, JWT o el modelo TCP/IP a alguien que recién empieza es la mejor forma de consolidar lo que aprendo programando.",
@@ -506,6 +506,7 @@ export const teaching = {
   ],
   blocks: [
     {
+      art: "oop" as const,
       title: { es: "Programación Orientada a Objetos", en: "Object-Oriented Programming" },
       body: {
         es: "Programa completo con 10 clases teóricas y 10 prácticas, más una serie de materiales explicativos sobre APIs, REST, SQL, EF Core, Swagger y CRUD. Cada tema termina en un proyecto que se ejecuta.",
@@ -514,6 +515,7 @@ export const teaching = {
       tags: ["C#", ".NET", "APIs", "EF Core", "SQL"],
     },
     {
+      art: "redes" as const,
       title: { es: "Redes", en: "Networking" },
       body: {
         es: "Trayecto con Cisco Packet Tracer y Wireshark: topologías, direccionamiento IP, interconexión con routers, análisis de tráfico y seguridad con ACL y port security. Cierra con un trabajo práctico final con ejemplo resuelto.",
@@ -522,6 +524,7 @@ export const teaching = {
       tags: ["Packet Tracer", "Wireshark", "TCP/IP", "ACL", "Seguridad"],
     },
     {
+      art: "material" as const,
       title: { es: "Material propio", en: "Original materials" },
       body: {
         es: "Escribí más de 120 documentos de clase, con enunciados, ejemplos resueltos y criterios de corrección, para que los alumnos puedan estudiar sin depender de apuntes externos.",
@@ -577,8 +580,8 @@ export const experience: Experience[] = [
       en: "Teacher — OOP Lab & Networking",
     },
     org: {
-      es: "Escuela Técnica N.° 12 D.E. 1.° · Buenos Aires",
-      en: "Technical School No. 12 · Buenos Aires",
+      es: "Escuela Técnica N.° 24 D.E. 17 «Defensa de Buenos Aires» · CABA",
+      en: "Technical School No. 24 D.E. 17 «Defensa de Buenos Aires» · Buenos Aires",
     },
     period: { es: "Actualidad", en: "Present" },
     current: true,
