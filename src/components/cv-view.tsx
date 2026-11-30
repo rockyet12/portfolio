@@ -34,7 +34,7 @@ export function CvView() {
   const { t, lang, toggle } = useLang();
 
   const mainProjects = projects.filter((p) =>
-    ["gius-crew", "gunter-bar", "blazor-jwt", "agua-vida"].includes(p.slug)
+    ["repolens", "gius-crew", "gunter-bar", "blazor-jwt", "agua-vida"].includes(p.slug)
   );
 
   return (
@@ -42,7 +42,7 @@ export function CvView() {
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-muted transition-colors hover:text-neon"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-muted transition-colors hover:text-accent"
         >
           <IconArrowRight width={13} height={13} className="rotate-180" />
           {lang === "es" ? "Portafolio" : "Portfolio"}
@@ -51,7 +51,7 @@ export function CvView() {
           <button
             type="button"
             onClick={toggle}
-            className="rounded-full border border-line px-2.5 py-1.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-neon/50 hover:text-neon"
+            className="rounded-full border border-line px-2.5 py-1.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-accent/50 hover:text-accent"
           >
             {lang === "es" ? "ES / EN" : "EN / ES"}
           </button>
@@ -69,7 +69,7 @@ export function CvView() {
         <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {profile.name}
         </h1>
-        <p className="mt-1 font-mono text-[0.8rem] text-neon">{t(profile.role)}</p>
+        <p className="mt-1 font-mono text-[0.8rem] text-accent">{t(profile.role)}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.72rem] text-muted">
           <a
             href={`mailto:${profile.email}`}
@@ -98,7 +98,7 @@ export function CvView() {
       </header>
 
       <section className="mt-6">
-        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t(cv.summary)}
         </h2>
         <p className="mt-2 text-[0.88rem] leading-relaxed text-fg/85">
@@ -110,7 +110,7 @@ export function CvView() {
       </section>
 
       <section className="mt-6">
-        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t(cv.experience)}
         </h2>
         <div className="mt-3 space-y-4">
@@ -129,7 +129,7 @@ export function CvView() {
                     key={bullet.es}
                     className="flex gap-2 text-[0.83rem] leading-relaxed text-muted"
                   >
-                    <span aria-hidden="true" className="mt-[0.34rem] size-1 shrink-0 rounded-full bg-neon/70" />
+                    <span aria-hidden="true" className="mt-[0.34rem] size-1 shrink-0 rounded-full bg-accent/70" />
                     <span>{t(bullet)}</span>
                   </li>
                 ))}
@@ -140,7 +140,7 @@ export function CvView() {
       </section>
 
       <section className="mt-6">
-        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t(cv.projects)}
         </h2>
         <div className="mt-3 space-y-3">
@@ -161,7 +161,7 @@ export function CvView() {
       </section>
 
       <section className="mt-6">
-        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t(cv.skills)}
         </h2>
         <div className="mt-3 space-y-1">
@@ -175,7 +175,7 @@ export function CvView() {
       </section>
 
       <section className="mt-6">
-        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+        <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
           {t(cv.education)}
         </h2>
         <div className="mt-3 space-y-3">
@@ -185,7 +185,7 @@ export function CvView() {
                 <h3 className="text-[0.9rem] font-medium text-fg">
                   {t(ed.title)}
                   {ed.status === "ongoing" && (
-                    <span className="ml-2 rounded-full border border-neon/35 bg-neon/10 px-2 py-0.5 font-mono text-[0.56rem] align-middle text-neon">
+                    <span className="ml-2 rounded-full border border-accent/35 bg-accent/10 px-2 py-0.5 font-mono text-[0.56rem] align-middle text-accent">
                       {t(cv.ongoing)}
                     </span>
                   )}
@@ -205,7 +205,7 @@ export function CvView() {
 
       <section className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
-          <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+          <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
             {t(cv.languages)}
           </h2>
           <ul className="mt-2 space-y-1">
@@ -217,7 +217,7 @@ export function CvView() {
           </ul>
         </div>
         <div>
-          <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-neon">
+          <h2 className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-accent">
             {t(cv.soft)}
           </h2>
           <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">

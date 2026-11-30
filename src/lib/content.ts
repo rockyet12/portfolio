@@ -64,6 +64,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "repolens",
+    name: "RepoLens",
+    tagline: {
+      es: "Auditoría determinística de repositorios de GitHub: un score 0–100 con hallazgos accionables.",
+      en: "Deterministic auditing for GitHub repositories: a 0–100 score with actionable findings.",
+    },
+    summary: {
+      es: "Herramienta que analiza cualquier repositorio de GitHub y le asigna un puntaje sobre 100 en seis dimensiones: testing, estructura, documentación, automatización, dependencias e higiene. El score lo produce un motor de reglas que corre sin red, así que el mismo repositorio siempre obtiene el mismo número. Una capa opcional de IA escribe un resumen, pero nunca altera el puntaje: la nota queda auditable. Backend en .NET 10 con Clean Architecture y frontend en React 19 + TypeScript.",
+      en: "A tool that analyses any GitHub repository and scores it out of 100 across six dimensions: testing, structure, documentation, automation, dependencies and hygiene. The score comes from a rule engine that runs offline, so the same repository always gets the same number. An optional AI layer writes a summary but never changes the score: the result stays auditable. .NET 10 backend with Clean Architecture and a React 19 + TypeScript frontend.",
+    },
+    status: {
+      es: "Publicado · CI en verde · 37 tests",
+      en: "Published · CI green · 37 tests",
+    },
+    statusTone: "active",
+    stack: [".NET 10", "ASP.NET Core", "Clean Architecture", "React 19", "TypeScript", "Docker", "GitHub Actions", "OpenAI"],
+    highlights: [
+      {
+        es: "Motor de reglas determinístico: mismo repositorio, mismo score. La IA escribe prosa y nunca suma puntos.",
+        en: "Deterministic rule engine: same repository, same score. The AI writes prose and never adds points.",
+      },
+      {
+        es: "37 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
+        en: "37 tests across rules, evaluator, parser and the use case, using test doubles and no network.",
+      },
+      {
+        es: "Clean Architecture con dependencias hacia adentro: el dominio no referencia ningún framework.",
+        en: "Clean Architecture with inward dependencies: the domain references no framework.",
+      },
+      {
+        es: "Cliente de GitHub con reintentos y backoff, más un modo demo offline que funciona sin token.",
+        en: "GitHub client with retries and backoff, plus an offline demo mode that needs no token.",
+      },
+      {
+        es: "Docker y CI en GitHub Actions verificados: imagen construida y contenedor probado de punta a punta.",
+        en: "Docker and GitHub Actions verified: image built and container tested end to end.",
+      },
+    ],
+    metrics: [
+      { value: "37", label: { es: "tests", en: "tests" } },
+      { value: "6", label: { es: "dimensiones", en: "dimensions" } },
+      { value: "100", label: { es: "puntos", en: "points" } },
+    ],
+    repo: "https://github.com/rockyet12/RepoLens",
+    featured: true,
+  },
+  {
     slug: "gius-crew",
     name: "Giu's Crew",
     tagline: {
@@ -469,6 +516,7 @@ export const skills: SkillGroup[] = [
       "Docker Compose",
       "Git",
       "GitHub",
+      "GitHub Actions",
       "Linux",
       "Vercel",
       "Swagger / OpenAPI",
@@ -687,33 +735,51 @@ export const softSkills: L[] = [
 
 export const about = {
   lead: {
-    es: "Soy desarrollador full stack y docente en una escuela técnica de Buenos Aires. Construyo aplicaciones con C# y .NET en el backend y React + Next.js en el frontend, y llevo cinco años trabajando con gente: dando clases, resolviendo problemas técnicos y aprendiendo oficios distintos. Me adapto rápido a cualquier puesto y me tomo en serio lo que me dan.",
-    en: "I'm a full stack developer and a teacher at a technical school in Buenos Aires. I build applications with C# and .NET on the backend and React + Next.js on the frontend, and I've spent five years working with people: teaching, solving technical problems and learning different trades. I adapt quickly to any role and take seriously whatever I'm given.",
+    es: "Desarrollador full stack y docente técnico en Buenos Aires. Construyo aplicaciones con C# y .NET sobre Clean Architecture, y frontends con React, Next.js y TypeScript. Cinco años trabajando con personas: enseñando, resolviendo problemas y entregando lo que prometo.",
+    en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "Empecé enseñando POO y redes, y seguí construyendo cada vez más: de una API CRUD a un sistema full stack con autenticación, Docker y dos frontends. Doy clases de laboratorio de POO y de Redes, y desde 2020 trabajo como técnico informático freelance — dos actividades donde aprendí a explicar con claridad, cumplir plazos y resolver problemas concretos. Hoy curso la formación AI-Native de Generación T y busco sumarme a un equipo donde pueda aportar desde el primer día, en el rol que haga falta.",
-    en: "I started out teaching OOP and networking, and kept building bigger things: from a CRUD API to a full stack system with authentication, Docker and two frontends. I teach the OOP lab and networking, and I've worked as a freelance IT technician since 2020 — two roles where I learned to explain things clearly, meet deadlines and solve concrete problems. I'm currently in Generación T's AI-Native program and looking to join a team where I can contribute from day one, in whatever role is needed.",
+    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 14 entidades de dominio y 277 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 37 tests y CI en verde. Doy clases de POO y Redes desde 2023 y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
+    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 14 domain entities and 277 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 37 tests and green CI. I teach OOP and Networking since 2023 and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
   },
+  facts: [
+    {
+      label: { es: "Base", en: "Base" },
+      value: { es: "Buenos Aires · Remoto", en: "Buenos Aires · Remote" },
+    },
+    {
+      label: { es: "Enfoque", en: "Focus" },
+      value: { es: ".NET + React", en: ".NET + React" },
+    },
+    {
+      label: { es: "Experiencia", en: "Experience" },
+      value: { es: "5+ años", en: "5+ years" },
+    },
+    {
+      label: { es: "Disponibilidad", en: "Availability" },
+      value: { es: "Inmediata", en: "Immediate" },
+    },
+  ],
   values: [
     {
-      title: { es: "Aprendo rápido", en: "I learn fast" },
+      title: { es: "Criterio de ingeniería", en: "Engineering judgment" },
       body: {
-        es: "Paso de un taller de hardware a una API en .NET sin drama. Si el puesto pide algo que no sé, lo estudio y lo aplico.",
-        en: "I go from a hardware bench to a .NET API without drama. If the role needs something I don't know, I study it and apply it.",
+        es: "Separo responsabilidades, cubro las reglas de negocio con pruebas y evito atajos que después se pagan.",
+        en: "I separate concerns, cover business rules with tests and avoid shortcuts that cost more later.",
       },
     },
     {
-      title: { es: "Cumplo", en: "I follow through" },
+      title: { es: "Comunicación clara", en: "Clear communication" },
       body: {
-        es: "Cinco años dando clases y arreglando equipos me enseñaron a terminar lo que empiezo y a avisar a tiempo si algo se complica.",
-        en: "Five years teaching and fixing computers taught me to finish what I start and to flag problems early.",
+        es: "Cinco años frente a alumnos y clientes: explico decisiones técnicas sin ruido y aviso los riesgos a tiempo.",
+        en: "Five years in front of students and clients: I explain technical decisions plainly and flag risks early.",
       },
     },
     {
-      title: { es: "Sumo al equipo", en: "I add to the team" },
+      title: { es: "Autonomía con seguimiento", en: "Autonomy, with follow-through" },
       body: {
-        es: "Me llevo bien con la gente, pregunto cuando no entiendo y comparto lo que sé. No necesito que me digan todo dos veces.",
-        en: "I get along with people, ask when I don't understand and share what I know. I don't need to be told things twice.",
+        es: "Me hago cargo del trabajo de punta a punta y mantengo informado al equipo, sin que tengan que repetirme las cosas.",
+        en: "I take ownership end to end and keep the team informed, without needing things repeated.",
       },
     },
   ],
