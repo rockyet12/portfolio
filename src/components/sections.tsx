@@ -17,6 +17,7 @@ import { GsapReveal } from "@/components/gsap-reveal";
 import { TeachingDiagram, StackGlyph, AvailabilityDiagram } from "@/components/illustrations";
 import { ProjectCard } from "@/components/project-card";
 import { OtherProjectCard } from "@/components/other-project-card";
+import { useProfileDialog } from "@/components/profile-dialog";
 import {
   iconMap,
   IconArrowRight,
@@ -59,57 +60,129 @@ function SectionHead({
 
 export function About() {
   const { t } = useLang();
+  const { open: openProfile } = useProfileDialog();
+  const copy = {
+    profile: { es: "Perfil", en: "Profile" },
+    principles: { es: "Cómo trabajo", en: "How I work" },
+    track: { es: "Trayectoria", en: "Track record" },
+    openProfile: { es: "Ver perfil completo", en: "View full profile" },
+  };
+  const profileInitials = profile.name
+    .split(" ")
+    .filter((part) => /^[A-Za-zÁÉÍÓÚÑ]/.test(part))
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("");
+
   return (
-    <section id="about" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="about" className="mx-auto w-full max-w-[92rem] px-5 pt-20 pb-12 sm:px-8 sm:pt-28 sm:pb-16 lg:px-12">
       <SectionHead number="01" title={t(ui.aboutLabel)} />
 
-      <div className="grid grid-cols-12 gap-x-4 gap-y-10">
+      <div className="grid grid-cols-12 gap-x-4 gap-y-12">
         <GsapReveal className="col-span-12 lg:col-span-7">
-          <p className="display max-w-3xl text-[1.6rem] leading-[1.24] text-fg sm:text-[2.1rem]">
+          <p className="display max-w-2xl text-[1.45rem] leading-[1.32] text-fg sm:text-[1.8rem]">
             {t(about.lead)}
           </p>
-          <p className="mt-7 max-w-xl text-[0.92rem] leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl text-[0.92rem] leading-relaxed text-muted">
             {t(about.body)}
           </p>
         </GsapReveal>
 
         <GsapReveal className="col-span-12 lg:col-span-4 lg:col-start-9" delay={0.08}>
-          <ul className="border-t border-line">
-            {about.values.map((value, index) => (
-              <li key={value.title.es} className="border-b border-line py-4">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[0.62rem] text-muted">
-                    0{index + 1}
-                  </span>
-                  <h3 className="text-[0.95rem] font-medium text-fg">
-                    {t(value.title)}
-                  </h3>
+          <div className="border border-line">
+            <p className="border-b border-line px-5 py-3 font-mono text-[0.6rem] tracking-[0.16em] text-muted uppercase">
+              {t(copy.profile)}
+            </p>
+            <dl className="grid grid-cols-2">
+              {about.facts.map((fact) => (
+                <div
+                  key={fact.label.es}
+                  className="border-b border-line px-5 py-4 even:border-l [&:nth-last-child(-n+2)]:border-b-0"
+                >
+                  <dt className="font-mono text-[0.56rem] tracking-[0.14em] text-muted uppercase">
+                    {t(fact.label)}
+                  </dt>
+                  <dd className="mt-1.5 text-[0.88rem] text-fg">{t(fact.value)}</dd>
                 </div>
-                <p className="mt-1.5 pl-8 text-[0.83rem] leading-relaxed text-muted">
-                  {t(value.body)}
-                </p>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </dl>
+            <div className="border-t border-line">
+              <button
+                type="button"
+                onClick={openProfile}
+                aria-haspopup="dialog"
+                className="group flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-ink/60"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="grid size-8 place-items-center border border-line-2 bg-ink-2 font-mono text-[0.62rem] tracking-wide text-accent">
+                    {profileInitials}
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="font-mono text-[0.6rem] tracking-[0.16em] text-muted uppercase">
+                      {t(copy.profile)}
+                    </span>
+                    <span className="mt-0.5 text-[0.86rem] text-fg">{profile.name}</span>
+                  </span>
+                </span>
+                <span className="flex items-center gap-2 font-mono text-[0.62rem] tracking-[0.04em] text-muted transition-colors group-hover:text-accent">
+                  <span className="hidden sm:inline">{t(copy.openProfile)}</span>
+                  <IconArrowRight
+                    width={13}
+                    height={13}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
+                </span>
+              </button>
+            </div>
+          </div>
         </GsapReveal>
       </div>
 
-      <div className="mt-16 border-t border-line">
-        {experience.map((job, index) => (
-          <GsapReveal key={job.role.es} delay={index * 0.04}>
-            <div className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-1 border-b border-line py-5 transition-colors hover:bg-ink-2/60">
-              <span className="col-span-12 font-mono text-[0.66rem] text-muted sm:col-span-2">
-                {t(job.period)}
-              </span>
-              <h3 className="col-span-12 text-[0.98rem] text-fg sm:col-span-5">
-                {t(job.role)}
-              </h3>
-              <span className="col-span-12 font-mono text-[0.7rem] text-muted sm:col-span-5 sm:text-right">
-                {t(job.org)}
-              </span>
-            </div>
-          </GsapReveal>
-        ))}
+      <div className="mt-16">
+        <p className="mono-xs mb-6">{t(copy.principles)}</p>
+        <div className="grid grid-cols-1 gap-px border-t border-line bg-line sm:grid-cols-3">
+          {about.values.map((value, index) => (
+            <GsapReveal key={value.title.es} className="h-full" delay={index * 0.06}>
+              <div className="flex h-full flex-col bg-ink px-0 py-6 sm:px-7 sm:first:pl-0 sm:last:pr-0">
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-[0.6rem] text-accent">
+                    0{index + 1}
+                  </span>
+                  <h3 className="text-[0.98rem] font-medium text-fg">
+                    {t(value.title)}
+                  </h3>
+                </div>
+                <p className="mt-3 text-[0.85rem] leading-relaxed text-muted">
+                  {t(value.body)}
+                </p>
+              </div>
+            </GsapReveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-16">
+        <p className="mono-xs mb-4">{t(copy.track)}</p>
+        <div className="border-t border-line">
+          {experience.map((job, index) => (
+            <GsapReveal key={job.role.es} delay={index * 0.04}>
+              <div className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-1 border-b border-line py-5 transition-colors hover:bg-ink-2/60">
+                <span className="col-span-12 flex items-center gap-2.5 font-mono text-[0.66rem] text-muted sm:col-span-3">
+                  {job.current && (
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
+                  )}
+                  {t(job.period)}
+                </span>
+                <h3 className="col-span-12 text-[0.98rem] text-fg sm:col-span-5">
+                  {t(job.role)}
+                </h3>
+                <span className="col-span-12 font-mono text-[0.7rem] text-muted sm:col-span-4 sm:text-right">
+                  {t(job.org)}
+                </span>
+              </div>
+            </GsapReveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -119,10 +192,10 @@ export function Work() {
   const { t } = useLang();
 
   return (
-    <section id="work" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="work" className="mx-auto w-full max-w-[92rem] px-5 pt-16 pb-20 sm:px-8 sm:pt-20 sm:pb-28 lg:px-12">
       <SectionHead number="02" title={t(ui.workLabel)} note={t(ui.workIntro)} />
 
-      <div className="border-t border-line">
+      <div className="grid gap-4 sm:gap-5">
         {projects.map((project, index) => (
           <GsapReveal key={project.slug} delay={index * 0.03}>
             <ProjectCard project={project} index={index} />
