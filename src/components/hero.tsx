@@ -105,7 +105,10 @@ export function Hero() {
               <span data-hero-line className="block overflow-hidden pb-[0.04em]">
                 <span
                   className="block italic will-change-transform"
-                  style={{ color: "var(--color-accent)" }}
+                  style={{
+                    color: "var(--color-neon)",
+                    textShadow: "0 0 42px color-mix(in oklab, var(--color-neon) 32%, transparent)",
+                  }}
                 >
                   {t({ es: "que aguantan", en: "that hold up" })}
                 </span>

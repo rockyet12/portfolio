@@ -8,15 +8,17 @@
   --font-display: var(--font-instrument), "Iowan Old Style", "Palatino Linotype",
     Palatino, Georgia, serif;
 
-  --color-ink: #0a0a0b;
-  --color-ink-2: #0e0e10;
-  --color-paper: #f4f2ee;
-  --color-line: #1d1d20;
-  --color-line-2: #2a2a2f;
-  --color-fg: #ecebe7;
-  --color-muted: #8e8c86;
-  --color-accent: #d4f24a;
-  --color-warm: #e8763f;
+  --color-ink: #0b0a09;
+  --color-ink-2: #11100e;
+  --color-paper: #f4f1ec;
+  --color-line: #211e1a;
+  --color-line-2: #302b25;
+  --color-fg: #eeeae4;
+  --color-muted: #938d84;
+  --color-accent: #e5b37e;
+  --color-warm: #d97a4a;
+  --color-neon: #c084fc;
+  --color-fig: #cdf25e;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -59,7 +61,7 @@
 
   ::selection {
     background: var(--color-accent);
-    color: #12130a;
+    color: #1a130a;
   }
 
   :focus-visible {
@@ -85,11 +87,11 @@
     background: var(--color-ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: #2f2f34;
+    background: #33302b;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #43434a;
+    background: #48433c;
   }
 }
 
@@ -114,6 +116,64 @@
     text-transform: uppercase;
     color: #b6b3ab;
   }
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes panel-swap {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .overlay-in {
+    animation: overlay-in 0.28s var(--ease-out-expo) both;
+  }
+
+  .dialog-in {
+    animation: dialog-in 0.42s var(--ease-out-expo) both;
+  }
+
+  .panel-swap {
+    animation: panel-swap 0.4s var(--ease-out-expo) both;
+  }
+
+  .bar-grow {
+    transform-origin: left center;
+    animation: bar-grow 0.9s var(--ease-out-expo) both;
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
 
   .link-underline {
     position: relative;
