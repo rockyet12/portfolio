@@ -17,8 +17,14 @@ export const codeSamples: CodeSample[] = [
       en: "The rule lives in the entity, not the controller. If someone tries to break it, an invalid order simply can't exist.",
     },
     lang: "csharp",
-    file: "Burger.Domain/Entities/Order.cs",
-    code: `public void AddItem(Guid productId, string productName, decimal unitPrice, int quantity)
+    file: "GiuCrew.Core/Entities/Order.cs",
+    code: `public void AddItem(
+    Guid productId,
+    string productName,
+    decimal unitPrice,
+    int quantity,
+    IEnumerable<string>? removedIngredients = null
+)
 {
     EnsurePending();
     if (productId == Guid.Empty)
@@ -29,16 +35,22 @@ export const codeSamples: CodeSample[] = [
             "Quantity must be greater than zero."
         );
 
-    var existingItem = _items.FirstOrDefault(item => item.ProductId == productId);
+    // Dos combos del mismo producto con distinta personalizacion son lineas
+    // distintas: "con bacon" y "sin bacon" no se pueden fusionar en una.
+    var existingItem = _items.FirstOrDefault(item =>
+        item.ProductId == productId && item.HasSameCustomization(removedIngredients)
+    );
     if (existingItem is not null)
     {
         int newQuantity = checked(existingItem.Quantity + quantity);
         existingItem.UpdateQuantity(newQuantity);
+        RecalculateTotals();
         return;
     }
 
-    var item = new OrderItem(Id, productId, productName, unitPrice, quantity);
+    var item = new OrderItem(Id, productId, productName, unitPrice, quantity, removedIngredients);
     _items.Add(item);
+    RecalculateTotals();
 }`,
     points: [
       {
@@ -53,6 +65,10 @@ export const codeSamples: CodeSample[] = [
         es: "checked evita un desbordamiento silencioso al sumar cantidades.",
         en: "checked prevents a silent overflow when adding quantities.",
       },
+      {
+        es: "La personalización forma parte de la identidad de la línea: «con bacon» y «sin bacon» no se fusionan.",
+        en: "Customization is part of the line's identity: 'with bacon' and 'without bacon' never merge.",
+      },
     ],
   },
   {
@@ -63,7 +79,7 @@ export const codeSamples: CodeSample[] = [
       en: "Expected errors are returned, not thrown. The compiler forces you to check the result before using it.",
     },
     lang: "csharp",
-    file: "Burger.Application/Common/Result.cs",
+    file: "GiuCrew.Core/Common/Result.cs",
     code: `public class Result
 {
     protected Result(bool isSuccess, Error? error)
@@ -113,15 +129,21 @@ export const codeSamples: CodeSample[] = [
       en: "One handler per operation: read, apply the domain rule, translate the exception into an application error.",
     },
     lang: "csharp",
-    file: "Burger.Application/Orders/ConfirmOrder/ConfirmOrderHandler.cs",
+    file: "GiuCrew.Core/Orders/ConfirmOrder/ConfirmOrderHandler.cs",
     code: `public async Task<Result> HandleAsync(
     ConfirmOrderCommand command,
+    CurrentUser user,
     CancellationToken cancellationToken = default
 )
 {
     var order = await _orders.GetByIdAsync(command.OrderId, cancellationToken);
     if (order is null)
-        return Error.NotFound("order.not_found", "Order was not found.");
+        return Error.NotFound("order.not_found", "No encontramos ese pedido.");
+
+    // Un cliente no puede confirmar el pedido de otro.
+    var access = user.EnsureCanAccessCustomer(order.CustomerId);
+    if (access.IsFailure)
+        return access.Error;
 
     try
     {
@@ -149,6 +171,10 @@ export const codeSamples: CodeSample[] = [
       {
         es: "El handler depende de interfaces, no de EF Core, así se testea con mocks.",
         en: "The handler depends on interfaces, not EF Core, so it's tested with mocks.",
+      },
+      {
+        es: "La autorización se valida en el caso de uso: un cliente no confirma el pedido de otro.",
+        en: "Authorization is enforced in the use case: a customer cannot confirm someone else's order.",
       },
     ],
   },

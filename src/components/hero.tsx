@@ -112,14 +112,14 @@ export function Hero() {
               data-fade
               className="mt-7 flex flex-wrap items-center gap-2.5"
             >
-              <a href="#work" className="btn-solid">
+              <a href="#work" className="btn-comic">
                 {t(ui.ctaWork)}
                 <IconArrowRight width={14} height={14} />
               </a>
-              <a href="#contact" className="btn-hard">
+              <a href="#contact" className="btn-comic-ghost">
                 {t(ui.ctaContact)}
               </a>
-              <Link href="/cv" className="btn-hard">
+              <Link href="/cv" className="btn-comic-ghost">
                 {t(ui.ctaCv)}
               </Link>
             </div>

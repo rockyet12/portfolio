@@ -243,7 +243,7 @@ export function Services() {
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
           href="#contact"
-          className="group inline-flex items-center gap-2 btn-solid"
+          className="group inline-flex items-center gap-2 btn-comic"
         >
           {t(ui.ctaContact)}
           <IconArrowRight

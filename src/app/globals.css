@@ -271,33 +271,6 @@
     color: var(--color-fg);
   }
 
-  /* Glitch por desplazamiento de canales de color */
-  .glitch {
-    position: relative;
-    display: inline-block;
-  }
-
-  .glitch::before,
-  .glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.85;
-  }
-
-  .glitch::before {
-    color: var(--color-cyan);
-    transform: translate(-3px, 1px);
-    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
-  }
-
-  .glitch::after {
-    color: #ff5c7a;
-    transform: translate(3px, -1px);
-    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
-  }
-
   .scroll-bar {
     position: fixed;
     top: 0;
@@ -358,10 +331,6 @@
   .marquee-track,
   .caret {
     animation: none;
-  }
-  .glitch::before,
-  .glitch::after {
-    display: none;
   }
   *,
   *::before,

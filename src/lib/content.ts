@@ -224,7 +224,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "14", label: { es: "entidades", en: "entities" } },
+      { value: "17", label: { es: "entidades", en: "entities" } },
       { value: "667", label: { es: "tests", en: "tests" } },
       { value: "71", label: { es: "commits", en: "commits" } },
     ],
@@ -831,8 +831,8 @@ export const about = {
     en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 17 entidades de dominio y 667 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
-    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 17 domain entities and 667 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
+    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en GiuCrew modelé 17 entidades de dominio y 667 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
+    en: "On the backend I work in layers, with tests covering the business rules: in GiuCrew I modelled 17 domain entities and 667 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
   },
   facts: [
     {
@@ -845,7 +845,7 @@ export const about = {
     },
     {
       label: { es: "Experiencia", en: "Experience" },
-      value: { es: "5+ años", en: "5+ years" },
+      value: { es: "6+ años", en: "6+ years" },
     },
     {
       label: { es: "Disponibilidad", en: "Availability" },

@@ -58,7 +58,7 @@ export function CvView() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="btn btn-primary !px-4 !py-2 !text-[0.75rem]"
+            className="btn-comic !px-4 !py-2 !text-[0.72rem]"
           >
             {lang === "es" ? "Guardar como PDF" : "Save as PDF"}
           </button>
@@ -227,7 +227,7 @@ export function CvView() {
       </section>
 
       <div className="no-print mt-10 flex flex-wrap gap-3 border-t border-line pt-6">
-        <Link href="/" className="btn btn-ghost">
+        <Link href="/" className="btn-comic-ghost">
           {lang === "es" ? "Volver al portafolio" : "Back to portfolio"}
         </Link>
       </div>

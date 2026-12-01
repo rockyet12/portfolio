@@ -461,7 +461,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
           {tab === "profile" && (
-            <div key="profile" className="panel-swap grid gap-8 sm:grid-cols-2">
+            <div key="profile" className="grid gap-8 sm:grid-cols-2">
               <div>
                 <p className="mono-xs">{t(copy.summary)}</p>
                 <p className="mt-3 text-[0.86rem] leading-relaxed text-fg/85">
@@ -526,13 +526,13 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
           )}
 
           {tab === "stack" && (
-            <div key="stack" className="panel-swap">
+            <div key="stack" className="">
               <StackChart />
             </div>
           )}
 
           {tab === "track" && (
-            <div key="track" className="panel-swap">
+            <div key="track" className="">
               <p className="mono-xs mb-3">{t(copy.trajectory)}</p>
               <Timeline />
             </div>

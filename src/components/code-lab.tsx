@@ -25,7 +25,7 @@ function tokenize(code: string): Token[][] {
     let match: RegExpExecArray | null;
 
     while ((match = regex.exec(line)) !== null) {
-      if (match[1]) tokens.push({ text: match[1], cls: "text-muted/45 italic" });
+      if (match[1]) tokens.push({ text: match[1], cls: "text-muted italic" });
       else if (match[2]) tokens.push({ text: match[2], cls: "text-[#b9d97a]" });
       else if (match[3]) tokens.push({ text: match[3], cls: "text-[#e0a06a]" });
       else if (match[4]) {
@@ -137,7 +137,7 @@ export function CodeLab() {
             </div>
 
             <div className="relative">
-              <div className="max-h-[540px] overflow-auto">
+              <div className="max-h-[540px] overflow-auto" tabIndex={0}>
                 <pre className="w-max min-w-full p-4 font-mono text-[0.7rem] leading-[1.7] sm:p-5 sm:text-[0.74rem]">
                   <code>
                     {lines.map((tokens, i) => (
