@@ -223,7 +223,7 @@ function Timeline() {
               <span className="flex items-start gap-3">
                 <span className="mt-1.5 flex size-2 shrink-0 items-center justify-center">
                   <span
-                    className={`size-1.5 rounded-full transition-colors ${
+                    className={`size-1.5  transition-colors ${
                       job.current ? "bg-fig" : "bg-line-2"
                     }`}
                   />
@@ -388,7 +388,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
                 {t(profile.role)}
               </p>
               <p className="mt-1 flex items-center gap-1.5 font-mono text-[0.58rem] text-fig sm:text-[0.6rem]">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-fig" />
+                <span aria-hidden="true" className="size-1.5  bg-fig" />
                 {t(ui.available)}
               </p>
             </div>

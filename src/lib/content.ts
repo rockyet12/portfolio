@@ -42,6 +42,7 @@ export const nav = {
   services: { es: "Servicios", en: "Services" } as L,
   work: { es: "Proyectos", en: "Work" } as L,
   stack: { es: "Stack", en: "Stack" } as L,
+  problems: { es: "Problemas", en: "Problems" } as L,
   lab: { es: "Código", en: "Code" } as L,
   teaching: { es: "Docencia", en: "Teaching" } as L,
   contact: { es: "Contacto", en: "Contact" } as L,
@@ -185,29 +186,29 @@ export const projects: Project[] = [
   },
   {
     slug: "gius-crew",
-    name: "Giu's Crew",
+    name: "GiuCrew",
     tagline: {
       es: "Plataforma de pedidos para una hamburguesería, con lógica de negocio bien modelada.",
       en: "Ordering platform for a burger shop, with well-modelled business logic.",
     },
     summary: {
-      es: "Backend en .NET 10 organizado con Clean Architecture y DDD. El dominio modela pedidos, pagos, reembolsos, comprobantes y un programa de puntos con invariantes propias. Cada regla se cubre con pruebas antes de avanzar a la siguiente etapa.",
-      en: "A .NET 10 backend built with Clean Architecture and DDD. The domain models orders, payments, refunds, receipts and a loyalty program with its own invariants. Every rule is covered by tests before moving to the next stage.",
+      es: "Aplicación completa en .NET 10 con Clean Architecture y DDD: dominio, Web API y frontend Blazor WebAssembly, más contratos compartidos. El dominio modela pedidos, pagos, reembolsos, comprobantes y un programa de puntos con invariantes propias. Cada regla se cubre con pruebas antes de avanzar, y las transiciones de estado se validan por método de pago.",
+      en: "A complete .NET 10 application with Clean Architecture and DDD: domain, Web API and a Blazor WebAssembly frontend, plus shared contracts. The domain models orders, payments, refunds, receipts and a loyalty program with its own invariants. Every rule is covered by tests before moving on, and state transitions are validated per payment method.",
     },
     status: {
-      es: "Dominio y Aplicación completos · 277 tests en verde",
-      en: "Domain & Application complete · 277 tests green",
+      es: "Dominio, API y Blazor · 667 tests en verde",
+      en: "Domain, API and Blazor · 667 tests green",
     },
     statusTone: "active",
-    stack: [".NET 10", "C#", "Clean Architecture", "DDD", "xUnit", "Moq", "PostgreSQL"],
+    stack: [".NET 10", "C#", "Clean Architecture", "DDD", "Blazor WASM", "xUnit", "Moq", "PostgreSQL"],
     highlights: [
       {
-        es: "14 entidades de dominio con validaciones encapsuladas e invariantes protegidas.",
-        en: "14 domain entities with encapsulated validation and protected invariants.",
+        es: "17 entidades de dominio con validaciones encapsuladas e invariantes protegidas.",
+        en: "17 domain entities with encapsulated validation and protected invariants.",
       },
       {
-        es: "277 pruebas automatizadas: 215 de dominio y 62 de aplicación, todas en verde.",
-        en: "277 automated tests: 215 for the domain and 62 for the application layer, all green.",
+        es: "667 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
+        en: "667 automated tests across four test projects: domain, application, Web API integration and Blazor, all green.",
       },
       {
         es: "Patrón Result para modelar errores sin usar excepciones como flujo de control.",
@@ -224,7 +225,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "14", label: { es: "entidades", en: "entities" } },
-      { value: "277", label: { es: "tests", en: "tests" } },
+      { value: "667", label: { es: "tests", en: "tests" } },
       { value: "71", label: { es: "commits", en: "commits" } },
     ],
     repo: "https://github.com/rockyet12/Burguer-GIU",
@@ -423,6 +424,24 @@ export type OtherProject = {
 
 export const otherProjects: OtherProject[] = [
   {
+    name: "SportStyle",
+    description: {
+      es: "Sistema de e-commerce deportivo en .NET con cuatro capas (Domain, Application, Infrastructure, Presentation), 21 entidades de dominio y EF Core con migraciones. Lo armé para las Olimpiadas de Informática.",
+      en: "Sports e-commerce system in .NET with four layers (Domain, Application, Infrastructure, Presentation), 21 domain entities and EF Core migrations. Built for the Informatics Olympiad.",
+    },
+    stack: [".NET", "C#", "Clean Architecture", "EF Core", "SQL Server"],
+    repo: "https://github.com/rockyet12/Olimpiada-inet",
+  },
+  {
+    name: "Proyecto-LOG",
+    description: {
+      es: "API de usuarios con Minimal APIs en .NET, separada por funcionalidad. Uno de mis primeros proyectos de backend.",
+      en: "User API with .NET Minimal APIs, split by feature. One of my first backend projects.",
+    },
+    stack: [".NET", "Minimal APIs", "C#"],
+    repo: "https://github.com/rockyet12/Proyecto-LOG",
+  },
+  {
     name: "Tienda don Pedro",
     description: {
       es: "API CRUD de productos con REST, Swagger y GraphQL (HotChocolate) sobre EF Core y MySQL. Proyecto guía para POO.",
@@ -539,8 +558,8 @@ export const skills: SkillGroup[] = [
       "FluentAssertions",
     ],
     note: {
-      es: "Separación por capas, agregados con invariantes y 277 tests automatizados en el proyecto principal.",
-      en: "Layered separation, aggregates with invariants and 277 automated tests on the main project.",
+      es: "Separación por capas, agregados con invariantes y 667 tests automatizados en el proyecto principal.",
+      en: "Layered separation, aggregates with invariants and 667 automated tests on the main project.",
     },
   },
   {
@@ -812,8 +831,8 @@ export const about = {
     en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 14 entidades de dominio y 277 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
-    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 14 domain entities and 277 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
+    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en Giu's Crew modelé 17 entidades de dominio y 667 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
+    en: "On the backend I work in layers, with tests covering the business rules: in Giu's Crew I modelled 17 domain entities and 667 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
   },
   facts: [
     {
