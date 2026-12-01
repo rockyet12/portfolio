@@ -36,13 +36,28 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      - name: Detect custom domain
+        id: domain
+        run: |
+          if [ -f CNAME ] && [ -s CNAME ]; then
+            echo "custom=true" >> "$GITHUB_OUTPUT"
+            echo "Dominio propio detectado: $(cat CNAME)"
+          else
+            echo "custom=false" >> "$GITHUB_OUTPUT"
+            echo "Sin dominio propio: se publica en /portfolio"
+          fi
+
       - name: Build static export
         env:
-          GITHUB_PAGES: "true"
+          CUSTOM_DOMAIN: ${{ steps.domain.outputs.custom }}
         run: npm run build
 
       - name: Disable Jekyll
         run: touch out/.nojekyll
+
+      - name: Copy CNAME into the artifact
+        if: steps.domain.outputs.custom == 'true'
+        run: cp CNAME out/CNAME
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
