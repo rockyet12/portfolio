@@ -48,6 +48,9 @@ src/
     code-samples.ts  fragmentos reales extraídos de los repositorios
 docs/
   content-strategy.md  plan de contenido para Instagram y LinkedIn
+  linkedin-post.md     texto listo para publicar
+  getting-hired.md     cómo anunciar el portafolio y postularte con él
+  custom-domain.md     cómo conectar un dominio propio
 ```
 
 ## Accesibilidad
