@@ -47,11 +47,11 @@ function SectionHead({
   return (
     <div className="mb-8 border-b border-line pb-4 sm:mb-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div className="flex items-baseline gap-3">
+        <div className="flex min-w-0 items-baseline gap-3">
           <span className="border border-line-2 px-1.5 py-0.5 font-mono text-[0.6rem] tracking-[0.1em] text-accent">
             {number}
           </span>
-          <h2 className="display text-[1.6rem] sm:text-[2.3rem]">{title}</h2>
+          <h2 className="display min-w-0 text-[1.35rem] sm:text-[2.3rem]">{title}</h2>
         </div>
         {note && (
           <p className="max-w-md font-mono text-[0.74rem] leading-relaxed text-muted sm:text-right">
@@ -149,7 +149,7 @@ export function About() {
           {about.values.map((value, index) => (
             <GsapReveal key={value.title.es} className="h-full" delay={index * 0.06}>
               <div className="flex h-full flex-col bg-ink px-0 py-6 sm:px-7 sm:first:pl-0 sm:last:pr-0">
-                <div className="flex items-baseline gap-3">
+                <div className="flex min-w-0 items-baseline gap-3">
                   <span className="font-mono text-[0.6rem] text-accent">
                     0{index + 1}
                   </span>
@@ -211,7 +211,7 @@ export function Services() {
                   <span className="grid size-10 place-items-center border border-line-2 bg-ink-2 text-accent transition-colors group-hover:border-accent/50">
                     <ServiceIcon width={18} height={18} />
                   </span>
-                  <div className="flex items-baseline gap-3">
+                  <div className="flex min-w-0 items-baseline gap-3">
                     <span className="font-mono text-[0.6rem] text-accent">{service.number}</span>
                     <h3 className="text-[1.05rem] font-medium text-fg">{t(service.title)}</h3>
                   </div>

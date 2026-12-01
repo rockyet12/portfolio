@@ -52,11 +52,11 @@ export function ProblemSolving() {
     >
       <div className="mb-8 border-b border-line pb-4 sm:mb-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <div className="flex items-baseline gap-3">
+          <div className="flex min-w-0 items-baseline gap-3">
             <span className="border border-line-2 px-1.5 py-0.5 font-mono text-[0.6rem] tracking-[0.1em] text-accent">
               03
             </span>
-            <h2 className="display text-[1.6rem] sm:text-[2.3rem]">
+            <h2 className="display min-w-0 text-[1.35rem] sm:text-[2.3rem]">
               {t({ es: "Cómo resuelvo problemas", en: "How I solve problems" })}
             </h2>
           </div>

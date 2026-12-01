@@ -83,10 +83,10 @@ export function Hero() {
           <span className="mono-xs tabular-nums">[ 01 / 08 ]</span>
         </div>
 
-        <div ref={root} className="grid grid-cols-1 gap-0 lg:grid-cols-[1fr_340px]">
+        <div ref={root} className="grid grid-cols-1 gap-0 sm:grid-cols-[minmax(0,1fr)_min(340px,38%)] sm:gap-6">
           {/* Columna izquierda: titular */}
-          <div className="border-line py-8 lg:border-r lg:py-14 lg:pr-10">
-            <h1 className="display text-[13vw] leading-[0.86] sm:text-[9.5vw] lg:text-[7.4vw]">
+          <div className="border-line py-8 sm:border-r sm:pr-6 sm:py-10 lg:py-14 lg:pr-10">
+            <h1 className="display text-[13vw] leading-[0.86] sm:text-[7vw] md:text-[7.4vw] lg:text-[min(7.4vw,6.5rem)]">
               <span className="block overflow-hidden pb-[0.03em]">
                 <span data-title-line className="block will-change-transform">
                   {t({ es: "Construyo", en: "I build" })}
@@ -147,7 +147,7 @@ export function Hero() {
           </div>
 
           {/* Columna derecha: consola de arranque */}
-          <div className="py-8 lg:py-14 lg:pl-10">
+          <div className="py-8 sm:py-10 lg:py-14 lg:pl-10">
             <div className="box p-4">
               <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5">
                 <span className="size-2 border border-line-2" />
