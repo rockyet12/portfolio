@@ -45,16 +45,20 @@ function SectionHead({
   note?: string;
 }) {
   return (
-    <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-baseline sm:justify-between">
-      <div className="flex items-baseline gap-5">
-        <span className="font-mono text-[0.68rem] text-muted">{number}</span>
-        <h2 className="display text-[2.2rem] sm:text-[3.1rem]">{title}</h2>
+    <div className="mb-8 border-b border-line pb-4 sm:mb-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <div className="flex items-baseline gap-3">
+          <span className="border border-line-2 px-1.5 py-0.5 font-mono text-[0.6rem] tracking-[0.1em] text-accent">
+            {number}
+          </span>
+          <h2 className="display text-[1.6rem] sm:text-[2.3rem]">{title}</h2>
+        </div>
+        {note && (
+          <p className="max-w-md font-mono text-[0.74rem] leading-relaxed text-muted sm:text-right">
+            {note}
+          </p>
+        )}
       </div>
-      {note && (
-        <p className="max-w-xs text-[0.86rem] leading-relaxed text-muted sm:text-right">
-          {note}
-        </p>
-      )}
     </div>
   );
 }
@@ -170,7 +174,7 @@ export function About() {
               <div className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-1 border-b border-line py-5 transition-colors hover:bg-ink-2/60">
                 <span className="col-span-12 flex items-center gap-2.5 font-mono text-[0.66rem] text-muted sm:col-span-3">
                   {job.current && (
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
+                    <span aria-hidden="true" className="size-1.5 shrink-0  bg-accent" />
                   )}
                   {t(job.period)}
                 </span>
@@ -194,7 +198,7 @@ export function Services() {
   const Icon = iconMap.server;
 
   return (
-    <section id="services" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="services" className="mx-auto w-full max-w-[100rem] px-4 py-14 sm:px-6 sm:py-20">
       <SectionHead number="02" title={t(ui.servicesLabel)} note={t(ui.servicesIntro)} />
 
       <div className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
@@ -239,7 +243,7 @@ export function Services() {
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
           href="#contact"
-          className="group inline-flex items-center gap-2 bg-fg px-4 py-2.5 font-mono text-[0.7rem] tracking-[0.04em] text-ink transition-opacity hover:opacity-85"
+          className="group inline-flex items-center gap-2 btn-solid"
         >
           {t(ui.ctaContact)}
           <IconArrowRight
@@ -290,7 +294,7 @@ export function Work() {
 export function Stack() {
   const { t } = useLang();
   return (
-    <section id="stack" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="stack" className="mx-auto w-full max-w-[100rem] px-4 py-14 sm:px-6 sm:py-20">
       <SectionHead number="04" title={t(ui.stackLabel)} note={t(ui.stackIntro)} />
 
       <div className="border-t border-line">
@@ -339,7 +343,7 @@ export function Stack() {
 export function Teaching() {
   const { t } = useLang();
   return (
-    <section id="teaching" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="teaching" className="mx-auto w-full max-w-[100rem] px-4 py-14 sm:px-6 sm:py-20">
       <SectionHead number="06" title={t(ui.teachingLabel)} />
 
       <div className="grid grid-cols-12 gap-x-4 gap-y-12">
@@ -407,8 +411,8 @@ export function Availability() {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-70" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+                <span className="absolute inline-flex size-full animate-ping  bg-accent opacity-70" />
+                <span className="relative inline-flex size-1.5  bg-accent" />
               </span>
               <span className="font-mono text-[0.7rem] tracking-wide text-fg uppercase">
                 {t(ui.available)}

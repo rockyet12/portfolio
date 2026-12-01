@@ -110,7 +110,7 @@ export function ProjectCard({
                 <div className="mt-3 flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className={`size-1.5 rounded-full ${toneDot[project.statusTone]}`}
+                    className={`size-1.5  ${toneDot[project.statusTone]}`}
                   />
                   <span className={`font-mono text-[0.64rem] ${toneText[project.statusTone]}`}>
                     {t(project.status)}

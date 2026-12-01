@@ -423,6 +423,24 @@ export type OtherProject = {
 
 export const otherProjects: OtherProject[] = [
   {
+    name: "SportStyle",
+    description: {
+      es: "Sistema de e-commerce deportivo en .NET con cuatro capas (Domain, Application, Infrastructure, Presentation), 21 entidades de dominio y EF Core con migraciones. Lo armé para las Olimpiadas de Informática.",
+      en: "Sports e-commerce system in .NET with four layers (Domain, Application, Infrastructure, Presentation), 21 domain entities and EF Core migrations. Built for the Informatics Olympiad.",
+    },
+    stack: [".NET", "C#", "Clean Architecture", "EF Core", "SQL Server"],
+    repo: "https://github.com/rockyet12/Olimpiada-inet",
+  },
+  {
+    name: "Proyecto-LOG",
+    description: {
+      es: "API de usuarios con Minimal APIs en .NET, separada por funcionalidad. Uno de mis primeros proyectos de backend.",
+      en: "User API with .NET Minimal APIs, split by feature. One of my first backend projects.",
+    },
+    stack: [".NET", "Minimal APIs", "C#"],
+    repo: "https://github.com/rockyet12/Proyecto-LOG",
+  },
+  {
     name: "Tienda don Pedro",
     description: {
       es: "API CRUD de productos con REST, Swagger y GraphQL (HotChocolate) sobre EF Core y MySQL. Proyecto guía para POO.",
