@@ -1,6 +1,7 @@
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { CodeLab } from "@/components/code-lab";
+import { ProblemSolving } from "@/components/problem-solving";
 import {
   About,
   Services,
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <ProblemSolving />
         <Work />
         <Stack />
         <CodeLab />

@@ -22,7 +22,7 @@ const boot = [
   "roque@dev ~ % ./init_portfolio.sh",
   "cargando perfil ....... ok",
   "cargando proyectos .... ok",
-  "cargando tests ........ 277 verdes",
+  "cargando tests ........ 667 verdes",
   "listo.",
 ];
 
@@ -194,7 +194,7 @@ export function Hero() {
               className="mt-5 grid grid-cols-3 border border-line"
             >
               {[
-                { v: "277", l: { es: "tests", en: "tests" } },
+                { v: "667", l: { es: "tests", en: "tests" } },
                 {
                   v: String(projects.length + otherProjects.length),
                   l: { es: "proyectos", en: "projects" },

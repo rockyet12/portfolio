@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
-    Consolas, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
     Consolas, monospace;
-  --font-display: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #050505;
-  --color-ink-2: #0c0c0c;
-  --color-paper: #f2f2ee;
-  --color-line: #2b2b2b;
-  --color-line-2: #454545;
-  --color-fg: #f2f2ee;
-  --color-muted: #9a9a94;
-  --color-accent: #b6ff2e;
-  --color-warm: #ff7a45;
-  --color-neon: #b6ff2e;
-  --color-fig: #b6ff2e;
+  /* Spider-Verse: negro tinta, rojo, azul eléctrico, amarillo, blanco papel */
+  --color-ink: #0a0a0f;
+  --color-ink-2: #11111a;
+  --color-paper: #f4f2ea;
+  --color-line: #262633;
+  --color-line-2: #3a3a4d;
+  --color-fg: #f6f4ee;
+  --color-muted: #9c9cad;
+  --color-accent: #ff2d55;
+  --color-warm: #ffb020;
+  --color-neon: #2d7dff;
+  --color-fig: #ff2d55;
+  --color-cyan: #37e0ff;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -51,7 +52,6 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
-    letter-spacing: -0.01em;
   }
 
   a {
@@ -61,11 +61,11 @@
 
   ::selection {
     background: var(--color-accent);
-    color: #000000;
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-warm);
     outline-offset: 2px;
   }
 
@@ -81,125 +81,158 @@
 
   ::-webkit-scrollbar {
     width: 12px;
-    height: 12px;
   }
   ::-webkit-scrollbar-track {
     background: var(--color-ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-line-2);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #5a5a5a;
+    background: var(--color-accent);
   }
 }
 
 @layer components {
-  /* Titular brutalista: monoespaciado, pesado, tracking cerrado */
+  /* Titular estilo cómic: peso extremo, tracking negativo, mayúsculas */
   .display {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.9;
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 0.82;
     text-transform: uppercase;
   }
 
   .mono-xs {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #b4b4ae;
+    color: #b9b9c7;
   }
 
-  /* Caja dura: borde 1px, sin radio, esquina cortada opcional */
-  .box {
-    border: 1px solid var(--color-line-2);
-    border-radius: 0;
+  /* Tramado de cómic (halftone) */
+  .halftone {
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 6px 6px;
+  }
+
+  .halftone-accent {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 55%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 6px 6px;
+  }
+
+  /* Rejilla de puntos global estilo Impresión */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(
+      ellipse 110% 70% at 50% 0%,
+      #000 25%,
+      transparent 80%
+    );
+    mask-image: radial-gradient(
+      ellipse 110% 70% at 50% 0%,
+      #000 25%,
+      transparent 80%
+    );
+  }
+
+  /* Panel inclinado tipo viñeta */
+  .panel {
+    border: 2px solid var(--color-fg);
+    border-radius: 2px;
+    background: var(--color-ink-2);
+    box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.85), 10px 10px 0 0 var(--color-accent);
+  }
+
+  .panel-flat {
+    border: 2px solid var(--color-fg);
+    border-radius: 2px;
     background: var(--color-ink-2);
   }
 
-  .box-accent {
-    border: 1px solid var(--color-accent);
-    border-radius: 0;
+  .panel-accent {
+    border: 2px solid var(--color-accent);
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.8);
   }
 
-  /* Etiqueta de sección estilo prompt de consola */
-  .prompt::before {
-    content: "> ";
-    color: var(--color-accent);
-  }
-
-  /* Sombra dura brutalista, sin blur */
-  .shadow-hard {
-    box-shadow: 4px 4px 0 0 var(--color-line-2);
-  }
-
-  .shadow-hard-accent {
+  /* Botón cómic */
+  .btn-comic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-fg);
+    background: var(--color-fg);
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
     box-shadow: 4px 4px 0 0 var(--color-accent);
+    transition:
+      transform 0.12s linear,
+      box-shadow 0.12s linear;
   }
 
-  /* Botón duro */
-  .btn-hard {
+  .btn-comic:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--color-accent);
+  }
+
+  .btn-comic:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-accent);
+  }
+
+  .btn-comic-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid var(--color-accent);
+    border: 2px solid var(--color-fg);
     background: transparent;
-    padding: 0.6rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-accent);
-    transition:
-      background-color 0.12s linear,
-      color 0.12s linear,
-      transform 0.12s linear,
-      box-shadow 0.12s linear;
-  }
-
-  .btn-hard:hover {
-    background: var(--color-accent);
-    color: #000000;
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 0 var(--color-line-2);
-  }
-
-  .btn-hard:active {
-    transform: translate(0, 0);
-    box-shadow: none;
-  }
-
-  .btn-solid {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 1px solid var(--color-accent);
-    background: var(--color-accent);
-    padding: 0.6rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #000000;
-    font-weight: 700;
+    color: var(--color-fg);
+    box-shadow: 4px 4px 0 0 var(--color-neon);
     transition:
       transform 0.12s linear,
-      box-shadow 0.12s linear;
+      box-shadow 0.12s linear,
+      background-color 0.12s linear;
   }
 
-  .btn-solid:hover {
+  .btn-comic-ghost:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 0 var(--color-line-2);
+    box-shadow: 6px 6px 0 0 var(--color-neon);
+    background: rgba(45, 125, 255, 0.12);
   }
 
-  .btn-solid:active {
-    transform: translate(0, 0);
-    box-shadow: none;
+  .btn-comic-ghost:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-neon);
   }
 
-  /* Enlace con subrayado que se dibuja */
   .link-underline {
     position: relative;
     display: inline-block;
@@ -211,8 +244,8 @@
     left: 0;
     bottom: -2px;
     width: 100%;
-    height: 1px;
-    background: currentColor;
+    height: 2px;
+    background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.3s var(--ease-out-expo);
@@ -223,42 +256,69 @@
     transform-origin: left;
   }
 
-  /* Rejilla de fondo tipo papel milimetrado */
-  .grid-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-    background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 30%, transparent 85%);
-    mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 30%, transparent 85%);
+  /* Etiqueta tipo globo de texto */
+  .tag-comic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--color-fg);
+    background: var(--color-ink);
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-fg);
   }
 
-  /* Barra de progreso de scroll */
+  /* Glitch por desplazamiento de canales de color */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .glitch::before {
+    color: var(--color-cyan);
+    transform: translate(-3px, 1px);
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+
+  .glitch::after {
+    color: #ff5c7a;
+    transform: translate(3px, -1px);
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+
   .scroll-bar {
     position: fixed;
     top: 0;
     left: 0;
-    height: 2px;
+    height: 3px;
     background: var(--color-accent);
     z-index: 70;
     transform-origin: left;
+    box-shadow: 0 0 12px var(--color-accent);
   }
 
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 38s linear infinite;
+    animation: marquee 34s linear infinite;
   }
 
   .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
 
-  /* Parpadeo del cursor */
   .caret {
     display: inline-block;
     width: 0.6ch;
@@ -284,12 +344,24 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
   }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
   .caret {
     animation: none;
+  }
+  .glitch::before,
+  .glitch::after {
+    display: none;
   }
   *,
   *::before,

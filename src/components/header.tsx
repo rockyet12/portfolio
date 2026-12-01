@@ -15,6 +15,7 @@ const socialIcon = {
 const items = [
   { id: "about", label: nav.about },
   { id: "services", label: nav.services },
+  { id: "problems", label: nav.problems },
   { id: "work", label: nav.work },
   { id: "stack", label: nav.stack },
   { id: "lab", label: nav.lab },
