@@ -80,7 +80,7 @@ Cada una sale de algo que ya pasó en tus repos. No hay que inventar nada.
 
 ### Perfil (en este orden)
 1. **Titular:** `Desarrollador Full Stack (.NET + React) · Arreglo y construyo sistemas que otros dejaron a medias · Remoto`
-2. **Acerca de:** las tres primeras líneas son lo único que se ve sin "ver más". Poné ahí el posicionamiento y un número real: "277 tests en verde en mi último proyecto".
+2. **Acerca de:** las tres primeras líneas son lo único que se ve sin "ver más". Poné ahí el posicionamiento y un número real: "713 tests en verde en mi último proyecto".
 3. **Destacado:** el portafolio (https://rockyet12.github.io/portfolio/) y RepoLens (tu pieza más fuerte, con CI pública).
 4. **Experiencia:** los tres puestos reales. En docencia, poné el número: 120+ materiales.
 5. **Habilidades:** solo las que podés defender. C# , .NET, ASP.NET Core, EF Core, React, TypeScript, PostgreSQL, Docker, xUnit.

@@ -196,8 +196,8 @@ export const projects: Project[] = [
       en: "A complete .NET 10 application with Clean Architecture and DDD: domain, Web API and a Blazor WebAssembly frontend, plus shared contracts. The domain models orders, payments, refunds, receipts and a loyalty program with its own invariants. Every rule is covered by tests before moving on, and state transitions are validated per payment method.",
     },
     status: {
-      es: "Dominio, API y Blazor · 667 tests en verde",
-      en: "Domain, API and Blazor · 667 tests green",
+      es: "Dominio, API y Blazor · 713 tests en verde",
+      en: "Domain, API and Blazor · 713 tests green",
     },
     statusTone: "active",
     stack: [".NET 10", "C#", "Clean Architecture", "DDD", "Blazor WASM", "xUnit", "Moq", "PostgreSQL"],
@@ -207,8 +207,8 @@ export const projects: Project[] = [
         en: "17 domain entities with encapsulated validation and protected invariants.",
       },
       {
-        es: "667 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
-        en: "667 automated tests across four test projects: domain, application, Web API integration and Blazor, all green.",
+        es: "713 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
+        en: "713 automated tests across four test projects: domain, application, Web API integration and Blazor, all green.",
       },
       {
         es: "Patrón Result para modelar errores sin usar excepciones como flujo de control.",
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "17", label: { es: "entidades", en: "entities" } },
-      { value: "667", label: { es: "tests", en: "tests" } },
+      { value: "713", label: { es: "tests", en: "tests" } },
       { value: "71", label: { es: "commits", en: "commits" } },
     ],
     repo: "https://github.com/rockyet12/Burguer-GIU",
@@ -558,8 +558,8 @@ export const skills: SkillGroup[] = [
       "FluentAssertions",
     ],
     note: {
-      es: "Separación por capas, agregados con invariantes y 667 tests automatizados en el proyecto principal.",
-      en: "Layered separation, aggregates with invariants and 667 automated tests on the main project.",
+      es: "Separación por capas, agregados con invariantes y 713 tests automatizados en el proyecto principal.",
+      en: "Layered separation, aggregates with invariants and 713 automated tests on the main project.",
     },
   },
   {
@@ -831,8 +831,8 @@ export const about = {
     en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en GiuCrew modelé 17 entidades de dominio y 667 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
-    en: "On the backend I work in layers, with tests covering the business rules: in GiuCrew I modelled 17 domain entities and 667 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
+    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en GiuCrew modelé 17 entidades de dominio y 713 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
+    en: "On the backend I work in layers, with tests covering the business rules: in GiuCrew I modelled 17 domain entities and 713 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
   },
   facts: [
     {
