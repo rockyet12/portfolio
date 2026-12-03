@@ -138,6 +138,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "jobhunter",
+    name: "JobHunter",
+    tagline: {
+      es: "Buscador de empleos remotos que puntúa cada oferta de 0 a 100 contra tu perfil real.",
+      en: "Remote job finder that scores every listing from 0 to 100 against your real profile.",
+    },
+    summary: {
+      es: "Buscador de empleos 100% remotos en .NET 10 con Clean Architecture: Domain, Application, Infrastructure y una Web con Minimal API más SPA estática. Consulta cinco bolsas de trabajo, filtra por región y puntúa cada aviso de 0 a 100 contra el perfil real del portfolio, enriquecido con GitHub y el export oficial de LinkedIn, sin inventar datos que el aviso no declara. Los resultados se guardan en SQLite y se exportan como reportes Markdown, HTML y JSON.",
+      en: "A 100% remote job finder on .NET 10 with Clean Architecture: Domain, Application, Infrastructure and a Web layer with a Minimal API plus a static SPA. It queries five job boards, filters by region and scores each listing from 0 to 100 against the real portfolio profile, enriched with GitHub and the official LinkedIn export, never inventing data the listing does not declare. Results are stored in SQLite and exported as Markdown, HTML and JSON reports.",
+    },
+    status: {
+      es: "Publicado · 339 tests en verde",
+      en: "Published · 339 tests green",
+    },
+    statusTone: "active",
+    stack: [".NET 10", "C#", "Clean Architecture", "Minimal APIs", "SQLite", "xUnit", "JavaScript"],
+    highlights: [
+      {
+        es: "Cinco bolsas de trabajo (Remotive, Jobicy, Arbeitnow, Himalayas, Remote OK) con filtro remoto por región: LATAM, Americas, Worldwide y Argentina/Brasil. Lo on-site e híbrido se descarta.",
+        en: "Five job boards (Remotive, Jobicy, Arbeitnow, Himalayas, Remote OK) with remote-by-region filtering: LATAM, Americas, Worldwide and Argentina/Brazil. On-site and hybrid roles are discarded.",
+      },
+      {
+        es: "Score 0–100 determinístico en cinco dimensiones (skills, rol, remoto/región, seniority y frescura) con veredictos StrongFit, GoodFit y Stretch.",
+        en: "Deterministic 0–100 score across five dimensions (skills, role, remote/region, seniority and freshness) with StrongFit, GoodFit and Stretch verdicts.",
+      },
+      {
+        es: "El perfil sale del portfolio real y se enriquece con la API de GitHub y el export oficial de LinkedIn; nunca se scrapea LinkedIn.",
+        en: "The profile comes from the real portfolio and is enriched with the GitHub API and the official LinkedIn export; LinkedIn is never scraped.",
+      },
+      {
+        es: "339 tests en tres proyectos (Sources, Scoring y Web), con fixtures locales, sin red y en verde.",
+        en: "339 tests across three projects (Sources, Scoring and Web), using local fixtures, no network, all green.",
+      },
+      {
+        es: "Reportes accionables en Markdown, HTML y JSON, con SQLite para persistir avisos y un guion cuando el aviso no declara salario o fecha.",
+        en: "Actionable Markdown, HTML and JSON reports, SQLite to persist listings, and a dash when a listing does not declare salary or date.",
+      },
+    ],
+    metrics: [
+      { value: "339", label: { es: "tests", en: "tests" } },
+      { value: "5", label: { es: "fuentes", en: "sources" } },
+      { value: "5", label: { es: "dimensiones", en: "dimensions" } },
+    ],
+    repo: "https://github.com/rockyet12/JobHunter",
+    featured: true,
+  },
+  {
     slug: "repolens",
     name: "RepoLens",
     tagline: {

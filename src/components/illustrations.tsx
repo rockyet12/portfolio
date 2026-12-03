@@ -1161,7 +1161,171 @@ function RepoLensArt() {
   );
 }
 
+function JobHunterArt() {
+  const { t } = useLang();
+
+  const jobs = [
+    { title: "SENIOR .NET", place: "REMOTE · LATAM", score: "92", verdict: "STRONG", accent: true },
+    { title: "FULL STACK", place: "REMOTE · WORLDWIDE", score: "74", verdict: "GOOD", accent: false },
+    { title: "REACT FRONTEND", place: "REMOTE · AMERICAS", score: "58", verdict: "STRETCH", accent: false },
+  ];
+
+  return (
+    <ArtFrame
+      fig="FIG. 12"
+      caption={t({ es: "5 fuentes · score 0–100", en: "5 sources · score 0–100" })}
+    >
+      <text x="24" y="44" className="fill-muted/70" style={{ ...mono, fontSize: 5.5 }}>
+        {t({ es: "OFERTAS REMOTAS", en: "REMOTE LISTINGS" })}
+      </text>
+
+      {jobs.map((job, index) => {
+        const y = 58 + index * 48;
+        return (
+          <g key={job.title} data-pop>
+            <rect
+              x="24"
+              y={y}
+              width="252"
+              height="40"
+              rx="2"
+              fill="#141210"
+              stroke="currentColor"
+              strokeWidth={1}
+              className={job.accent ? "text-fig/60" : "text-line-2"}
+            />
+            <circle
+              cx="46"
+              cy={y + 20}
+              r="13"
+              fill="#18150f"
+              stroke="currentColor"
+              strokeWidth={1}
+              className={job.accent ? "text-fig" : "text-line-2"}
+            />
+            <text
+              x="46"
+              y={y + 24}
+              textAnchor="middle"
+              className={job.accent ? "fill-fig" : "fill-muted"}
+              style={{ ...mono, fontSize: 7 }}
+            >
+              {job.score}
+            </text>
+            <text
+              x="66"
+              y={y + 18}
+              className={job.accent ? "fill-fg" : "fill-muted"}
+              style={{ ...mono, fontSize: 5.5 }}
+            >
+              {job.title}
+            </text>
+            <text x="66" y={y + 29} className="fill-muted/70" style={{ ...mono, fontSize: 4.2 }}>
+              {job.place}
+            </text>
+            <rect
+              x="222"
+              y={y + 13}
+              width="46"
+              height="14"
+              rx="1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={0.8}
+              className={job.accent ? "text-fig/70" : "text-line-2"}
+            />
+            <text
+              x="245"
+              y={y + 22}
+              textAnchor="middle"
+              className={job.accent ? "fill-fig" : "fill-muted"}
+              style={{ ...mono, fontSize: 3.6 }}
+            >
+              {job.verdict}
+            </text>
+          </g>
+        );
+      })}
+
+      <g data-pop>
+        <circle cx="330" cy="84" r="30" fill="none" stroke="currentColor" strokeWidth="5" className="text-line-2" />
+        <path
+          d="M330 54 A30 30 0 1 1 315.55 57.71"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          className="text-fig"
+          data-draw
+          pathLength={1}
+        />
+        <text
+          x="330"
+          y="91"
+          textAnchor="middle"
+          className="fill-fg"
+          style={{ fontFamily: "var(--font-instrument)", fontSize: 28, letterSpacing: "-0.02em" }}
+        >
+          92
+        </text>
+        <text x="330" y="132" textAnchor="middle" className="fill-fig" style={{ ...mono, fontSize: 4.8 }}>
+          STRONG FIT
+        </text>
+      </g>
+
+      <g data-pop>
+        <text x="300" y="156" className="fill-muted/70" style={{ ...mono, fontSize: 4.2 }}>
+          {t({ es: "FUENTES", en: "SOURCES" })}
+        </text>
+        {["REMOTIVE", "JOBICY", "ARBEITNOW", "HIMALAYAS", "REMOTE OK"].map((source, index) => (
+          <g key={source}>
+            <rect
+              x="300"
+              y={166 + index * 15}
+              width="5"
+              height="5"
+              rx="0.5"
+              className={index === 0 ? "fill-fig" : "fill-line-2"}
+            />
+            <text
+              x="311"
+              y={171 + index * 15}
+              className="fill-muted"
+              style={{ ...mono, fontSize: 4.2 }}
+            >
+              {source}
+            </text>
+          </g>
+        ))}
+      </g>
+
+      <g data-pop>
+        <rect x="24" y="208" width="252" height="22" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <text x="36" y="222" className="fill-muted" style={{ ...mono, fontSize: 4.6 }}>
+          REGION · LATAM · AMERICAS · WORLDWIDE
+        </text>
+        <rect x="24" y="238" width="252" height="22" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <text x="36" y="252" className="fill-muted" style={{ ...mono, fontSize: 4.6 }}>
+          SQLITE · MD / HTML / JSON
+        </text>
+      </g>
+
+      <path
+        data-draw
+        pathLength={1}
+        d="M276 78 C 288 78, 292 84, 299 84"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1}
+        strokeDasharray="3 4"
+        className="text-fig/50"
+      />
+    </ArtFrame>
+  );
+}
+
 const projectArt: Record<string, () => ReactNode> = {
+  jobhunter: JobHunterArt,
   repolens: RepoLensArt,
   "gius-crew": GiusCrewArt,
   "gunter-bar": GunterArt,
