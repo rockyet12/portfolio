@@ -874,8 +874,8 @@ export const softSkills: L[] = [
 
 export const about = {
   lead: {
-    es: "Desarrollador full stack y docente técnico en Buenos Aires. Construyo aplicaciones con C# y .NET sobre Clean Architecture, y frontends con React, Next.js y TypeScript. Cinco años trabajando con personas: enseñando, resolviendo problemas y entregando lo que prometo.",
-    en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Five years working with people: teaching, solving problems and delivering what I commit to.",
+    es: "Desarrollador full stack y docente técnico en Buenos Aires. Construyo aplicaciones con C# y .NET sobre Clean Architecture, y frontends con React, Next.js y TypeScript. Más de seis años trabajando con personas: enseñando, resolviendo problemas y entregando lo que prometo.",
+    en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Over six years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
     es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en GiuCrew modelé 17 entidades de dominio y 713 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
@@ -910,8 +910,8 @@ export const about = {
     {
       title: { es: "Comunicación clara", en: "Clear communication" },
       body: {
-        es: "Cinco años frente a alumnos y clientes: explico decisiones técnicas sin ruido y aviso los riesgos a tiempo.",
-        en: "Five years in front of students and clients: I explain technical decisions plainly and flag risks early.",
+        es: "Más de seis años frente a alumnos y clientes: explico decisiones técnicas sin ruido y aviso los riesgos a tiempo.",
+        en: "Over six years in front of students and clients: I explain technical decisions plainly and flag risks early.",
       },
     },
     {
