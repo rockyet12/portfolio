@@ -1,5 +1,9 @@
 # Cómo usar el portafolio para conseguir trabajo
 
+> **Cifras vigentes (2026-12-11):** GiuCrew 840 tests (Core 365, Application 154, Web API 195,
+> Blazor 126), JobHunter 358, RepoLens 39. Las plantillas de este documento pueden citar
+> números anteriores; actualizalas antes de enviarlas.
+
 Dos objetivos distintos, dos estrategias distintas. El error más común es hacer solo
 el primero y esperar que llegue el segundo.
 

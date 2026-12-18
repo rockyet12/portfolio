@@ -1,5 +1,9 @@
 # Estrategia de contenido — Instagram y LinkedIn
 
+> **Cifras vigentes (2026-12-11):** GiuCrew 840 tests, JobHunter 358, RepoLens 39.
+> Este documento es anterior a esa corrida y puede citar números viejos; para publicar,
+> usá `docs/linkedin-posts.md`.
+
 Objetivo: conseguir clientes de desarrollo (freelance) y, en paralelo, visibilidad para un puesto remoto.
 Este documento no es teoría: cada pieza se apoya en un proyecto y unas métricas que ya existen y se pueden verificar.
 

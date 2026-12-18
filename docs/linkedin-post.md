@@ -1,5 +1,10 @@
 # Publicación para LinkedIn
 
+> **Documento histórico (2026-12-11).** Las cifras de este archivo quedaron desactualizadas.
+> Verificado hoy: GiuCrew 840 tests (Core 365, Application 154, Web API 195, Blazor 126),
+> JobHunter 358, RepoLens 39. Para publicar, usá `docs/linkedin-posts.md`, que ya tiene los
+> números vigentes y el texto actualizado.
+
 Versión lista para copiar y pegar. Todas las cifras salen de correr los tests y los
 audits, no de leer un README.
 
