@@ -107,7 +107,7 @@ function ArtFrame({
             <path
               d="M25 0H0V25"
               fill="none"
-              stroke="#211e1a"
+              stroke="#3a2b4d"
               strokeWidth="1"
             />
           </pattern>
@@ -211,9 +211,9 @@ function BackendGlyph() {
   return (
     <Glyph>
       <g data-pop>
-        <rect x="22" y="22" width="56" height="16" rx="2" fill="#18150f" stroke="currentColor" strokeWidth={1.1} className="text-fig/70" />
-        <rect x="22" y="44" width="56" height="16" rx="2" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
-        <rect x="22" y="66" width="56" height="16" rx="2" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="22" y="22" width="56" height="16" rx="2" fill="#1a1026" stroke="currentColor" strokeWidth={1.1} className="text-fig/70" />
+        <rect x="22" y="44" width="56" height="16" rx="2" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="22" y="66" width="56" height="16" rx="2" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <circle cx="31" cy="30" r="1.8" className="fill-fig" />
         <circle cx="31" cy="52" r="1.8" className="fill-muted/60" />
         <circle cx="31" cy="74" r="1.8" className="fill-muted/60" />
@@ -229,7 +229,7 @@ function FrontendGlyph() {
   return (
     <Glyph>
       <g data-pop>
-        <rect x="18" y="22" width="64" height="56" rx="3" fill="#141210" stroke="currentColor" strokeWidth={1.2} className="text-line-2" />
+        <rect x="18" y="22" width="64" height="56" rx="3" fill="#120b1b" stroke="currentColor" strokeWidth={1.2} className="text-line-2" />
         <path d="M18 36h64" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <circle cx="25" cy="29" r="1.5" className="fill-line-2" />
         <circle cx="31" cy="29" r="1.5" className="fill-line-2" />
@@ -261,8 +261,8 @@ function DataGlyph() {
   return (
     <Glyph>
       <g data-pop>
-        <path d="M28 32v44c0 4 10 7 22 7s22-3 22-7V32" fill="#141210" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
-        <ellipse cx="50" cy="32" rx="22" ry="7" fill="#18150f" stroke="currentColor" strokeWidth={1.2} className="text-fig/70" />
+        <path d="M28 32v44c0 4 10 7 22 7s22-3 22-7V32" fill="#120b1b" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
+        <ellipse cx="50" cy="32" rx="22" ry="7" fill="#1a1026" stroke="currentColor" strokeWidth={1.2} className="text-fig/70" />
         <ellipse cx="50" cy="54" rx="22" ry="7" fill="none" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <circle cx="50" cy="32" r="2" className="fill-fig" />
       </g>
@@ -275,7 +275,7 @@ function AiGlyph() {
   return (
     <Glyph>
       <g data-pop>
-        <circle cx="50" cy="52" r="9" fill="#18150f" stroke="currentColor" strokeWidth={1.3} className="text-fig/80" />
+        <circle cx="50" cy="52" r="9" fill="#1a1026" stroke="currentColor" strokeWidth={1.3} className="text-fig/80" />
         <circle cx="50" cy="52" r="3" className="fill-fig" />
         {[
           [26, 28],
@@ -283,7 +283,7 @@ function AiGlyph() {
           [24, 72],
           [76, 72],
         ].map(([cx, cy]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.4" fill="#18150f" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.4" fill="#1a1026" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
         ))}
       </g>
       <g stroke="currentColor" strokeWidth={1} strokeDasharray="3 4" className="text-line-2">
@@ -300,7 +300,7 @@ function InfraGlyph() {
   return (
     <Glyph>
       <g data-pop>
-        <rect x="20" y="26" width="60" height="48" rx="3" fill="#141210" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
+        <rect x="20" y="26" width="60" height="48" rx="3" fill="#120b1b" stroke="currentColor" strokeWidth={1.1} className="text-line-2" />
         <path d="M30 42l7 7-7 7" fill="none" stroke="currentColor" strokeWidth={1.6} className="text-fig/80" />
         <path d="M46 58h14" stroke="currentColor" strokeWidth={1.6} className="text-fig/80" />
         <rect x="30" y="64" width="8" height="4" rx="1" className="fill-line-2" />
@@ -347,7 +347,7 @@ function Thumb({
       <svg viewBox="0 0 400 240" aria-hidden="true" className="absolute inset-0 block size-full">
         <defs>
           <pattern id={`${hue}-g`} width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="#211e1a" strokeWidth="1" />
+            <path d="M20 0H0V20" fill="none" stroke="#3a2b4d" strokeWidth="1" />
           </pattern>
         </defs>
         <rect width="400" height="240" fill={`url(#${hue}-g)`} opacity="0.5" />
@@ -388,7 +388,7 @@ function Chip({
         width={w}
         height={28}
         rx={2}
-        fill="#18150f"
+        fill="#1a1026"
         stroke="currentColor"
         strokeWidth={1}
         className={accent ? "text-fig/80" : "text-line-2"}
@@ -496,7 +496,7 @@ function GunterArt() {
           width="172"
           height="158"
           rx="3"
-          fill="#141210"
+          fill="#120b1b"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -517,7 +517,7 @@ function GunterArt() {
             width={44}
             height={32}
             rx={2}
-            fill="#1a1712"
+            fill="#23142d"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -531,7 +531,7 @@ function GunterArt() {
             width={44}
             height={32}
             rx={2}
-            fill="#1a1712"
+            fill="#23142d"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -543,7 +543,7 @@ function GunterArt() {
           width="148"
           height="24"
           rx="2"
-          fill="#1a1712"
+          fill="#23142d"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -580,7 +580,7 @@ function GunterArt() {
           width="164"
           height="126"
           rx="3"
-          fill="#141210"
+          fill="#120b1b"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -626,7 +626,7 @@ function BlazorJwtArt() {
           width="164"
           height="46"
           rx="3"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-fig/70"
@@ -644,7 +644,7 @@ function BlazorJwtArt() {
           width="164"
           height="46"
           rx="3"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -699,7 +699,7 @@ function BlazorJwtArt() {
           width="164"
           height="22"
           rx="2"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -745,21 +745,21 @@ function AguaVidaArt() {
         />
         <path
           d="M232 84 c-7 0 -12 5 -12 12 c0 9 12 21 12 21 s12 -12 12 -21 c0 -7 -5 -12 -12 -12 z"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1.2}
           className="text-line-2"
         />
         <path
           d="M304 178 c-7 0 -12 5 -12 12 c0 9 12 21 12 21 s12 -12 12 -21 c0 -7 -5 -12 -12 -12 z"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1.2}
           className="text-line-2"
         />
-        <circle cx="118" cy="132" r="3" fill="#0b0a09" />
-        <circle cx="232" cy="96" r="3" fill="#0b0a09" />
-        <circle cx="304" cy="190" r="3" fill="#0b0a09" />
+        <circle cx="118" cy="132" r="3" fill="#07060a" />
+        <circle cx="232" cy="96" r="3" fill="#07060a" />
+        <circle cx="304" cy="190" r="3" fill="#07060a" />
       </g>
 
       <g data-pop>
@@ -770,7 +770,7 @@ function AguaVidaArt() {
             width="74"
             height="50"
             rx="2"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -785,7 +785,7 @@ function AguaVidaArt() {
             width="60"
             height="42"
             rx="2"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -828,7 +828,7 @@ function CocinaArt() {
           width="112"
           height="24"
           rx="2"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -842,7 +842,7 @@ function CocinaArt() {
           width="128"
           height="24"
           rx="2"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -856,7 +856,7 @@ function CocinaArt() {
           width="112"
           height="24"
           rx="2"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -893,7 +893,7 @@ function CocinaArt() {
               cx={node.cx}
               cy={node.cy}
               r="7"
-              fill="#18150f"
+              fill="#1a1026"
               stroke="currentColor"
               strokeWidth={1}
               className="text-line-2"
@@ -919,7 +919,7 @@ function CocinaArt() {
           width="48"
           height="24"
           rx="2"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -941,10 +941,10 @@ function CocinaArt() {
           className="text-line-2"
         />
 
-        <ellipse cx="200" cy="196" rx="46" ry="12" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <ellipse cx="200" cy="196" rx="46" ry="12" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <path d="M154 196 V230" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <path d="M246 196 V230" stroke="currentColor" strokeWidth={1} className="text-line-2" />
-        <path d="M154 230 a46 12 0 0 0 92 0" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <path d="M154 230 a46 12 0 0 0 92 0" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <ellipse cx="200" cy="196" rx="46" ry="12" fill="none" stroke="currentColor" strokeWidth={1} className="text-fig/50" />
         <text
           x="200"
@@ -979,7 +979,7 @@ function VuelosArt() {
           cx="168"
           cy="160"
           r="88"
-          fill="#141210"
+          fill="#120b1b"
           stroke="currentColor"
           strokeWidth={1.2}
           className="text-line-2"
@@ -1025,7 +1025,7 @@ function VuelosArt() {
             width="88"
             height="44"
             rx="3"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -1130,7 +1130,7 @@ function RepoLensArt() {
       </g>
 
       <g data-pop className="text-line-2">
-        <rect x="300" y="132" width="68" height="58" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} />
+        <rect x="300" y="132" width="68" height="58" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} />
         <text x="308" y="146" className="fill-muted" style={{ ...mono, fontSize: 4.6 }}>
           repolens
         </text>
@@ -1140,7 +1140,7 @@ function RepoLensArt() {
       </g>
 
       <g data-pop>
-        <rect x="72" y="216" width="14" height="14" rx="1" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="72" y="216" width="14" height="14" rx="1" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <path d="M76 223 l3 3 6-7" fill="none" stroke="currentColor" strokeWidth={1.4} className="text-fig" />
         <text x="94" y="226" className="fill-muted" style={{ ...mono, fontSize: 5 }}>
           {t({ es: "DETERMINÍSTICO", en: "DETERMINISTIC" })}
@@ -1189,7 +1189,7 @@ function JobHunterArt() {
               width="252"
               height="40"
               rx="2"
-              fill="#141210"
+              fill="#120b1b"
               stroke="currentColor"
               strokeWidth={1}
               className={job.accent ? "text-fig/60" : "text-line-2"}
@@ -1198,7 +1198,7 @@ function JobHunterArt() {
               cx="46"
               cy={y + 20}
               r="13"
-              fill="#18150f"
+              fill="#1a1026"
               stroke="currentColor"
               strokeWidth={1}
               className={job.accent ? "text-fig" : "text-line-2"}
@@ -1300,11 +1300,11 @@ function JobHunterArt() {
       </g>
 
       <g data-pop>
-        <rect x="24" y="208" width="252" height="22" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="24" y="208" width="252" height="22" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="36" y="222" className="fill-muted" style={{ ...mono, fontSize: 4.6 }}>
           REGION · LATAM · AMERICAS · WORLDWIDE
         </text>
-        <rect x="24" y="238" width="252" height="22" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="24" y="238" width="252" height="22" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="36" y="252" className="fill-muted" style={{ ...mono, fontSize: 4.6 }}>
           SQLITE · MD / HTML / JSON
         </text>
@@ -1351,7 +1351,7 @@ function OopDiagram() {
           width="144"
           height="62"
           rx="3"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1.2}
           className="text-fig/60"
@@ -1392,7 +1392,7 @@ function OopDiagram() {
             width={104}
             height={66}
             rx="3"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className={index === 1 ? "text-fig/70" : "text-line-2"}
@@ -1437,7 +1437,7 @@ function RedesDiagram() {
         </text>
         <path
           d="M282 62 q10 -12 24 -8 q4 -12 20 -10 q18 2 16 14 q14 0 12 12 q-2 12 -16 12 h-40 q-16 0 -16 -10 z"
-          fill="#141210"
+          fill="#120b1b"
           stroke="currentColor"
           strokeWidth={1}
           strokeDasharray="3 4"
@@ -1452,7 +1452,7 @@ function RedesDiagram() {
           width="88"
           height="32"
           rx="4"
-          fill="#18150f"
+          fill="#1a1026"
           stroke="currentColor"
           strokeWidth={1}
           className="text-line-2"
@@ -1504,7 +1504,7 @@ function RedesDiagram() {
             width={84}
             height={26}
             rx="3"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className={index === 1 ? "text-fig/60" : "text-line-2"}
@@ -1529,7 +1529,7 @@ function RedesDiagram() {
             width={40}
             height={26}
             rx="2"
-            fill="#141210"
+            fill="#120b1b"
             stroke="currentColor"
             strokeWidth={1}
             className="text-line-2"
@@ -1555,12 +1555,12 @@ function MaterialDiagram() {
     <ArtFrame fig="FIG. C" caption={t({ es: "material propio · PDF", en: "own materials · PDF" })}>
       <g data-pop>
         <g transform="rotate(-7 176 160)">
-          <rect x="82" y="96" width="180" height="140" rx="3" fill="#100e0b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+          <rect x="82" y="96" width="180" height="140" rx="3" fill="#0d0814" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         </g>
         <g transform="rotate(-3 176 160)">
-          <rect x="88" y="88" width="180" height="140" rx="3" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+          <rect x="88" y="88" width="180" height="140" rx="3" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         </g>
-        <rect x="96" y="78" width="180" height="150" rx="3" fill="#18150f" stroke="currentColor" strokeWidth={1.2} className="text-line-2" />
+        <rect x="96" y="78" width="180" height="150" rx="3" fill="#1a1026" stroke="currentColor" strokeWidth={1.2} className="text-line-2" />
         <path d="M96 104 H276" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="108" y="96" className="fill-fg" style={{ ...mono, fontSize: 6 }}>
           CLASE 01
@@ -1615,7 +1615,7 @@ function TiendaArt() {
   return (
     <Thumb fig="FIG. 07" caption={t({ es: "REST · Swagger · GraphQL", en: "REST · Swagger · GraphQL" })}>
       <g data-pop>
-        <rect x="28" y="52" width="76" height="130" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="28" y="52" width="76" height="130" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <rect x="38" y="62" width="56" height="30" rx="1" className="fill-line-2/60" />
         <path d="M38 130h56" stroke="currentColor" strokeWidth={1} className="text-fig/60" />
         <path d="M38 144h38M38 156h44" stroke="currentColor" strokeWidth={1} className="text-line-2" />
@@ -1624,7 +1624,7 @@ function TiendaArt() {
       </g>
 
       <g data-pop>
-        <rect x="128" y="60" width="112" height="116" rx="3" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="128" y="60" width="112" height="116" rx="3" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <path d="M138 80h56" stroke="currentColor" strokeWidth={2} className="text-fig/70" />
         <path d="M138 96h84M138 108h72M138 120h84M138 132h60" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="138" y="72" className="fill-muted" style={{ ...mono, fontSize: 5.5 }}>
@@ -1634,7 +1634,7 @@ function TiendaArt() {
       </g>
 
       <g data-pop>
-        <rect x="264" y="60" width="108" height="116" rx="3" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="264" y="60" width="108" height="116" rx="3" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="274" y="72" className="fill-muted" style={{ ...mono, fontSize: 5.5 }}>
           GRAPHQL
         </text>
@@ -1647,7 +1647,7 @@ function TiendaArt() {
           { cx: 288, cy: 116, label: "S" },
         ].map((n) => (
           <g key={n.label}>
-            <circle cx={n.cx} cy={n.cy} r="6" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-fig/50" />
+            <circle cx={n.cx} cy={n.cy} r="6" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-fig/50" />
             <circle cx={n.cx} cy={n.cy} r="1.8" className="fill-fig" />
           </g>
         ))}
@@ -1664,13 +1664,13 @@ function VidaAguaArt() {
   return (
     <Thumb fig="FIG. 08" caption={t({ es: "Next.js · formulario", en: "Next.js · form" })}>
       <g data-pop>
-        <rect x="24" y="46" width="196" height="148" rx="3" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="24" y="46" width="196" height="148" rx="3" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="38" y="66" className="fill-fg" style={{ ...mono, fontSize: 6 }}>
           {t({ es: "REPORTE", en: "REPORT" })}
         </text>
         {[80, 104, 128].map((y) => (
           <g key={y}>
-            <rect x="38" y={y} width="166" height="16" rx="1" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+            <rect x="38" y={y} width="166" height="16" rx="1" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
             <path d={`M46 ${y + 11}h${y === 128 ? 40 : 66}`} stroke="currentColor" strokeWidth={1.4} className="text-muted/40" />
           </g>
         ))}
@@ -1680,12 +1680,12 @@ function VidaAguaArt() {
       </g>
 
       <g data-pop>
-        <rect x="240" y="46" width="136" height="148" rx="3" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="240" y="46" width="136" height="148" rx="3" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <path d="M240 120h136" stroke="currentColor" strokeWidth={1} strokeDasharray="4 5" className="text-line-2" />
         <path d="M308 46v148" stroke="currentColor" strokeWidth={1} strokeDasharray="4 5" className="text-line-2" />
         <path d="M268 150q40-62 84-30" fill="none" stroke="currentColor" strokeWidth={1.2} className="text-fig/60" data-draw pathLength={1} />
         <path d="M272 90c-6 0-10 4-10 9 0 7 10 17 10 17s10-10 10-17c0-5-4-9-10-9z" className="fill-fig" />
-        <circle cx="272" cy="99" r="2.4" fill="#0b0a09" />
+        <circle cx="272" cy="99" r="2.4" fill="#07060a" />
       </g>
     </Thumb>
   );
@@ -1708,7 +1708,7 @@ function InventarioArt() {
             width="256"
             height="30"
             rx="2"
-            fill="#18150f"
+            fill="#1a1026"
             stroke="currentColor"
             strokeWidth={1}
             className={layer.accent ? "text-fig/70" : "text-line-2"}
@@ -1736,15 +1736,15 @@ function CssArt() {
     <Thumb fig="FIG. 10" caption={t({ es: "CSS puro · keyframes", en: "pure CSS · keyframes" })}>
       <g data-pop>
         <path d="M60 200 Q160 20 320 150" fill="none" stroke="currentColor" strokeWidth={1} strokeDasharray="4 5" className="text-line-2" />
-        <circle cx="60" cy="200" r="4" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
-        <circle cx="320" cy="150" r="4" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <circle cx="60" cy="200" r="4" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <circle cx="320" cy="150" r="4" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         {[
           { x: 60, y: 200, label: "0%" },
           { x: 190, y: 92, label: "50%" },
           { x: 320, y: 150, label: "100%" },
         ].map((p) => (
           <g key={p.label}>
-            <circle cx={p.x} cy={p.y} r="9" fill="#18150f" stroke="currentColor" strokeWidth={1.2} className="text-fig/60" />
+            <circle cx={p.x} cy={p.y} r="9" fill="#1a1026" stroke="currentColor" strokeWidth={1.2} className="text-fig/60" />
             <circle cx={p.x} cy={p.y} r="3" className="fill-fig" />
             <text x={p.x} y={p.y - 16} textAnchor="middle" className="fill-muted" style={{ ...mono, fontSize: 5 }}>
               {p.label}
@@ -1754,7 +1754,7 @@ function CssArt() {
       </g>
 
       <g data-pop>
-        <rect x="112" y="132" width="86" height="34" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="112" y="132" width="86" height="34" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="122" y="146" className="fill-muted" style={{ ...mono, fontSize: 5 }}>
           @keyframes
         </text>
@@ -1762,7 +1762,7 @@ function CssArt() {
       </g>
 
       <g data-pop>
-        <rect x="240" y="184" width="120" height="26" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="240" y="184" width="120" height="26" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <rect x="248" y="192" width="34" height="10" rx="5" className="fill-fig/30" />
         <circle cx="276" cy="197" r="5" className="fill-fig" />
         <text x="292" y="201" className="fill-muted" style={{ ...mono, fontSize: 5 }}>
@@ -1778,7 +1778,7 @@ function CineArt() {
   return (
     <Thumb fig="FIG. 11" caption={t({ es: "2023 · primer proyecto", en: "2023 · first project" })}>
       <g data-pop>
-        <rect x="92" y="46" width="216" height="148" rx="2" fill="#141210" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <rect x="92" y="46" width="216" height="148" rx="2" fill="#120b1b" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <g key={i}>
             <rect x={i < 3 ? 96 : 290} y={54 + (i % 3) * 48} width="12" height="14" rx="1" className="fill-line-2" />
@@ -1795,7 +1795,7 @@ function CineArt() {
       </g>
 
       <g data-pop>
-        <ellipse cx="200" cy="208" rx="74" ry="10" fill="#18150f" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+        <ellipse cx="200" cy="208" rx="74" ry="10" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
         <text x="200" y="212" textAnchor="middle" className="fill-muted" style={{ ...mono, fontSize: 5 }}>
           SQL SERVER
         </text>
@@ -1828,7 +1828,7 @@ function AvailabilityArt() {
     <div className="relative overflow-hidden border border-line bg-ink-2">
       <svg viewBox="0 0 400 260" aria-hidden="true" className="block w-full">
         <pattern id="avail-grid" width="25" height="25" patternUnits="userSpaceOnUse">
-          <path d="M25 0H0V25" fill="none" stroke="#211e1a" strokeWidth="1" />
+          <path d="M25 0H0V25" fill="none" stroke="#3a2b4d" strokeWidth="1" />
         </pattern>
         <rect width="400" height="260" fill="url(#avail-grid)" opacity="0.5" />
         <text x="24" y="34" className="fill-muted/70" style={mono}>

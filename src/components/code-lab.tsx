@@ -26,14 +26,14 @@ function tokenize(code: string): Token[][] {
 
     while ((match = regex.exec(line)) !== null) {
       if (match[1]) tokens.push({ text: match[1], cls: "text-muted italic" });
-      else if (match[2]) tokens.push({ text: match[2], cls: "text-[#b9d97a]" });
-      else if (match[3]) tokens.push({ text: match[3], cls: "text-[#e0a06a]" });
+      else if (match[2]) tokens.push({ text: match[2], cls: "text-[#d6ffb0]" });
+      else if (match[3]) tokens.push({ text: match[3], cls: "text-[#ff8fa0]" });
       else if (match[4]) {
         const word = match[4];
         const prev = tokens[tokens.length - 1]?.text?.trim();
-        if (KEYWORDS.has(word)) tokens.push({ text: word, cls: "text-[#cfd8a8]" });
-        else if (prev === ".") tokens.push({ text: word, cls: "text-[#9fbcd4]" });
-        else if (/^[A-Z]/.test(word)) tokens.push({ text: word, cls: "text-[#a8c8a0]" });
+        if (KEYWORDS.has(word)) tokens.push({ text: word, cls: "text-[#f6f1ff]" });
+        else if (prev === ".") tokens.push({ text: word, cls: "text-[#c9a6e0]" });
+        else if (/^[A-Z]/.test(word)) tokens.push({ text: word, cls: "text-[#ff5d78]" });
         else tokens.push({ text: word, cls: "text-fg/85" });
       } else if (match[5]) tokens.push({ text: match[5], cls: "" });
       else tokens.push({ text: match[6], cls: "text-muted/60" });

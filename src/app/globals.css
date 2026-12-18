@@ -6,19 +6,19 @@
     Consolas, monospace;
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
-  /* Spider-Verse: negro tinta, rojo, azul eléctrico, amarillo, blanco papel */
-  --color-ink: #0a0a0f;
-  --color-ink-2: #11111a;
-  --color-paper: #f4f2ea;
-  --color-line: #262633;
-  --color-line-2: #3a3a4d;
-  --color-fg: #f6f4ee;
-  --color-muted: #9c9cad;
-  --color-accent: #ff2d55;
-  --color-warm: #ffb020;
-  --color-neon: #2d7dff;
-  --color-fig: #ff2d55;
-  --color-cyan: #37e0ff;
+  /* Neon Vineyard: negro, morado vino, verde neón, rojo y blanco lila */
+  --color-ink: #07060a;
+  --color-ink-2: #131020;
+  --color-paper: #f6f1ff;
+  --color-line: #2b2038;
+  --color-line-2: #49365e;
+  --color-fg: #f6f1ff;
+  --color-muted: #c2b7d7;
+  --color-accent: #8cff3f;
+  --color-warm: #ff3355;
+  --color-neon: #a8487f;
+  --color-fig: #ff3355;
+  --color-cyan: #a8487f;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -47,6 +47,10 @@
   body {
     margin: 0;
     background-color: var(--color-ink);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(140, 255, 63, 0.06), transparent 60%),
+      radial-gradient(48rem 36rem at -5% 15%, rgba(111, 33, 73, 0.28), transparent 65%);
+    background-attachment: fixed;
     color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -61,11 +65,11 @@
 
   ::selection {
     background: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-warm);
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -105,14 +109,14 @@
     font-size: 0.68rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #b9b9c7;
+    color: #c2b7d7;
   }
 
   /* Tramado de cómic (halftone) */
   .halftone {
     background-image: radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.16) 1px,
+      rgba(214, 196, 255, 0.16) 1px,
       transparent 1px
     );
     background-size: 6px 6px;
@@ -135,7 +139,7 @@
     pointer-events: none;
     background-image: radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.12) 1px,
+      rgba(214, 196, 255, 0.12) 1px,
       transparent 1px
     );
     background-size: 22px 22px;
@@ -225,7 +229,7 @@
   .btn-comic-ghost:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 0 var(--color-neon);
-    background: rgba(45, 125, 255, 0.12);
+    background: rgba(168, 72, 127, 0.16);
   }
 
   .btn-comic-ghost:active {

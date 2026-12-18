@@ -23,14 +23,14 @@ function tokenize(code: string): Token[][] {
     let m: RegExpExecArray | null;
     while ((m = regex.exec(line)) !== null) {
       if (m[1]) tokens.push({ text: m[1], cls: "text-muted italic" });
-      else if (m[2]) tokens.push({ text: m[2], cls: "text-[#ffd27a]" });
-      else if (m[3]) tokens.push({ text: m[3], cls: "text-[#ff9a76]" });
+      else if (m[2]) tokens.push({ text: m[2], cls: "text-[#d6ffb0]" });
+      else if (m[3]) tokens.push({ text: m[3], cls: "text-[#ff8fa0]" });
       else if (m[4]) {
         const w = m[4];
         const prev = tokens[tokens.length - 1]?.text?.trim();
-        if (KEYWORDS.has(w)) tokens.push({ text: w, cls: "text-[#7fb0ff]" });
-        else if (prev === ".") tokens.push({ text: w, cls: "text-[#9fd4e8]" });
-        else if (/^[A-Z]/.test(w)) tokens.push({ text: w, cls: "text-[#ff6b8a]" });
+        if (KEYWORDS.has(w)) tokens.push({ text: w, cls: "text-[#f6f1ff]" });
+        else if (prev === ".") tokens.push({ text: w, cls: "text-[#c9a6e0]" });
+        else if (/^[A-Z]/.test(w)) tokens.push({ text: w, cls: "text-[#ff5d78]" });
         else tokens.push({ text: w, cls: "text-fg/85" });
       } else if (m[5]) tokens.push({ text: m[5], cls: "" });
       else tokens.push({ text: m[6], cls: "text-muted/85" });
