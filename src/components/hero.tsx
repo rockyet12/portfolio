@@ -22,7 +22,7 @@ const boot = [
   "roque@dev ~ % ./init_portfolio.sh",
   "cargando perfil ....... ok",
   "cargando proyectos .... ok",
-  "cargando tests ........ 713 verdes",
+  "cargando tests ........ 840 verdes",
   "listo.",
 ];
 
@@ -112,12 +112,12 @@ export function Hero() {
               data-fade
               className="mt-7 flex flex-wrap items-center gap-2.5"
             >
-              <a href="#work" className="btn-comic">
-                {t(ui.ctaWork)}
+              <Link href="/servicios" className="btn-comic">
+                {t({ es: "Ver servicios", en: "See services" })}
                 <IconArrowRight width={14} height={14} />
-              </a>
-              <a href="#contact" className="btn-comic-ghost">
-                {t(ui.ctaContact)}
+              </Link>
+              <a href="#work" className="btn-comic-ghost">
+                {t(ui.ctaWork)}
               </a>
               <Link href="/cv" className="btn-comic-ghost">
                 {t(ui.ctaCv)}
@@ -194,7 +194,7 @@ export function Hero() {
               className="mt-5 grid grid-cols-3 border border-line"
             >
               {[
-                { v: "713", l: { es: "tests", en: "tests" } },
+                { v: "840", l: { es: "tests", en: "tests" } },
                 {
                   v: String(projects.length + otherProjects.length),
                   l: { es: "proyectos", en: "projects" },

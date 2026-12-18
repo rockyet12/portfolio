@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
 import {
   about,
@@ -14,6 +15,7 @@ import {
   socials,
   availability,
 } from "@/lib/content";
+import { diagnosticCta } from "@/lib/offers";
 import { GsapReveal } from "@/components/gsap-reveal";
 import { TeachingDiagram, StackGlyph, AvailabilityDiagram } from "@/components/illustrations";
 import { ProjectCard } from "@/components/project-card";
@@ -241,16 +243,19 @@ export function Services() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a
-          href="#contact"
-          className="group inline-flex items-center gap-2 btn-comic"
-        >
-          {t(ui.ctaContact)}
+        <Link href="/servicios" className="group inline-flex items-center gap-2 btn-comic">
+          {t({ es: "Ver servicios en detalle", en: "See services in detail" })}
           <IconArrowRight
             width={13}
             height={13}
             className="transition-transform duration-300 group-hover:translate-x-0.5"
           />
+        </Link>
+        <a
+          href="#contact"
+          className="inline-flex items-center gap-2 btn-comic-ghost"
+        >
+          {t(ui.ctaContact)}
         </a>
         <p className="font-mono text-[0.66rem] text-muted">{t(ui.contactReply)}</p>
       </div>
@@ -483,6 +488,22 @@ export function Contact() {
             <p className="mt-7 max-w-lg text-[0.92rem] leading-relaxed text-muted">
               {t(ui.contactBody)}
             </p>
+
+            <Link
+              href="/servicios#contacto"
+              className="group mt-6 inline-flex items-center gap-2.5 border border-accent bg-accent/10 px-3 py-2 font-mono text-[0.66rem] tracking-[0.08em] text-fg uppercase transition-colors hover:bg-accent hover:text-ink"
+            >
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 bg-accent transition-colors group-hover:bg-ink"
+              />
+              {t(diagnosticCta.label)}
+              <IconArrowRight
+                width={12}
+                height={12}
+                className="transition-transform duration-300 group-hover:translate-x-0.5"
+              />
+            </Link>
 
             <a
               href={`mailto:${profile.email}`}

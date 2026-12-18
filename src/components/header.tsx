@@ -158,6 +158,16 @@ export function Header() {
               </a>
             ))}
           </nav>
+          <Link
+            href="/servicios"
+            onClick={() => setMenu(false)}
+            className="flex items-baseline justify-between border-b border-line bg-accent px-4 py-3.5 text-ink"
+          >
+            <span className="font-mono text-lg font-bold uppercase">
+              {t({ es: "Servicios en detalle", en: "Services in detail" })}
+            </span>
+            <span className="font-mono text-[0.6rem]">→</span>
+          </Link>
           <a
             href={`mailto:${profile.email}`}
             className="mt-auto px-4 font-mono text-[0.7rem] text-muted"
