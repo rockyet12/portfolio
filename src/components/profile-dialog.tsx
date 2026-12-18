@@ -299,7 +299,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
   const stats = useMemo(
     () => [
       { value: String(totalProjects), label: copy.projects },
-      { value: "277", label: copy.tests },
+      { value: "840", label: copy.tests },
       { value: "120+", label: copy.materials },
       { value: "6+", label: copy.years },
       { value: String(uniqueTech), label: copy.technologies },

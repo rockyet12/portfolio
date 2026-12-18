@@ -149,8 +149,8 @@ export const projects: Project[] = [
       en: "A 100% remote job finder on .NET 10 with Clean Architecture: Domain, Application, Infrastructure and a Web layer with a Minimal API plus a static SPA. It queries five job boards, filters by region and scores each listing from 0 to 100 against the real portfolio profile, enriched with GitHub and the official LinkedIn export, never inventing data the listing does not declare. Results are stored in SQLite and exported as Markdown, HTML and JSON reports.",
     },
     status: {
-      es: "Publicado · 339 tests en verde",
-      en: "Published · 339 tests green",
+      es: "Publicado · 358 tests en verde",
+      en: "Published · 358 tests green",
     },
     statusTone: "active",
     stack: [".NET 10", "C#", "Clean Architecture", "Minimal APIs", "SQLite", "xUnit", "JavaScript"],
@@ -168,8 +168,8 @@ export const projects: Project[] = [
         en: "The profile comes from the real portfolio and is enriched with the GitHub API and the official LinkedIn export; LinkedIn is never scraped.",
       },
       {
-        es: "339 tests en tres proyectos (Sources, Scoring y Web), con fixtures locales, sin red y en verde.",
-        en: "339 tests across three projects (Sources, Scoring and Web), using local fixtures, no network, all green.",
+        es: "358 tests en tres proyectos (Sources, Scoring y Web), con fixtures locales, sin red y en verde.",
+        en: "358 tests across three projects (Sources, Scoring and Web), using local fixtures, no network, all green.",
       },
       {
         es: "Reportes accionables en Markdown, HTML y JSON, con SQLite para persistir avisos y un guion cuando el aviso no declara salario o fecha.",
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "339", label: { es: "tests", en: "tests" } },
+      { value: "358", label: { es: "tests", en: "tests" } },
       { value: "5", label: { es: "fuentes", en: "sources" } },
       { value: "5", label: { es: "dimensiones", en: "dimensions" } },
     ],
@@ -196,8 +196,8 @@ export const projects: Project[] = [
       en: "A tool that analyses any GitHub repository and scores it out of 100 across six dimensions: testing, structure, documentation, automation, dependencies and hygiene. The score comes from a rule engine that runs offline, so the same repository always gets the same number. An optional AI layer writes a summary but never changes the score: the result stays auditable. .NET 10 backend with Clean Architecture and a React 19 + TypeScript frontend.",
     },
     status: {
-      es: "Publicado · CI en verde · 38 tests",
-      en: "Published · CI green · 38 tests",
+      es: "Publicado · CI en verde · 39 tests",
+      en: "Published · CI green · 39 tests",
     },
     statusTone: "active",
     stack: [".NET 10", "ASP.NET Core", "Clean Architecture", "React 19", "TypeScript", "Docker", "GitHub Actions", "OpenAI"],
@@ -207,8 +207,8 @@ export const projects: Project[] = [
         en: "Deterministic rule engine: same repository, same score. The AI writes prose and never adds points.",
       },
       {
-        es: "38 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
-        en: "38 tests across rules, evaluator, parser and the use case, using test doubles and no network.",
+        es: "39 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
+        en: "39 tests across rules, evaluator, parser and the use case, using test doubles and no network.",
       },
       {
         es: "Clean Architecture con dependencias hacia adentro: el dominio no referencia ningún framework.",
@@ -224,7 +224,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "38", label: { es: "tests", en: "tests" } },
+      { value: "39", label: { es: "tests", en: "tests" } },
       { value: "6", label: { es: "dimensiones", en: "dimensions" } },
       { value: "100", label: { es: "puntos", en: "points" } },
     ],
@@ -243,8 +243,8 @@ export const projects: Project[] = [
       en: "A complete .NET 10 application with Clean Architecture and DDD: domain, Web API and a Blazor WebAssembly frontend, plus shared contracts. The domain models orders, payments, refunds, receipts and a loyalty program with its own invariants. Every rule is covered by tests before moving on, and state transitions are validated per payment method.",
     },
     status: {
-      es: "Dominio, API y Blazor · 713 tests en verde",
-      en: "Domain, API and Blazor · 713 tests green",
+      es: "Dominio, API y Blazor · 840 tests en verde",
+      en: "Domain, API and Blazor · 840 tests green",
     },
     statusTone: "active",
     stack: [".NET 10", "C#", "Clean Architecture", "DDD", "Blazor WASM", "xUnit", "Moq", "PostgreSQL"],
@@ -254,8 +254,8 @@ export const projects: Project[] = [
         en: "17 domain entities with encapsulated validation and protected invariants.",
       },
       {
-        es: "713 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
-        en: "713 automated tests across four test projects: domain, application, Web API integration and Blazor, all green.",
+        es: "840 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
+        en: "840 automated tests across four test projects: domain, application, Web API integration and Blazor, all green.",
       },
       {
         es: "Patrón Result para modelar errores sin usar excepciones como flujo de control.",
@@ -272,7 +272,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "17", label: { es: "entidades", en: "entities" } },
-      { value: "713", label: { es: "tests", en: "tests" } },
+      { value: "840", label: { es: "tests", en: "tests" } },
       { value: "71", label: { es: "commits", en: "commits" } },
     ],
     repo: "https://github.com/rockyet12/Burguer-GIU",
@@ -605,8 +605,8 @@ export const skills: SkillGroup[] = [
       "FluentAssertions",
     ],
     note: {
-      es: "Separación por capas, agregados con invariantes y 713 tests automatizados en el proyecto principal.",
-      en: "Layered separation, aggregates with invariants and 713 automated tests on the main project.",
+      es: "Separación por capas, agregados con invariantes y 840 tests automatizados en el proyecto principal.",
+      en: "Layered separation, aggregates with invariants and 840 automated tests on the main project.",
     },
   },
   {
@@ -874,12 +874,12 @@ export const softSkills: L[] = [
 
 export const about = {
   lead: {
-    es: "Desarrollador full stack y docente técnico en Buenos Aires. Construyo aplicaciones con C# y .NET sobre Clean Architecture, y frontends con React, Next.js y TypeScript. Más de seis años trabajando con personas: enseñando, resolviendo problemas y entregando lo que prometo.",
-    en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture, and frontends with React, Next.js and TypeScript. Over six years working with people: teaching, solving problems and delivering what I commit to.",
+    es: "Desarrollador full stack y docente técnico en Buenos Aires. Construyo aplicaciones con C# y .NET sobre Clean Architecture; también frontends con React, Next.js y TypeScript. Llevo más de seis años trabajando con personas: enseñando, resolviendo problemas y cumpliendo lo que prometo.",
+    en: "Full stack developer and technical teacher in Buenos Aires. I build applications with C# and .NET on Clean Architecture; I also build frontends with React, Next.js and TypeScript. Over six years working with people: teaching, solving problems and delivering what I commit to.",
   },
   body: {
-    es: "En el backend trabajo por capas, con pruebas que cubren las reglas de negocio: en GiuCrew modelé 17 entidades de dominio y 713 pruebas, y en Gunter Bar armé una API con dos frontends y Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico con IA opcional, 38 tests y CI en verde. Doy clases de laboratorio de POO y Redes y trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T y busco un equipo donde aportar desde el primer día.",
-    en: "On the backend I work in layers, with tests covering the business rules: in GiuCrew I modelled 17 domain entities and 713 tests, and in Gunter Bar I built an API with two frontends and Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI, 38 tests and green CI. I teach the OOP lab and Networking and have worked as a freelance IT technician since 2020. I'm currently in Generación T's AI-Native program, looking for a team where I can contribute from day one.",
+    es: "Trabajo el backend por capas, con pruebas que cubren las reglas de negocio. En GiuCrew modelé 17 entidades de dominio con 840 pruebas. En Gunter Bar armé una API con dos frontends sobre Docker Compose. Con RepoLens publiqué una herramienta propia: un motor de reglas determinístico, con IA opcional. Tiene 39 tests y CI en verde. Doy clases de laboratorio de POO y Redes. Además, trabajo como técnico informático freelance desde 2020. Hoy curso la formación AI-Native de Generación T. Busco un equipo donde aportar desde el primer día.",
+    en: "I work the backend in layers, with tests covering the business rules. In GiuCrew I modelled 17 domain entities with 840 tests. In Gunter Bar I built an API with two frontends on Docker Compose. With RepoLens I shipped my own tool: a deterministic rule engine with optional AI. It has 39 tests and green CI. I teach the OOP lab and Networking. I also work as a freelance IT technician, and have done so since 2020. I'm currently in Generación T's AI-Native program. I'm looking for a team where I can contribute from day one.",
   },
   facts: [
     {

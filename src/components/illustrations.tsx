@@ -416,7 +416,7 @@ function GiusCrewArt() {
   return (
     <ArtFrame
       fig="FIG. 01"
-      caption={t({ es: "14 entidades · 277 tests", en: "14 entities · 277 tests" })}
+      caption={t({ es: "17 entidades · 840 tests", en: "17 entities · 840 tests" })}
     >
       <path
         data-draw
