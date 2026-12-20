@@ -13,6 +13,7 @@ import {
   softSkills,
 } from "@/lib/content";
 import { IconArrowRight, IconGithub, IconMail } from "@/components/icons";
+import { LegalLinks } from "@/components/legal-links";
 
 const cv = {
   summary: { es: "Perfil", en: "Profile" },
@@ -226,10 +227,11 @@ export function CvView() {
         </div>
       </section>
 
-      <div className="no-print mt-10 flex flex-wrap gap-3 border-t border-line pt-6">
+      <div className="no-print mt-10 flex flex-wrap items-center gap-4 border-t border-line pt-6">
         <Link href="/" className="btn-comic-ghost">
           {lang === "es" ? "Volver al portafolio" : "Back to portfolio"}
         </Link>
+        <LegalLinks className="flex flex-wrap items-center gap-x-4 gap-y-2" />
       </div>
     </main>
   );

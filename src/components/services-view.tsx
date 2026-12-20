@@ -15,6 +15,7 @@ import {
 } from "@/lib/offers";
 import { GsapReveal } from "@/components/gsap-reveal";
 import { LeadForm } from "@/components/lead-form";
+import { LegalLinks } from "@/components/legal-links";
 import {
   IconArrowRight,
   IconArrowUp,
@@ -346,26 +347,29 @@ export function ServicesView() {
       </section>
 
       <footer className="mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.64rem] text-muted">
-            © {new Date().getFullYear()} {profile.name} ·{" "}
-            {t({ es: "Servicios para negocios", en: "Services for businesses" })}
-          </p>
-          <div className="flex items-center gap-5">
-            <Link
-              href="/"
-              className="font-mono text-[0.64rem] text-muted transition-colors hover:text-accent"
-            >
-              {t({ es: "Portafolio", en: "Portfolio" })}
-            </Link>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1.5 font-mono text-[0.64rem] text-muted transition-colors hover:text-accent"
-            >
-              <IconArrowUp width={11} height={11} />
-              {t(ui.backToTop)}
-            </a>
+        <div className="flex flex-col gap-4 border-t border-line pt-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-mono text-[0.64rem] text-muted">
+              © {new Date().getFullYear()} {profile.name} ·{" "}
+              {t({ es: "Servicios para negocios", en: "Services for businesses" })}
+            </p>
+            <div className="flex items-center gap-5">
+              <Link
+                href="/"
+                className="font-mono text-[0.64rem] text-muted transition-colors hover:text-accent"
+              >
+                {t({ es: "Portafolio", en: "Portfolio" })}
+              </Link>
+              <a
+                href="#top"
+                className="inline-flex items-center gap-1.5 font-mono text-[0.64rem] text-muted transition-colors hover:text-accent"
+              >
+                <IconArrowUp width={11} height={11} />
+                {t(ui.backToTop)}
+              </a>
+            </div>
           </div>
+          <LegalLinks className="flex flex-wrap items-center gap-x-4 gap-y-2" />
         </div>
       </footer>
     </>

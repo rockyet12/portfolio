@@ -21,6 +21,7 @@ import { TeachingDiagram, StackGlyph, AvailabilityDiagram } from "@/components/i
 import { ProjectCard } from "@/components/project-card";
 import { OtherProjectCard } from "@/components/other-project-card";
 import { useProfileDialog } from "@/components/profile-dialog";
+import { LegalLinks } from "@/components/legal-links";
 import {
   iconMap,
   IconArrowRight,
@@ -603,9 +604,12 @@ export function Footer() {
         </div>
       </div>
 
-      <p className="mt-8 border-t border-line pt-5 font-mono text-[0.62rem] text-muted/85">
-        © {new Date().getFullYear()} {profile.name} · {t(ui.footerNote)}
-      </p>
+      <div className="mt-8 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-[0.62rem] text-muted/85">
+          © {new Date().getFullYear()} {profile.name} · {t(ui.footerNote)}
+        </p>
+        <LegalLinks className="flex flex-wrap items-center gap-x-4 gap-y-2" />
+      </div>
     </footer>
   );
 }

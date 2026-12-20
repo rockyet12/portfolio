@@ -27,8 +27,8 @@ Abre http://localhost:3000.
 ## Build
 
 ```bash
-npm run build          # build normal (sin basePath)
-GITHUB_PAGES=true npm run build   # build para GitHub Pages (basePath /portfolio)
+npm run build                     # build para GitHub Pages (basePath /portfolio)
+CUSTOM_DOMAIN=true npm run build  # build con dominio propio (sin basePath)
 ```
 
 El resultado queda en `out/`.
