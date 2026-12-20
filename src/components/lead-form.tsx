@@ -1,11 +1,13 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
 import {
   buildLeadMailtoUrl,
   buildLeadWhatsAppUrl,
   emptyLeadValues,
+  leadFieldLimits,
   leadFieldOrder,
   leadFormCopy,
   validateLead,
@@ -104,9 +106,18 @@ export function LeadForm({
     event.preventDefault();
     if (!validateAndFocus()) return;
 
+    // Un <a> real con target y rel evita el problema de window.open con
+    // "noopener": algunos navegadores devuelven null aunque la pestaña se abra,
+    // lo que hacía que el fallback navegara también la pestaña actual.
     const url = buildLeadWhatsAppUrl(values, lang);
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = url;
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
     setStatus(t(leadFormCopy.whatsappOpened));
   };
 
@@ -159,6 +170,7 @@ export function LeadForm({
               type="text"
               autoComplete="name"
               required
+              maxLength={leadFieldLimits.name}
               value={values.name}
               onChange={(event) => setField("name", event.target.value)}
               onBlur={markTouched("name")}
@@ -181,6 +193,7 @@ export function LeadForm({
               type="text"
               autoComplete="organization"
               required
+              maxLength={leadFieldLimits.business}
               value={values.business}
               onChange={(event) => setField("business", event.target.value)}
               onBlur={markTouched("business")}
@@ -204,6 +217,7 @@ export function LeadForm({
             type="text"
             autoComplete="on"
             required
+            maxLength={leadFieldLimits.contact}
             value={values.contact}
             onChange={(event) => setField("contact", event.target.value)}
             onBlur={markTouched("contact")}
@@ -225,6 +239,7 @@ export function LeadForm({
             name="message"
             rows={4}
             required
+            maxLength={leadFieldLimits.message}
             value={values.message}
             onChange={(event) => setField("message", event.target.value)}
             onBlur={markTouched("message")}
@@ -260,7 +275,13 @@ export function LeadForm({
         </p>
 
         <p className="border-t border-line pt-4 font-mono text-[0.66rem] leading-relaxed text-muted/85">
-          {t(leadFormCopy.privacyNote)}
+          {t(leadFormCopy.privacyNote)}{" "}
+          <Link
+            href="/privacidad"
+            className="link-underline text-fg/85 transition-colors hover:text-accent"
+          >
+            {t({ es: "Política de privacidad", en: "Privacy policy" })}
+          </Link>
         </p>
       </form>
     </div>

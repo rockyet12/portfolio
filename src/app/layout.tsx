@@ -52,6 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {
@@ -88,6 +89,22 @@ const jsonLd = {
   ],
 };
 
+// CSP por <meta> para GitHub Pages, que no permite configurar headers.
+// Next sirve los scripts y estilos del sitio desde el mismo origen y usa
+// scripts inline para hidratar (self.__next_f), por eso 'unsafe-inline' es
+// necesario. No se incluye en desarrollo (Turbopack usa eval y HMR).
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export default function RootLayout({
   children,
 }: {
@@ -99,6 +116,14 @@ export default function RootLayout({
       className={geistMono.variable}
       suppressHydrationWarning
     >
+      <head>
+        {process.env.NODE_ENV === "production" && (
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content={contentSecurityPolicy}
+          />
+        )}
+      </head>
       <body>
         <div className="grid-bg" aria-hidden="true" />
         <script

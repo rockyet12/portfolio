@@ -13,6 +13,13 @@ export const emptyLeadValues: LeadValues = {
   message: "",
 };
 
+export const leadFieldLimits: Record<LeadField, number> = {
+  name: 80,
+  business: 120,
+  contact: 120,
+  message: 1000,
+};
+
 export const leadFormCopy = {
   kicker: { es: "Diagnóstico gratuito", en: "Free diagnostic" },
   title: {
@@ -59,6 +66,22 @@ export const leadFormCopy = {
       es: "Contanos brevemente qué necesitás.",
       en: "Tell me briefly what you need.",
     },
+    nameLong: {
+      es: "El nombre es demasiado largo (máximo 80 caracteres).",
+      en: "That name is too long (80 characters max).",
+    },
+    businessLong: {
+      es: "El negocio o rubro es demasiado largo (máximo 120 caracteres).",
+      en: "That business or trade is too long (120 characters max).",
+    },
+    contactLong: {
+      es: "El contacto es demasiado largo (máximo 120 caracteres).",
+      en: "That contact is too long (120 characters max).",
+    },
+    messageLong: {
+      es: "El mensaje es demasiado largo (máximo 1000 caracteres).",
+      en: "That message is too long (1000 characters max).",
+    },
   },
   submitWhatsapp: {
     es: "Abrir WhatsApp con el mensaje",
@@ -92,17 +115,25 @@ export function validateLead(
 ): Partial<Record<LeadField, string>> {
   const errors: Partial<Record<LeadField, string>> = {};
 
-  if (values.name.trim().length < 2) {
+  const name = values.name.trim();
+  if (name.length < 2) {
     errors.name = leadFormCopy.errors.name[lang];
+  } else if (name.length > leadFieldLimits.name) {
+    errors.name = leadFormCopy.errors.nameLong[lang];
   }
 
-  if (!values.business.trim()) {
+  const business = values.business.trim();
+  if (!business) {
     errors.business = leadFormCopy.errors.business[lang];
+  } else if (business.length > leadFieldLimits.business) {
+    errors.business = leadFormCopy.errors.businessLong[lang];
   }
 
   const contact = values.contact.trim();
   if (!contact) {
     errors.contact = leadFormCopy.errors.contactEmpty[lang];
+  } else if (contact.length > leadFieldLimits.contact) {
+    errors.contact = leadFormCopy.errors.contactLong[lang];
   } else {
     const digits = contact.replace(/\D/g, "");
     const isEmail = emailPattern.test(contact);
@@ -114,19 +145,28 @@ export function validateLead(
     }
   }
 
-  if (!values.message.trim()) {
+  const message = values.message.trim();
+  if (!message) {
     errors.message = leadFormCopy.errors.message[lang];
+  } else if (message.length > leadFieldLimits.message) {
+    errors.message = leadFormCopy.errors.messageLong[lang];
   }
 
   return errors;
 }
 
+// Evita saltos de línea o tabs en los campos de una sola línea, que podrían
+// inyectar líneas falsas en el mensaje o en el asunto del mailto.
+function singleLine(value: string): string {
+  return value.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function trimmedLead(values: LeadValues): LeadValues {
   return {
-    name: values.name.trim(),
-    business: values.business.trim(),
-    contact: values.contact.trim(),
-    message: values.message.trim(),
+    name: singleLine(values.name),
+    business: singleLine(values.business),
+    contact: singleLine(values.contact),
+    message: values.message.replace(/\r\n/g, "\n").trim(),
   };
 }
 
