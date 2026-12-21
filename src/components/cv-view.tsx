@@ -11,7 +11,9 @@ import {
   education,
   languages,
   softSkills,
+  ui,
 } from "@/lib/content";
+import { cvPdfHref } from "@/lib/site";
 import { IconArrowRight, IconGithub, IconMail } from "@/components/icons";
 import { LegalLinks } from "@/components/legal-links";
 
@@ -39,7 +41,7 @@ export function CvView() {
   );
 
   return (
-    <main className="print-page mx-auto w-full max-w-3xl px-6 py-10 sm:py-14">
+    <main id="main-content" className="print-page mx-auto w-full max-w-3xl px-6 py-10 sm:py-14">
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/"
@@ -48,7 +50,7 @@ export function CvView() {
           <IconArrowRight width={13} height={13} className="rotate-180" />
           {lang === "es" ? "Portafolio" : "Portfolio"}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={toggle}
@@ -56,6 +58,13 @@ export function CvView() {
           >
             {lang === "es" ? "ES / EN" : "EN / ES"}
           </button>
+          <a
+            href={cvPdfHref}
+            download
+            className="btn-comic-ghost !px-4 !py-2 !text-[0.72rem]"
+          >
+            {t(ui.ctaCv)}
+          </a>
           <button
             type="button"
             onClick={() => window.print()}
@@ -66,7 +75,7 @@ export function CvView() {
         </div>
       </div>
 
-      <header className="border-b border-line pb-5">
+      <header className="print-keep border-b border-line pb-5">
         <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
           {profile.name}
         </h1>

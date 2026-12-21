@@ -304,6 +304,33 @@
     background: var(--color-accent);
     animation: blink 1s step-end infinite;
   }
+
+  /* Enlace para saltar al contenido: oculto hasta recibir foco */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    transform: translateY(-200%);
+    border: 2px solid var(--color-fg);
+    background: var(--color-accent);
+    padding: 0.65rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    transition: transform 0.15s ease;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid var(--color-fg);
+    outline-offset: 3px;
+  }
 }
 
 @keyframes marquee {
@@ -349,13 +376,23 @@
   html,
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
+
+  body {
+    overflow: visible !important;
+  }
+
   .no-print,
   .grid-bg,
-  .scroll-bar {
+  .scroll-bar,
+  .skip-link {
     display: none !important;
   }
+
   .print-page {
     box-shadow: none !important;
     border: 0 !important;
@@ -364,10 +401,62 @@
     max-width: none !important;
     background: #ffffff !important;
   }
-  a {
+
+  /* El CV usa clases del tema (text-fg, text-muted, text-accent, bg-*):
+     en papel hay que forzar tinta oscura y quitar fondos, sombras y bordes
+     decorativos para que nada quede casi blanco o neón sobre blanco. */
+  .print-page,
+  .print-page * {
+    color: #111827 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-page h1,
+  .print-page h2,
+  .print-page h3 {
+    color: #000000 !important;
+  }
+
+  .print-page .text-muted {
+    color: #374151 !important;
+  }
+
+  .print-page .text-fg,
+  .print-page .text-fg\/85 {
     color: #111827 !important;
   }
+
+  .print-page .text-accent {
+    color: #1f2937 !important;
+  }
+
+  .print-page a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  .print-page section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page h1,
+  .print-page h2,
+  .print-page h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-page li > span[aria-hidden="true"] {
+    background-color: #374151 !important;
+  }
+
   @page {
+    size: A4;
     margin: 14mm;
   }
 }
