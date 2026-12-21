@@ -5,11 +5,15 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
 import type { L, Lang } from "@/lib/content";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type Ctx = {
   lang: Lang;
@@ -24,18 +28,24 @@ const STORAGE_KEY = "portfolio-lang";
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("es");
 
-  useEffect(() => {
+  // El script inline del layout ya fijó <html lang> y data-lang antes del
+  // primer pintado. Acá se sincroniza el estado de React antes de pintar
+  // para que el texto no parpadee en español cuando la preferencia es EN.
+  useIsomorphicLayoutEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     let next: Lang | null = null;
 
     if (stored === "es" || stored === "en") {
       next = stored;
-    } else if (navigator.language && !navigator.language.toLowerCase().startsWith("es")) {
+    } else if (
+      navigator.language &&
+      !navigator.language.toLowerCase().startsWith("es")
+    ) {
       next = "en";
     }
 
-    if (next) {
-      queueMicrotask(() => setLangState(next));
+    if (next && next !== "es") {
+      setLangState(next);
     }
   }, []);
 

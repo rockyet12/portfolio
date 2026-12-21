@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
+import { LangToggle } from "@/components/lang-toggle";
 import { profile, ui } from "@/lib/content";
+import { cvPdfHref } from "@/lib/site";
 import {
   offers,
   offersIntro,
@@ -22,10 +24,6 @@ import {
   IconCheck,
   IconMail,
 } from "@/components/icons";
-
-const waHref = `https://wa.me/${profile.phoneHref.replace(/\D/g, "")}?text=${encodeURIComponent(
-  "Hola Roque, vi tu página de servicios y quiero consultarte por mi negocio."
-)}`;
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="mono-xs">{children}</p>;
@@ -60,13 +58,22 @@ function SectionHead({
 }
 
 export function ServicesView() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const waHref = `https://wa.me/${profile.phoneHref.replace(/\D/g, "")}?text=${encodeURIComponent(
+    lang === "es"
+      ? "Hola Roque, vi tu página de servicios y quiero consultarte por mi negocio."
+      : "Hi Roque, I saw your services page and I'd like to ask about my business."
+  )}`;
+  const mailSubject =
+    lang === "es"
+      ? "Consulta por servicios — mi negocio"
+      : "Services enquiry — my business";
 
   return (
     <>
-      <div
+      <header
         id="top"
-        className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
+        className="no-print mx-auto flex w-full max-w-[92rem] flex-wrap items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
       >
         <Link
           href="/"
@@ -77,11 +84,22 @@ export function ServicesView() {
           </span>
           {t({ es: "Volver al portafolio", en: "Back to portfolio" })}
         </Link>
-        <Link href="/cv" className="font-mono text-[0.7rem] text-muted transition-colors hover:text-accent">
-          {t(ui.ctaCv)}
-        </Link>
-      </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <LangToggle />
+          <Link href="/cv" className="font-mono text-[0.7rem] text-muted transition-colors hover:text-accent">
+            {t(ui.ctaCvView)}
+          </Link>
+          <a
+            href={cvPdfHref}
+            download
+            className="font-mono text-[0.7rem] text-muted transition-colors hover:text-accent"
+          >
+            {t(ui.ctaCv)}
+          </a>
+        </div>
+      </header>
 
+      <main id="main-content">
       <section className="mx-auto w-full max-w-[92rem] px-5 pt-10 pb-14 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
         <GsapReveal>
           <Eyebrow>{t(offersIntro.kicker)}</Eyebrow>
@@ -318,7 +336,7 @@ export function ServicesView() {
                   </a>
                   <a
                     href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                      "Consulta por servicios — mi negocio"
+                      mailSubject
                     )}`}
                     className="btn-comic-ghost"
                   >
@@ -345,8 +363,9 @@ export function ServicesView() {
           </div>
         </GsapReveal>
       </section>
+      </main>
 
-      <footer className="mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 lg:px-12">
+      <footer className="no-print mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-4 border-t border-line pt-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-[0.64rem] text-muted">

@@ -12,6 +12,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/components/lang-provider";
+import { useRovingTabs } from "@/components/tabs";
 import {
   availability,
   education,
@@ -83,8 +84,23 @@ export function useProfileDialog() {
 
 export function ProfileDialogProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  const open = useCallback(() => {
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setIsOpen(true);
+  }, []);
+
+  // Al cerrar el diálogo se devuelve el foco al botón que lo abrió.
+  const close = useCallback(() => {
+    setIsOpen(false);
+    window.setTimeout(() => {
+      openerRef.current?.focus();
+      openerRef.current = null;
+    }, 0);
+  }, []);
+
   const value = useMemo(() => ({ open }), [open]);
 
   return (
@@ -283,12 +299,22 @@ function Timeline() {
   );
 }
 
+const profileTabs = ["profile", "stack", "track"] as const;
+type ProfileTab = (typeof profileTabs)[number];
+
 function ProfileDialog({ onClose }: { onClose: () => void }) {
   const { t } = useLang();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
-  const [tab, setTab] = useState<"profile" | "stack" | "track">("profile");
+  const [tab, setTab] = useState<ProfileTab>("profile");
   const [copied, setCopied] = useState(false);
+  const { getTabProps, getPanelProps } = useRovingTabs<ProfileTab>({
+    ids: profileTabs,
+    activeId: tab,
+    onChange: setTab,
+    idPrefix: "profile-dialog",
+    singlePanel: false,
+  });
 
   const uniqueTech = useMemo(
     () => new Set(skills.flatMap((group) => group.items)).size,
@@ -359,7 +385,6 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
     { id: "stack" as const, label: copy.tabs.stack },
     { id: "track" as const, label: copy.tabs.track },
   ];
-
   return createPortal(
     <div
       className="overlay-in fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-ink/80 p-3 backdrop-blur-md sm:p-6"
@@ -440,10 +465,8 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
           {tabs.map((item) => (
             <button
               key={item.id}
-              role="tab"
               type="button"
-              aria-selected={tab === item.id}
-              onClick={() => setTab(item.id)}
+              {...getTabProps(item.id)}
               className={`relative px-3.5 py-3 font-mono text-[0.68rem] tracking-[0.04em] transition-colors ${
                 tab === item.id ? "text-fg" : "text-muted hover:text-fg/80"
               }`}
@@ -460,8 +483,7 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
-          {tab === "profile" && (
-            <div key="profile" className="grid gap-8 sm:grid-cols-2">
+          <div {...getPanelProps("profile")} className="grid gap-8 sm:grid-cols-2">
               <div>
                 <p className="mono-xs">{t(copy.summary)}</p>
                 <p className="mt-3 text-[0.86rem] leading-relaxed text-fg/85">
@@ -522,21 +544,16 @@ function ProfileDialog({ onClose }: { onClose: () => void }) {
                   ))}
                 </ul>
               </div>
-            </div>
-          )}
+          </div>
 
-          {tab === "stack" && (
-            <div key="stack" className="">
-              <StackChart />
-            </div>
-          )}
+          <div {...getPanelProps("stack")}>
+            <StackChart />
+          </div>
 
-          {tab === "track" && (
-            <div key="track" className="">
-              <p className="mono-xs mb-3">{t(copy.trajectory)}</p>
-              <Timeline />
-            </div>
-          )}
+          <div {...getPanelProps("track")}>
+            <p className="mono-xs mb-3">{t(copy.trajectory)}</p>
+            <Timeline />
+          </div>
         </div>
 
         <div className="shrink-0 border-t border-line px-5 py-3.5 sm:px-7 sm:py-4">

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
+import { LangToggle } from "@/components/lang-toggle";
 import { profile, projects, ui } from "@/lib/content";
 import { contactCta, diagnosticCta, process } from "@/lib/offers";
 import { getNicheOffer, type Niche } from "@/lib/niches";
 import { GsapReveal } from "@/components/gsap-reveal";
 import { LeadForm } from "@/components/lead-form";
 import { LegalLinks } from "@/components/legal-links";
-import { IconArrowRight, IconArrowUp, IconCheck } from "@/components/icons";
+import { IconArrowRight, IconArrowUp, IconCheck, IconMail } from "@/components/icons";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="mono-xs">{children}</p>;
@@ -55,9 +56,9 @@ export function NicheView({ niche }: { niche: Niche }) {
 
   return (
     <>
-      <div
+      <header
         id="top"
-        className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
+        className="no-print mx-auto flex w-full max-w-[92rem] flex-wrap items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
       >
         <Link
           href="/servicios"
@@ -68,14 +69,18 @@ export function NicheView({ niche }: { niche: Niche }) {
           </span>
           {t({ es: "Volver a servicios", en: "Back to services" })}
         </Link>
-        <Link
-          href="/"
-          className="font-mono text-[0.7rem] text-muted transition-colors hover:text-accent"
-        >
-          {t({ es: "Portafolio", en: "Portfolio" })}
-        </Link>
-      </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <LangToggle />
+          <Link
+            href="/"
+            className="font-mono text-[0.7rem] text-muted transition-colors hover:text-accent"
+          >
+            {t({ es: "Portafolio", en: "Portfolio" })}
+          </Link>
+        </div>
+      </header>
 
+      <main id="main-content">
       <section className="mx-auto w-full max-w-[92rem] px-5 pt-10 pb-14 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
         <GsapReveal>
           <Eyebrow>{t(niche.kicker)}</Eyebrow>
@@ -167,20 +172,32 @@ export function NicheView({ niche }: { niche: Niche }) {
               <p className="mt-4 max-w-2xl text-[0.88rem] leading-relaxed text-muted">
                 {t(proof.tagline)}
               </p>
-              {proof.repo && (
+              {proof.private ? (
                 <a
-                  href={proof.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                    proof.name
+                  )}`}
                   className="group mt-5 inline-flex items-center gap-1.5 font-mono text-[0.7rem] tracking-wide text-fg uppercase transition-colors hover:text-accent"
                 >
-                  {t(ui.viewRepo)}
-                  <IconArrowRight
-                    width={12}
-                    height={12}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5"
-                  />
+                  <IconMail width={12} height={12} />
+                  {t({ es: "Pedir el código", en: "Request the code" })}
                 </a>
+              ) : (
+                proof.repo && (
+                  <a
+                    href={proof.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-5 inline-flex items-center gap-1.5 font-mono text-[0.7rem] tracking-wide text-fg uppercase transition-colors hover:text-accent"
+                  >
+                    {t(ui.viewRepo)}
+                    <IconArrowRight
+                      width={12}
+                      height={12}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                )
               )}
             </article>
           </GsapReveal>
@@ -247,8 +264,9 @@ export function NicheView({ niche }: { niche: Niche }) {
           </div>
         </GsapReveal>
       </section>
+      </main>
 
-      <footer className="mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 lg:px-12">
+      <footer className="no-print mx-auto w-full max-w-[92rem] px-5 pb-12 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-4 border-t border-line pt-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-[0.64rem] text-muted">

@@ -269,7 +269,7 @@ export function Work() {
 
   return (
     <section id="work" className="mx-auto w-full max-w-[92rem] px-5 pt-16 pb-20 sm:px-8 sm:pt-20 sm:pb-28 lg:px-12">
-      <SectionHead number="03" title={t(ui.workLabel)} note={t(ui.workIntro)} />
+      <SectionHead number="04" title={t(ui.workLabel)} note={t(ui.workIntro)} />
 
       <div className="grid gap-4 sm:gap-5">
         {projects.map((project, index) => (
@@ -301,7 +301,7 @@ export function Stack() {
   const { t } = useLang();
   return (
     <section id="stack" className="mx-auto w-full max-w-[100rem] px-4 py-14 sm:px-6 sm:py-20">
-      <SectionHead number="04" title={t(ui.stackLabel)} note={t(ui.stackIntro)} />
+      <SectionHead number="05" title={t(ui.stackLabel)} note={t(ui.stackIntro)} />
 
       <div className="border-t border-line">
         {skills.map((group, index) => {
@@ -350,7 +350,7 @@ export function Teaching() {
   const { t } = useLang();
   return (
     <section id="teaching" className="mx-auto w-full max-w-[100rem] px-4 py-14 sm:px-6 sm:py-20">
-      <SectionHead number="06" title={t(ui.teachingLabel)} />
+      <SectionHead number="07" title={t(ui.teachingLabel)} />
 
       <div className="grid grid-cols-12 gap-x-4 gap-y-12">
         <GsapReveal className="col-span-12 lg:col-span-5">
@@ -569,7 +569,7 @@ export function Contact() {
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="mx-auto w-full max-w-[92rem] px-5 pb-10 sm:px-8 lg:px-12">
+    <footer className="no-print mx-auto w-full max-w-[92rem] px-5 pb-10 sm:px-8 lg:px-12">
       <div className="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-[0.92rem] text-fg">{profile.name}</p>

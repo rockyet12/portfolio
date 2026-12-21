@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useLang } from "@/components/lang-provider";
+import { useRovingTabs } from "@/components/tabs";
 import { codeSamples } from "@/lib/code-samples";
 import { GsapReveal } from "@/components/gsap-reveal";
 import { ui } from "@/lib/content";
@@ -67,15 +68,21 @@ function CopyButton({ code }: { code: string }) {
 
 export function CodeLab() {
   const { t } = useLang();
-  const [activeId, setActiveId] = useState(codeSamples[0].id);
+  const [activeId, setActiveId] = useState<string>(codeSamples[0].id);
   const active = codeSamples.find((s) => s.id === activeId) ?? codeSamples[0];
   const lines = useMemo(() => tokenize(active.code), [active.code]);
+  const { getTabProps, getPanelProps } = useRovingTabs<string>({
+    ids: codeSamples.map((sample) => sample.id),
+    activeId,
+    onChange: setActiveId,
+    idPrefix: "code-lab",
+  });
 
   return (
     <section id="lab" className="mx-auto w-full max-w-[92rem] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-baseline sm:justify-between">
         <div className="flex items-baseline gap-5">
-          <span className="font-mono text-[0.68rem] text-muted">05</span>
+          <span className="font-mono text-[0.68rem] text-muted">06</span>
           <h2 className="display text-[2.2rem] sm:text-[3.1rem]">{t(ui.labLabel)}</h2>
         </div>
         <p className="max-w-xs text-[0.86rem] leading-relaxed text-muted sm:text-right">
@@ -94,9 +101,7 @@ export function CodeLab() {
               <button
                 key={sample.id}
                 type="button"
-                role="tab"
-                aria-selected={sample.id === activeId}
-                onClick={() => setActiveId(sample.id)}
+                {...getTabProps(sample.id)}
                 className={`group flex shrink-0 items-baseline gap-3 border-b border-line py-3 text-left transition-colors md:w-full ${
                   sample.id === activeId ? "text-fg" : "text-muted hover:text-fg/80"
                 }`}
@@ -123,7 +128,7 @@ export function CodeLab() {
         </GsapReveal>
 
         <GsapReveal className="col-span-12 min-w-0 lg:col-span-9" delay={0.06}>
-          <div className="min-w-0 border border-line bg-ink-2">
+          <div {...getPanelProps()} className="min-w-0 border border-line bg-ink-2">
             <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="size-1.5  bg-line-2" />

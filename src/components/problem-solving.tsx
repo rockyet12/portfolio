@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLang } from "@/components/lang-provider";
+import { useRovingTabs } from "@/components/tabs";
 import { decisions } from "@/lib/decisions";
 import { GsapReveal } from "@/components/gsap-reveal";
 
@@ -41,9 +42,15 @@ function tokenize(code: string): Token[][] {
 
 export function ProblemSolving() {
   const { t } = useLang();
-  const [activeId, setActiveId] = useState(decisions[0].id);
+  const [activeId, setActiveId] = useState<string>(decisions[0].id);
   const active = decisions.find((d) => d.id === activeId) ?? decisions[0];
   const lines = tokenize(active.code ?? "");
+  const { getTabProps, getPanelProps } = useRovingTabs<string>({
+    ids: decisions.map((decision) => decision.id),
+    activeId,
+    onChange: setActiveId,
+    idPrefix: "problems",
+  });
 
   return (
     <section
@@ -81,9 +88,7 @@ export function ProblemSolving() {
               <button
                 key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={item.id === activeId}
-                onClick={() => setActiveId(item.id)}
+                {...getTabProps(item.id)}
                 className={`w-[84vw] shrink-0 border-2 px-3 py-2.5 text-left transition-colors sm:w-[300px] lg:w-full ${
                   item.id === activeId
                     ? "border-accent bg-accent/10"
@@ -108,7 +113,7 @@ export function ProblemSolving() {
 
         {/* Detalle */}
         <GsapReveal className="min-w-0" delay={0.05}>
-          <div className="panel-flat p-5 sm:p-6">
+          <div {...getPanelProps()} className="panel-flat p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
               {active.tags.map((tag) => (
                 <span key={tag} className="tag-comic">

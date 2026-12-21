@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { useLang } from "@/components/lang-provider";
-import { profile, ui, socials, projects, otherProjects } from "@/lib/content";
+import { profile, ui, socials, projects, otherProjects, type L } from "@/lib/content";
+import { cvPdfHref } from "@/lib/site";
 import {
   IconArrowRight,
   IconGithub,
@@ -18,12 +19,12 @@ const socialIcon = {
   instagram: IconInstagram,
 } as const;
 
-const boot = [
-  "roque@dev ~ % ./init_portfolio.sh",
-  "cargando perfil ....... ok",
-  "cargando proyectos .... ok",
-  "cargando tests ........ 840 verdes",
-  "listo.",
+const boot: L[] = [
+  { es: "roque@dev ~ % ./init_portfolio.sh", en: "roque@dev ~ % ./init_portfolio.sh" },
+  { es: "cargando perfil ....... ok", en: "loading profile ....... ok" },
+  { es: "cargando proyectos .... ok", en: "loading projects .... ok" },
+  { es: "cargando tests ........ 840 verdes", en: "loading tests ........ 840 green" },
+  { es: "listo.", en: "ready." },
 ];
 
 export function Hero() {
@@ -119,9 +120,9 @@ export function Hero() {
               <a href="#work" className="btn-comic-ghost">
                 {t(ui.ctaWork)}
               </a>
-              <Link href="/cv" className="btn-comic-ghost">
+              <a href={cvPdfHref} download className="btn-comic-ghost">
                 {t(ui.ctaCv)}
-              </Link>
+              </a>
             </div>
 
             <div
@@ -149,7 +150,7 @@ export function Hero() {
           {/* Columna derecha: consola de arranque */}
           <div className="py-8 sm:py-10 lg:py-14 lg:pl-10">
             <div className="box p-4">
-              <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5">
+              <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5" aria-hidden="true">
                 <span className="size-2 border border-line-2" />
                 <span className="size-2 border border-line-2" />
                 <span className="size-2 border border-accent bg-accent" />
@@ -170,7 +171,7 @@ export function Hero() {
                           : "text-muted"
                     }
                   >
-                    {line}
+                    {t(line)}
                   </p>
                 ))}
                 {lines >= boot.length && (

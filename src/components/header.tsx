@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
-import { nav, ui, socials, profile } from "@/lib/content";
+import { LangToggle } from "@/components/lang-toggle";
+import { nav, socials, profile } from "@/lib/content";
 import { IconGithub, IconInstagram, IconLinkedin } from "@/components/icons";
 
 const socialIcon = {
@@ -23,21 +24,18 @@ const items = [
   { id: "contact", label: nav.contact },
 ];
 
-export function Header() {
-  const { lang, toggle, t } = useLang();
-  const [progress, setProgress] = useState(0);
-  const [menu, setMenu] = useState(false);
-  const [time, setTime] = useState("");
+const labels = {
+  sections: { es: "Secciones", en: "Sections" },
+  menu: { es: "Menú de navegación", en: "Navigation menu" },
+  openMenu: { es: "Abrir menú", en: "Open menu" },
+  closeMenu: { es: "Cerrar menú", en: "Close menu" },
+  home: { es: "inicio", en: "home" },
+  servicesDetail: { es: "Servicios en detalle", en: "Services in detail" },
+} as const;
 
-  useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+// Reloj aislado para que el header no se vuelva a renderizar cada segundo.
+function Clock() {
+  const [time, setTime] = useState("");
 
   useEffect(() => {
     const tick = () => {
@@ -56,11 +54,87 @@ export function Header() {
     return () => window.clearInterval(id);
   }, []);
 
+  return (
+    <span className="hidden font-mono text-[0.66rem] text-muted tabular-nums sm:inline">
+      {time}
+    </span>
+  );
+}
+
+export function Header() {
+  const { t } = useLang();
+  const [progress, setProgress] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const hadMenuOpen = useRef(false);
+
   useEffect(() => {
-    document.body.style.overflow = menu ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? window.scrollY / max : 0);
     };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Menú móvil: bloquea scroll, atrapa el foco, cierra con Escape y
+  // devuelve el foco al botón que lo abrió.
+  useEffect(() => {
+    if (!menu) return;
+    hadMenuOpen.current = true;
+
+    const panel = menuRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const getFocusables = () =>
+      Array.from(
+        panel?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+
+    const focusTimer = window.setTimeout(() => getFocusables()[0]?.focus(), 0);
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenu(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusables();
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      const inside = Boolean(panel && active && panel.contains(active));
+
+      if (event.shiftKey && (active === first || !inside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !inside)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menu]);
+
+  useEffect(() => {
+    if (menu || !hadMenuOpen.current) return;
+    hadMenuOpen.current = false;
+    toggleRef.current?.focus();
   }, [menu]);
 
   return (
@@ -76,12 +150,12 @@ export function Header() {
           <Link
             href="#top"
             className="shrink-0 font-mono text-[0.78rem] font-bold tracking-tight text-fg"
-            aria-label={`${profile.name} — inicio`}
+            aria-label={`${profile.name} — ${t(labels.home)}`}
           >
             <span className="text-accent">~/</span>roque
           </Link>
 
-          <nav className="hidden lg:flex lg:items-center" aria-label="Secciones">
+          <nav className="hidden lg:flex lg:items-center" aria-label={t(labels.sections)}>
             {items.map((item) => (
               <a
                 key={item.id}
@@ -94,9 +168,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <span className="hidden font-mono text-[0.66rem] text-muted tabular-nums sm:inline">
-              {time}
-            </span>
+            <Clock />
             <span className="hidden text-line-2 sm:inline">|</span>
             <div className="hidden items-center gap-2 sm:flex">
               {socials.map((social) => {
@@ -115,20 +187,15 @@ export function Header() {
                 );
               })}
             </div>
+            <LangToggle />
             <button
-              type="button"
-              onClick={toggle}
-              aria-label={t(ui.langToggleLabel)}
-              className="border border-line-2 px-1.5 py-0.5 font-mono text-[0.62rem] tracking-wider text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              [{lang === "es" ? "ES" : "EN"}]
-            </button>
-            <button
+              ref={toggleRef}
               type="button"
               onClick={() => setMenu((v) => !v)}
               className="grid size-7 place-items-center border border-line-2 text-muted lg:hidden"
-              aria-label={menu ? "Cerrar menú" : "Abrir menú"}
+              aria-label={t(menu ? labels.closeMenu : labels.openMenu)}
               aria-expanded={menu}
+              aria-controls="mobile-menu"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -139,8 +206,15 @@ export function Header() {
       </header>
 
       {menu && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-ink pt-16 pb-6 lg:hidden">
-          <nav className="flex flex-col border-t border-line" aria-label="Secciones">
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(labels.menu)}
+          className="fixed inset-0 z-40 flex flex-col bg-ink pt-16 pb-6 lg:hidden"
+        >
+          <nav className="flex flex-col border-t border-line" aria-label={t(labels.sections)}>
             {items.map((item, index) => (
               <a
                 key={item.id}
@@ -152,7 +226,7 @@ export function Header() {
                   <span className="text-accent">0{index + 1}</span>{" "}
                   {t(item.label)}
                 </span>
-                <span className="font-mono text-[0.6rem] text-muted">
+                <span aria-hidden="true" className="font-mono text-[0.6rem] text-muted">
                   →
                 </span>
               </a>
@@ -164,9 +238,9 @@ export function Header() {
             className="flex items-baseline justify-between border-b border-line bg-accent px-4 py-3.5 text-ink"
           >
             <span className="font-mono text-lg font-bold uppercase">
-              {t({ es: "Servicios en detalle", en: "Services in detail" })}
+              {t(labels.servicesDetail)}
             </span>
-            <span className="font-mono text-[0.6rem]">→</span>
+            <span aria-hidden="true" className="font-mono text-[0.6rem]">→</span>
           </Link>
           <a
             href={`mailto:${profile.email}`}
