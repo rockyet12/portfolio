@@ -27,12 +27,16 @@ export const leadFormCopy = {
     en: "Tell me what your business needs.",
   },
   body: {
-    es: "Completá los cuatro campos y el mensaje se arma solo. Se abre WhatsApp con todo escrito, o lo mandás por email si preferís. La primera conversación es de veinte minutos, sin costo ni compromiso.",
-    en: "Fill in the four fields and the message builds itself. WhatsApp opens with everything written, or you can send it by email instead. The first conversation takes twenty minutes, at no cost and with no commitment.",
+    es: "Completá los campos y el mensaje se arma solo. Se abre WhatsApp con todo escrito, o lo mandás por email si preferís. La primera conversación es de veinte minutos, sin costo ni compromiso.",
+    en: "Fill in the fields and the message builds itself. WhatsApp opens with everything written, or you can send it by email instead. The first conversation takes twenty minutes, at no cost and with no commitment.",
+  },
+  businessHelp: {
+    es: "Opcional. Si es una consulta personal, podés dejarlo vacío.",
+    en: "Optional. If this is a personal enquiry, you can leave it blank.",
   },
   labels: {
     name: { es: "Nombre", en: "Name" },
-    business: { es: "Negocio o rubro", en: "Business or trade" },
+    business: { es: "Negocio o rubro (opcional)", en: "Business or trade (optional)" },
     contact: { es: "WhatsApp o email", en: "WhatsApp or email" },
     message: { es: "Contanos qué necesitás", en: "Tell me what you need" },
   },
@@ -123,9 +127,7 @@ export function validateLead(
   }
 
   const business = values.business.trim();
-  if (!business) {
-    errors.business = leadFormCopy.errors.business[lang];
-  } else if (business.length > leadFieldLimits.business) {
+  if (business.length > leadFieldLimits.business) {
     errors.business = leadFormCopy.errors.businessLong[lang];
   }
 
@@ -172,13 +174,14 @@ function trimmedLead(values: LeadValues): LeadValues {
 
 export function buildLeadMessage(values: LeadValues, lang: Lang): string {
   const lead = trimmedLead(values);
+  const business = lead.business || (lang === "en" ? "Not specified" : "No especificado");
   const lines =
     lang === "en"
       ? [
           "Hi Roque, I'd like a free diagnostic for my business.",
           "",
           `Name: ${lead.name}`,
-          `Business or trade: ${lead.business}`,
+          `Business or trade: ${business}`,
           `Contact: ${lead.contact}`,
           `What I need: ${lead.message}`,
         ]
@@ -186,7 +189,7 @@ export function buildLeadMessage(values: LeadValues, lang: Lang): string {
           "Hola Roque, quiero un diagnóstico gratuito para mi negocio.",
           "",
           `Nombre: ${lead.name}`,
-          `Negocio o rubro: ${lead.business}`,
+          `Negocio o rubro: ${business}`,
           `Contacto: ${lead.contact}`,
           `Qué necesito: ${lead.message}`,
         ];
@@ -204,10 +207,11 @@ export function buildLeadWhatsAppUrl(values: LeadValues, lang: Lang): string {
 
 export function buildLeadMailtoUrl(values: LeadValues, lang: Lang): string {
   const lead = trimmedLead(values);
+  const subjectBusiness = lead.business || lead.name;
   const subject =
     lang === "en"
-      ? `Free diagnostic — ${lead.business}`
-      : `Diagnóstico gratuito — ${lead.business}`;
+      ? `Free diagnostic — ${subjectBusiness}`
+      : `Diagnóstico gratuito — ${subjectBusiness}`;
 
   return `mailto:${profile.email}?subject=${encodeURIComponent(
     subject

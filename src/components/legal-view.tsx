@@ -11,13 +11,15 @@ import {
   type LegalSlug,
 } from "@/lib/legal";
 import { LegalLinks } from "@/components/legal-links";
+import { LangToggle } from "@/components/lang-toggle";
 import { IconArrowRight, IconArrowUp } from "@/components/icons";
 
-const waHref = `https://wa.me/${profile.phoneHref.replace(/\D/g, "")}?text=${encodeURIComponent(
-  "Hola Roque, quería hacer una consulta."
-)}`;
-
-function renderBlock(block: LegalBlock, key: number, t: (value: { es: string; en: string }) => string) {
+function renderBlock(
+  block: LegalBlock,
+  key: number,
+  t: (value: { es: string; en: string }) => string,
+  waHref: string
+) {
   switch (block.kind) {
     case "p":
       return <p key={key}>{t(block.text)}</p>;
@@ -98,14 +100,19 @@ function renderBlock(block: LegalBlock, key: number, t: (value: { es: string; en
 }
 
 export function LegalView({ slug }: { slug: LegalSlug }) {
-  const { t, lang, toggle } = useLang();
+  const { t, lang } = useLang();
   const doc = legalDocs[slug];
+  const waHref = `https://wa.me/${profile.phoneHref.replace(/\D/g, "")}?text=${encodeURIComponent(
+    lang === "es"
+      ? "Hola Roque, quería hacer una consulta."
+      : "Hi Roque, I'd like to ask a question."
+  )}`;
 
   return (
     <>
-      <div
+      <header
         id="top"
-        className="mx-auto flex w-full max-w-[92rem] items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
+        className="no-print mx-auto flex w-full max-w-[92rem] flex-wrap items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12"
       >
         <Link
           href="/"
@@ -123,18 +130,11 @@ export function LegalView({ slug }: { slug: LegalSlug }) {
           >
             {t({ es: "Servicios", en: "Services" })}
           </Link>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={t(ui.langToggleLabel)}
-            className="border border-line-2 px-1.5 py-0.5 font-mono text-[0.62rem] tracking-wider text-muted transition-colors hover:border-accent hover:text-accent"
-          >
-            [{lang === "es" ? "ES" : "EN"}]
-          </button>
+          <LangToggle />
         </div>
-      </div>
+      </header>
 
-      <main className="mx-auto w-full max-w-[76rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
+      <main id="main-content" className="mx-auto w-full max-w-[76rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12">
         <p className="mono-xs">{t(doc.eyebrow)}</p>
         <h1 className="display mt-5 max-w-4xl text-[2.4rem] leading-[0.9] sm:text-[4rem]">
           {t(doc.title)}
@@ -191,7 +191,7 @@ export function LegalView({ slug }: { slug: LegalSlug }) {
                 </div>
                 <div className="grid gap-3 text-[0.9rem] leading-relaxed text-muted">
                   {section.blocks.map((block, blockIndex) =>
-                    renderBlock(block, blockIndex, t)
+                    renderBlock(block, blockIndex, t, waHref)
                   )}
                 </div>
               </section>
@@ -200,7 +200,7 @@ export function LegalView({ slug }: { slug: LegalSlug }) {
         </div>
       </main>
 
-      <footer className="mx-auto w-full max-w-[76rem] px-5 pb-12 sm:px-8 lg:px-12">
+      <footer className="no-print mx-auto w-full max-w-[76rem] px-5 pb-12 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-5 border-t border-line pt-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-[0.64rem] text-muted">

@@ -66,8 +66,8 @@ const privacidad: LegalDoc = {
   eyebrow: { es: "Legal · Privacidad", en: "Legal · Privacy" },
   title: { es: "Política de privacidad", en: "Privacy policy" },
   intro: {
-    es: "Esta política explica qué datos personales se tratan cuando visitás este sitio o me escribís, para qué se usan, con quién se comparten y cómo podés ejercer tus derechos. El sitio es estático: no tiene base de datos ni recibe formularios.",
-    en: "This policy explains which personal data is processed when you visit this site or write to me, what it is used for, who it is shared with and how you can exercise your rights. The site is static: it has no database and does not receive form submissions.",
+    es: "Esta política explica qué datos personales se tratan cuando visitás este sitio o me escribís, para qué se usan, con quién se comparten y cómo podés ejercer tus derechos. El sitio es estático: no tiene base de datos y no recibe envíos de formularios en un servidor.",
+    en: "This policy explains which personal data is processed when you visit this site or write to me, what it is used for, who it is shared with and how you can exercise your rights. The site is static: it has no database and does not receive form submissions on a server.",
   },
   sections: [
     {

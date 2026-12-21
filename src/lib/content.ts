@@ -15,6 +15,10 @@ export const profile = {
   } satisfies L,
   email: "junior.rivaset12d1@gmail.com",
   phone: "(54) 11 3793-1152",
+  // PENDIENTE DE CONFIRMAR: WhatsApp en Argentina usa el formato móvil 54911...
+  // Hoy el sitio arma wa.me/541137931152 con este número tal como está en el CV.
+  // Si resulta ser una línea fija o el móvil sin el 9, actualizar acá (y verificar
+  // que tel: siga funcionando). No se cambió a ciegas.
   phoneHref: "+541137931152",
   github: "https://github.com/rockyet12",
   githubHandle: "github.com/rockyet12",
@@ -275,7 +279,8 @@ export const projects: Project[] = [
       { value: "840", label: { es: "tests", en: "tests" } },
       { value: "71", label: { es: "commits", en: "commits" } },
     ],
-    repo: "https://github.com/rockyet12/Burguer-GIU",
+    // Repositorio privado (rockyet12/platform). Se pide el código por email.
+    private: true,
     featured: true,
   },
   {
@@ -319,7 +324,8 @@ export const projects: Project[] = [
       { value: "7", label: { es: "controladores", en: "controllers" } },
       { value: "2", label: { es: "frontends", en: "frontends" } },
     ],
-    repo: "https://github.com/rockyet12/Gunter-Bar",
+    // Repositorio privado (rockyet12/Gunter-Bar). Se pide el código por email.
+    private: true,
     featured: true,
   },
   {
@@ -467,6 +473,7 @@ export type OtherProject = {
   stack: string[];
   repo?: string;
   demo?: string;
+  private?: boolean;
 };
 
 export const otherProjects: OtherProject[] = [
@@ -477,7 +484,8 @@ export const otherProjects: OtherProject[] = [
       en: "Sports e-commerce system in .NET with four layers (Domain, Application, Infrastructure, Presentation), 21 domain entities and EF Core migrations. Built for the Informatics Olympiad.",
     },
     stack: [".NET", "C#", "Clean Architecture", "EF Core", "SQL Server"],
-    repo: "https://github.com/rockyet12/Olimpiada-inet",
+    // Repositorio privado (rockyet12/Olimpiada-inet). Se pide el código por email.
+    private: true,
   },
   {
     name: "Proyecto-LOG",
@@ -939,6 +947,7 @@ export const ui = {
   ctaWork: { es: "Ver proyectos", en: "See projects" },
   ctaServices: { es: "Ver servicios", en: "See services" },
   ctaCv: { es: "Descargar CV (PDF)", en: "Download CV (PDF)" },
+  ctaCvView: { es: "Ver CV", en: "View CV" },
   ctaContact: { es: "Hablemos", en: "Get in touch" },
   aboutLabel: { es: "Sobre mí", en: "About" },
   servicesLabel: { es: "Servicios", en: "Services" },

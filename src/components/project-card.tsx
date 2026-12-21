@@ -92,7 +92,10 @@ export function ProjectCard({
         <div className="grid grid-cols-12">
           <div className="relative col-span-12 sm:col-span-5 lg:col-span-4">
             <div className="relative h-full overflow-hidden">
-              <div className="pointer-events-none absolute inset-0 [&>div]:h-full [&>div]:rounded-none [&>div]:border-0 group-hover:[&_[data-draw]]:text-fig">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 [&>div]:h-full [&>div]:rounded-none [&>div]:border-0 group-hover:[&_[data-draw]]:text-fig"
+              >
                 <ProjectArt slug={project.slug} />
               </div>
               <span className="pointer-events-none absolute top-3 left-3 z-10 flex items-center gap-1.5 border border-line-2 bg-ink/80 px-2 py-1 font-mono text-[0.56rem] tracking-[0.12em] text-muted backdrop-blur-sm">
@@ -199,7 +202,10 @@ export function ProjectCard({
           >
             <div className="relative z-10 flex min-h-0 flex-1 flex-col">
               <div className="relative shrink-0 overflow-hidden border-b border-line/80">
-                <div className="pointer-events-none absolute inset-0 hidden opacity-[0.32] sm:block">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 hidden opacity-[0.32] sm:block"
+                >
                   <div className="h-full [&>div]:h-full [&>div]:rounded-none [&>div]:border-0">
                     <ProjectArt slug={project.slug} />
                   </div>

@@ -3,14 +3,15 @@
 import { useState } from "react";
 import { useLang } from "@/components/lang-provider";
 import { OtherProjectArt } from "@/components/illustrations";
-import { IconArrowRight, IconExternal, IconGithub } from "@/components/icons";
-import type { OtherProject } from "@/lib/content";
+import { IconArrowRight, IconExternal, IconGithub, IconMail } from "@/components/icons";
+import { profile, type OtherProject } from "@/lib/content";
 
 const copy = {
   open: { es: "Ver detalle", en: "View detail" },
   close: { es: "Cerrar", en: "Collapse" },
   repo: { es: "Ir al repositorio", en: "Go to repository" },
   demo: { es: "Abrir demo", en: "Open live demo" },
+  private: { es: "Pedir el código", en: "Request the code" },
   noRepo: { es: "Sin repositorio público", en: "No public repository" },
 };
 
@@ -68,7 +69,9 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
         aria-label={t(open ? copy.close : copy.open)}
         className="mt-3 block w-full cursor-pointer text-left"
       >
-        <OtherProjectArt name={project.name} />
+        <span aria-hidden="true" className="block">
+          <OtherProjectArt name={project.name} />
+        </span>
       </button>
 
       <p
@@ -99,7 +102,17 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              {project.repo ? (
+              {project.private ? (
+                <a
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                    project.name
+                  )}`}
+                  className="inline-flex items-center gap-1.5 bg-fg px-3 py-2 font-mono text-[0.64rem] tracking-[0.04em] text-ink transition-opacity hover:opacity-85"
+                >
+                  <IconMail width={12} height={12} />
+                  {t(copy.private)}
+                </a>
+              ) : project.repo ? (
                 <a
                   href={project.repo}
                   target="_blank"

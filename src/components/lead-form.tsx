@@ -70,6 +70,7 @@ export function LeadForm({
 
   const idFor = (field: LeadField) => `${baseId}-${field}`;
   const errorIdFor = (field: LeadField) => `${baseId}-${field}-error`;
+  const businessHelpId = `${baseId}-business-help`;
   const titleId = `${baseId}-title`;
 
   const setField = (field: LeadField, value: string) => {
@@ -192,16 +193,25 @@ export function LeadForm({
               name="business"
               type="text"
               autoComplete="organization"
-              required
               maxLength={leadFieldLimits.business}
               value={values.business}
               onChange={(event) => setField("business", event.target.value)}
               onBlur={markTouched("business")}
               aria-invalid={Boolean(errorFor("business"))}
-              aria-describedby={errorFor("business") ? errorIdFor("business") : undefined}
+              aria-describedby={
+                errorFor("business")
+                  ? `${businessHelpId} ${errorIdFor("business")}`
+                  : businessHelpId
+              }
               placeholder={t(leadFormCopy.placeholders.business)}
               className={`mt-2 ${inputClass("business")}`}
             />
+            <p
+              id={businessHelpId}
+              className="mt-1.5 font-mono text-[0.64rem] leading-relaxed text-muted/85"
+            >
+              {t(leadFormCopy.businessHelp)}
+            </p>
             {renderError("business")}
           </div>
         </div>
