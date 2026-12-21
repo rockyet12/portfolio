@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/components/lang-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ProfileDialogProvider } from "@/components/profile-dialog";
+import { SkipLink } from "@/components/skip-link";
 import { profile, socials } from "@/lib/content";
+import { OG_IMAGE, SITE_NAME, getSiteUrl, siteAsset, siteUrl } from "@/lib/seo";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Instrument Serif se usa en los números de las ilustraciones (--font-instrument).
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -17,6 +28,7 @@ const description =
   "Desarrollador full stack y docente en Buenos Aires. Backend con C# y .NET, frontend con React y Next.js, Clean Architecture, pruebas automatizadas e IA aplicada al desarrollo.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(new URL(getSiteUrl()).origin),
   title,
   description,
   applicationName: "Roque J. Rivas — Portfolio",
@@ -42,15 +54,33 @@ export const metadata: Metadata = {
     "portafolio",
   ],
   creator: profile.name,
+  alternates: {
+    canonical: siteUrl("/"),
+  },
   openGraph: {
     type: "website",
+    url: siteUrl("/"),
     title,
     description,
-    siteName: profile.name,
+    siteName: SITE_NAME,
     locale: "es_AR",
-    alternateLocale: "en_US",
+    alternateLocale: ["en_US"],
+    images: [
+      {
+        url: siteAsset(OG_IMAGE.path),
+        width: OG_IMAGE.width,
+        height: OG_IMAGE.height,
+        alt: OG_IMAGE.alt,
+        type: OG_IMAGE.type,
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: siteAsset(OG_IMAGE.path), alt: OG_IMAGE.alt }],
+  },
   robots: { index: true, follow: true },
   referrer: "strict-origin-when-cross-origin",
 };
@@ -105,6 +135,10 @@ const contentSecurityPolicy = [
   "form-action 'self'",
 ].join("; ");
 
+// Fija el idioma guardado antes del primer pintado para que <html lang> y el
+// texto no salten de español a inglés cuando la preferencia es EN.
+const langInitScript = `(function(){try{var s=localStorage.getItem("portfolio-lang");var l=s==="es"||s==="en"?s:(navigator.language&&navigator.language.toLowerCase().indexOf("es")!==0?"en":"es");document.documentElement.lang=l;document.documentElement.dataset.lang=l;}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -113,7 +147,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={geistMono.variable}
+      className={`${geistMono.variable} ${GeistSans.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -123,6 +157,7 @@ export default function RootLayout({
             content={contentSecurityPolicy}
           />
         )}
+        <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body>
         <div className="grid-bg" aria-hidden="true" />
@@ -131,6 +166,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LangProvider>
+          <SkipLink />
           <ProfileDialogProvider>
             <SmoothScroll>{children}</SmoothScroll>
           </ProfileDialogProvider>

@@ -6,6 +6,7 @@ import {
   niches,
   type NicheSlug,
 } from "@/lib/niches";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -26,17 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const niche = resolveNiche(rubro);
   if (!niche) return {};
 
-  return {
+  return pageMetadata({
     title: niche.metaTitle,
     description: niche.metaDescription,
+    path: `/servicios/${niche.slug}/`,
     keywords: niche.keywords,
-    openGraph: {
-      type: "website",
-      title: niche.metaTitle,
-      description: niche.metaDescription,
-      locale: "es_AR",
-    },
-  };
+  });
 }
 
 export default async function RubroPage({ params }: Props) {

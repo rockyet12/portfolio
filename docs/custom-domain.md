@@ -131,8 +131,12 @@ publicar en `/portfolio` automáticamente, sin tocar nada más.
 
 ## Estado actual del código
 
-- `next.config.ts`: compila con `basePath` salvo que `CUSTOM_DOMAIN=true`.
+- `next.config.ts`: compila con `basePath` salvo que `CUSTOM_DOMAIN=true`; expone
+  `NEXT_PUBLIC_BASE_PATH` para enlazar assets de `/public` (CV en PDF).
 - `deploy.yml`: detecta `CNAME`, exporta `CUSTOM_DOMAIN`, y lo copia al artefacto.
+- `src/lib/seo.ts`: la URL canónica sale de `SITE_URL`, si no del `CNAME` cuando
+  `CUSTOM_DOMAIN=true`, y si no de `https://rockyet12.github.io/portfolio`. Con eso se
+  generan `canonical`, `og:url`, `og:image`, `out/robots.txt` y `out/sitemap.xml`.
 - Ambos caminos verificados: sin dominio los assets van a `/portfolio/...`;
   con dominio van a la raíz `/...`.
 

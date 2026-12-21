@@ -1,6 +1,6 @@
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
-import { CodeLab } from "@/components/code-lab";
+import { LazyCodeLab } from "@/components/lazy-code-lab";
 import { ProblemSolving } from "@/components/problem-solving";
 import {
   About,
@@ -17,14 +17,14 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="pt-16 lg:pt-[4.5rem]">
+      <main id="main-content" className="pt-16 lg:pt-[4.5rem]">
         <Hero />
         <About />
         <Services />
         <ProblemSolving />
         <Work />
         <Stack />
-        <CodeLab />
+        <LazyCodeLab />
         <Teaching />
         <Availability />
         <Contact />
