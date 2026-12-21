@@ -13,7 +13,7 @@ export const profile = {
     es: "Buenos Aires, Argentina · Remoto",
     en: "Buenos Aires, Argentina · Remote",
   } satisfies L,
-  email: "junior.rivaset12d1@gmail.com",
+  email: "rocky.tech7777@gmail.com",
   phone: "(54) 11 3793-1152",
   // PENDIENTE DE CONFIRMAR: WhatsApp en Argentina usa el formato móvil 54911...
   // Hoy el sitio arma wa.me/541137931152 con este número tal como está en el CV.
