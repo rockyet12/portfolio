@@ -128,7 +128,7 @@ Si tu agenda ya duplicó un turno alguna vez, escribime y lo revisamos.
 - **CTA:** "Si tu agenda ya duplicó un turno alguna vez, escribime y lo revisamos."
 - **Primer comentario:** "Detalle de servicios: https://rockyet12.github.io/portfolio/servicios"
 - **Hashtags:** #turnosonline #basesdedatos #desarrollodesoftware #pymes
-- **Respaldo:** `Proyectos/web/Peluqueria/README.md` (multi-teancy, índice único, 129 tests, reglas de negocio).
+- **Respaldo:** `Proyectos/web/Peluqueria/README.md` (multi-tenant, índice único, 129 tests, reglas de negocio).
 
 ---
 
