@@ -1,8 +1,7 @@
 # Estrategia de contenido — Instagram y LinkedIn
 
-> **Cifras vigentes (2026-12-11):** GiuCrew 840 tests, JobHunter 358, RepoLens 39.
-> Este documento es anterior a esa corrida y puede citar números viejos; para publicar,
-> usá `docs/linkedin-posts.md`.
+> **Cifras vigentes (2026-12-24):** GiuCrew 840 tests, JobHunter 358, RepoLens 39.
+> Para publicar, usá `docs/linkedin-posts.md`.
 
 Objetivo: conseguir clientes de desarrollo (freelance) y, en paralelo, visibilidad para un puesto remoto.
 Este documento no es teoría: cada pieza se apoya en un proyecto y unas métricas que ya existen y se pueden verificar.
@@ -69,7 +68,7 @@ Cada una sale de algo que ya pasó en tus repos. No hay que inventar nada.
 | --- | --- | --- | --- |
 | 1 | Carrusel | El bug del `BindingFlags` en Giu's Crew | "Un test pasaba y no probaba nada. El flag ignoraba el método estático." |
 | 2 | Reel | Recorrido del portafolio en 30 s | "Este es mi portafolio. Lo hice yo, del diseño al deploy." |
-| 3 | Captura | 277 tests en verde | "277 tests. Los corrí antes de decir que funcionaba." |
+| 3 | Captura | 840 tests en verde | "840 tests. Los corrí antes de decir que funcionaba." |
 | 4 | Carrusel | Patrón Result explicado simple | "Dejé de usar excepciones para todo. Esto es lo que hice." |
 | 5 | Reel | RepoLens auditando un repo | "Pego una URL y me dice en 3 segundos qué le falta al repo." |
 | 6 | Carrusel | Clean Architecture sin humo | "Qué capa va dónde, y por qué el dominio no conoce la base." |
@@ -84,7 +83,7 @@ Cada una sale de algo que ya pasó en tus repos. No hay que inventar nada.
 
 ### Perfil (en este orden)
 1. **Titular:** `Desarrollador Full Stack (.NET + React) · Arreglo y construyo sistemas que otros dejaron a medias · Remoto`
-2. **Acerca de:** las tres primeras líneas son lo único que se ve sin "ver más". Poné ahí el posicionamiento y un número real: "713 tests en verde en mi último proyecto".
+2. **Acerca de:** las tres primeras líneas son lo único que se ve sin "ver más". Poné ahí el posicionamiento y un número real: "840 tests en verde en mi último proyecto".
 3. **Destacado:** el portafolio (https://rockyet12.github.io/portfolio/) y RepoLens (tu pieza más fuerte, con CI pública).
 4. **Experiencia:** los tres puestos reales. En docencia, poné el número: 120+ materiales.
 5. **Habilidades:** solo las que podés defender. C# , .NET, ASP.NET Core, EF Core, React, TypeScript, PostgreSQL, Docker, xUnit.
@@ -112,7 +111,7 @@ y me especializo en tomar proyectos que ya existen y dejarlos andando:
 bugs, tests, documentación.
 
 Lo último que publiqué fue RepoLens: una herramienta que audita repos de
-GitHub con un score determinístico. 38 tests y CI en verde, público:
+GitHub con un score determinístico. 39 tests y CI en verde, público:
 github.com/rockyet12/RepoLens
 
 Si tenés algo pendiente, te puedo dar un diagnóstico en una llamada de 20
@@ -140,4 +139,4 @@ El error más común es empezar publicando y nunca mandar mensajes. Publicar con
 ## Notas de verificación
 
 - No pude leer tu Instagram: requiere sesión y bloquea el acceso automatizado. Las recomendaciones de la sección 2 son de formato y estrategia, no un diagnóstico de lo que ya publicaste. Cuando quieras, mirá tu propio perfil y ajustamos.
-- Todas las cifras citadas (38 tests de RepoLens, 277 de Giu's Crew, 120+ materiales, 21→0 violaciones de accesibilidad) se verificaron ejecutando los tests y los audits, no leyendo el README.
+- Todas las cifras citadas (39 tests de RepoLens, 840 de Giu's Crew, 120+ materiales, 21→0 violaciones de accesibilidad) se verificaron ejecutando los tests y los audits, no leyendo el README.
