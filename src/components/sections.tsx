@@ -27,6 +27,7 @@ import {
   IconArrowRight,
   IconArrowUp,
   IconGithub,
+  IconGamepad,
   IconInstagram,
   IconLinkedin,
   IconMail,
@@ -36,6 +37,7 @@ const socialIcon = {
   github: IconGithub,
   linkedin: IconLinkedin,
   instagram: IconInstagram,
+  games: IconGamepad,
 } as const;
 
 function SectionHead({

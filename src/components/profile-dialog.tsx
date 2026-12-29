@@ -30,6 +30,7 @@ import {
   IconCheck,
   IconExternal,
   IconGithub,
+  IconGamepad,
   IconInstagram,
   IconLinkedin,
   IconMail,
@@ -39,6 +40,7 @@ const socialIcon = {
   github: IconGithub,
   linkedin: IconLinkedin,
   instagram: IconInstagram,
+  games: IconGamepad,
 } as const;
 
 const copy = {

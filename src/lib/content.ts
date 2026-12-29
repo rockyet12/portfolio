@@ -24,10 +24,11 @@ export const profile = {
   githubHandle: "github.com/rockyet12",
   linkedin: "https://www.linkedin.com/in/roque-rivas-777-rg",
   instagram: "https://www.instagram.com/rocky.tech777",
+  games: "https://rockyet12.github.io/rockyet-games/",
 };
 
 export type SocialLink = {
-  key: "github" | "linkedin" | "instagram";
+  key: "github" | "linkedin" | "instagram" | "games";
   label: string;
   href: string;
   handle?: string;
@@ -37,6 +38,7 @@ const allSocials: SocialLink[] = [
   { key: "github", label: "GitHub", href: profile.github, handle: "rockyet12" },
   { key: "linkedin", label: "LinkedIn", href: profile.linkedin, handle: "LinkedIn" },
   { key: "instagram", label: "Instagram", href: profile.instagram, handle: "@rocky.tech777" },
+  { key: "games", label: "Rockyet Games", href: profile.games, handle: "Rockyet Games" },
 ];
 
 export const socials: SocialLink[] = allSocials.filter((s) => Boolean(s.href));
@@ -477,6 +479,17 @@ export type OtherProject = {
 };
 
 export const otherProjects: OtherProject[] = [
+  {
+    name: "Fling Ranch",
+    description: {
+      es: "Mi juego en desarrollo para Roblox: lanzás bestias y la distancia decide su rareza. La web de Rockyet Games tiene novedades y una mini demo jugable.",
+      en: "My game in development for Roblox: you fling beasts and distance decides their rarity. The Rockyet Games site (in Spanish) has news and a playable mini demo.",
+    },
+    stack: ["Roblox", "Luau", "JavaScript", "Canvas"],
+    // El repo público es el de la web; el del juego es privado.
+    repo: "https://github.com/rockyet12/rockyet-games",
+    demo: "https://rockyet12.github.io/rockyet-games/games/fling-ranch/",
+  },
   {
     name: "SportStyle",
     description: {

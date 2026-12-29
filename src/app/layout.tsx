@@ -98,7 +98,7 @@ const jsonLd = {
   email: profile.email,
   jobTitle: "Desarrollador Full Stack & Docente",
   url: profile.github,
-  sameAs: socials.map((s) => s.href),
+  sameAs: socials.filter((s) => s.key !== "games").map((s) => s.href),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",

@@ -10,6 +10,7 @@ import { Phone } from "@/components/phone";
 import {
   IconArrowRight,
   IconGithub,
+  IconGamepad,
   IconInstagram,
   IconLinkedin,
 } from "@/components/icons";
@@ -18,6 +19,7 @@ const socialIcon = {
   github: IconGithub,
   linkedin: IconLinkedin,
   instagram: IconInstagram,
+  games: IconGamepad,
 } as const;
 
 export function Hero() {

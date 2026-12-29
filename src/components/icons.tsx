@@ -155,6 +155,15 @@ export function IconInstagram(props: IconProps) {
   );
 }
 
+export function IconGamepad(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="2" y="6" width="20" height="12" rx="6" />
+      <path d="M6 12h4M8 10v4M15.5 13.5h.01M18 10.5h.01" />
+    </svg>
+  );
+}
+
 export function IconSpark(props: IconProps) {
   return (
     <svg {...base} {...props}>

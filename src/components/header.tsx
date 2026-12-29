@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useLang } from "@/components/lang-provider";
 import { LangToggle } from "@/components/lang-toggle";
 import { nav, socials, profile } from "@/lib/content";
-import { IconGithub, IconInstagram, IconLinkedin } from "@/components/icons";
+import { IconGithub, IconGamepad, IconInstagram, IconLinkedin } from "@/components/icons";
 
 const socialIcon = {
   github: IconGithub,
   linkedin: IconLinkedin,
   instagram: IconInstagram,
+  games: IconGamepad,
 } as const;
 
 const items = [

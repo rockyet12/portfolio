@@ -1805,7 +1805,30 @@ function CineArt() {
   );
 }
 
+function FlingRanchArt() {
+  const { t } = useLang();
+  return (
+    <Thumb fig="FIG. 12" caption={t({ es: "Roblox · en desarrollo", en: "Roblox · in development" })}>
+      <path data-draw pathLength={1} d="M56 188Q180 -20 330 188" fill="none" stroke="currentColor" strokeWidth={1.4} className="text-fig/70" />
+      <path data-draw pathLength={1} d="M30 192h340" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+      <g data-pop>
+        {[110, 165, 220, 275, 330].map((x) => (
+          <path key={x} d={`M${x} 192v-8`} stroke="currentColor" strokeWidth={1.2} className="text-line-2" />
+        ))}
+        <path d="M44 192l12-18 12 18z" fill="#1a1026" stroke="currentColor" strokeWidth={1} className="text-line-2" />
+      </g>
+      <g data-pop>
+        <path d="M176 72l-5-15 14 7M212 72l5-15-14 7" className="fill-fig" />
+        <circle cx="194" cy="82" r="22" className="fill-fig" />
+        <circle cx="187" cy="79" r="3" fill="#07060a" />
+        <circle cx="202" cy="79" r="3" fill="#07060a" />
+      </g>
+    </Thumb>
+  );
+}
+
 const otherArt: Record<string, () => ReactNode> = {
+  "Fling Ranch": FlingRanchArt,
   "Tienda don Pedro": TiendaArt,
   "Vida Agua": VidaAguaArt,
   Inventario: InventarioArt,
