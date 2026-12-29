@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLang } from "@/components/lang-provider";
 import { OtherProjectArt } from "@/components/illustrations";
-import { IconArrowRight, IconExternal, IconGithub, IconMail } from "@/components/icons";
+import { IconArrowRight, IconExternal, IconGithub, IconInstagram, IconMail } from "@/components/icons";
 import { profile, type OtherProject } from "@/lib/content";
 
 const copy = {
@@ -138,6 +138,17 @@ export function OtherProjectCard({ project }: { project: OtherProject }) {
                 >
                   <IconExternal width={12} height={12} />
                   {t(copy.demo)}
+                </a>
+              )}
+              {project.instagram && (
+                <a
+                  href={project.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-line-2 px-3 py-2 font-mono text-[0.64rem] tracking-[0.04em] text-fg transition-colors hover:border-accent hover:text-accent"
+                >
+                  <IconInstagram width={12} height={12} />
+                  Instagram
                 </a>
               )}
             </div>

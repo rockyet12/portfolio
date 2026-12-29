@@ -475,6 +475,7 @@ export type OtherProject = {
   stack: string[];
   repo?: string;
   demo?: string;
+  instagram?: string;
   private?: boolean;
 };
 
@@ -489,6 +490,7 @@ export const otherProjects: OtherProject[] = [
     // El repo público es el de la web; el del juego es privado.
     repo: "https://github.com/rockyet12/rockyet-games",
     demo: "https://rockyet12.github.io/rockyet-games/games/fling-ranch/",
+    instagram: "https://www.instagram.com/rocky.games7777/",
   },
   {
     name: "SportStyle",
