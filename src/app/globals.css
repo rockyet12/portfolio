@@ -237,6 +237,61 @@
     box-shadow: 0 0 0 0 var(--color-neon);
   }
 
+  /* Celular con una captura real adentro */
+  .phone {
+    overflow: hidden;
+    border: 8px solid #211a2d;
+    border-radius: 2.4rem;
+    background: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-line-2), 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+  }
+
+  .hero-stage {
+    position: relative;
+    height: 26rem;
+    background: radial-gradient(closest-side, rgba(140, 255, 63, 0.2), transparent);
+  }
+
+  .hero-phone-back,
+  .hero-phone-front {
+    position: absolute;
+    width: min(54%, 19rem);
+  }
+
+  .hero-phone-back {
+    top: 0;
+    right: 0;
+  }
+
+  .hero-phone-front {
+    top: 3.5rem;
+    left: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .hero-stage {
+      height: 34rem;
+      width: min(100%, 40rem);
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-stage {
+      height: 100%;
+      min-height: 41rem;
+    }
+
+    .hero-phone-back {
+      top: 3rem;
+    }
+
+    .hero-phone-front {
+      top: 8rem;
+      left: 2%;
+    }
+  }
+
   .link-underline {
     position: relative;
     display: inline-block;

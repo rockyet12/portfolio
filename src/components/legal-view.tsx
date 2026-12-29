@@ -147,7 +147,7 @@ export function LegalView({ slug }: { slug: LegalSlug }) {
         </p>
 
         <nav
-          aria-label={t({ es: "Documentos legales", en: "Legal documents" })}
+          aria-label={t({ es: "Páginas legales", en: "Legal pages" })}
           className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-4"
         >
           {legalNav.map((item) => {

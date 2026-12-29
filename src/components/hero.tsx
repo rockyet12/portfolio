@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { useLang } from "@/components/lang-provider";
-import { profile, ui, socials, projects, otherProjects, type L } from "@/lib/content";
+import { ui, socials } from "@/lib/content";
 import { cvPdfHref } from "@/lib/site";
+import { Phone } from "@/components/phone";
 import {
   IconArrowRight,
   IconGithub,
@@ -19,30 +20,9 @@ const socialIcon = {
   instagram: IconInstagram,
 } as const;
 
-const boot: L[] = [
-  { es: "roque@dev ~ % ./init_portfolio.sh", en: "roque@dev ~ % ./init_portfolio.sh" },
-  { es: "cargando perfil ....... ok", en: "loading profile ....... ok" },
-  { es: "cargando proyectos .... ok", en: "loading projects .... ok" },
-  { es: "cargando tests ........ 840 verdes", en: "loading tests ........ 840 green" },
-  { es: "listo.", en: "ready." },
-];
-
 export function Hero() {
   const { t, lang } = useLang();
   const root = useRef<HTMLDivElement | null>(null);
-  const [lines, setLines] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const id = window.setTimeout(() => setLines(boot.length), 0);
-      return () => window.clearTimeout(id);
-    }
-    const timers: number[] = [];
-    boot.forEach((_, i) => {
-      timers.push(window.setTimeout(() => setLines(i + 1), 120 + i * 170));
-    });
-    return () => timers.forEach(clearTimeout);
-  }, [lang]);
 
   useEffect(() => {
     const el = root.current;
@@ -65,29 +45,25 @@ export function Hero() {
         ease: "expo.out",
         delay: 0.5,
       });
+      gsap.from("[data-phone]", {
+        opacity: 0,
+        y: 90,
+        duration: 1.1,
+        stagger: 0.12,
+        ease: "expo.out",
+        delay: 0.25,
+      });
     }, el);
 
     return () => ctx.revert();
   }, [lang]);
 
   return (
-    <section id="top" className="relative border-b border-line">
-      <div className="mx-auto w-full max-w-[100rem] px-4 sm:px-6">
-        {/* Barra superior tipo ventana de terminal */}
-        <div className="flex items-center justify-between gap-3 border-b border-line py-2.5">
-          <span className="mono-xs">
-            <span className="text-accent">●</span> {t(profile.location)}
-          </span>
-          <span className="mono-xs hidden sm:inline">
-            {t(ui.heroKicker)}
-          </span>
-          <span className="mono-xs tabular-nums">[ 01 / 08 ]</span>
-        </div>
-
-        <div ref={root} className="grid grid-cols-1 gap-0 sm:grid-cols-[minmax(0,1fr)_min(340px,38%)] sm:gap-6">
-          {/* Columna izquierda: titular */}
-          <div className="border-line py-8 sm:border-r sm:pr-6 sm:py-10 lg:py-14 lg:pr-10">
-            <h1 className="display text-[13vw] leading-[0.86] sm:text-[7vw] md:text-[7.4vw] lg:text-[min(7.4vw,6.5rem)]">
+    <section id="top" className="relative overflow-hidden border-b border-line">
+      <div className="mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12">
+        <div ref={root} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="pt-10 pb-10 sm:pt-16 lg:self-center lg:py-20">
+            <h1 className="display text-[11.2vw] leading-[0.88] sm:text-[10vw] lg:text-[min(5.3vw,5.3rem)]">
               <span className="block overflow-hidden pb-[0.03em]">
                 <span data-title-line className="block will-change-transform">
                   {t({ es: "Construyo", en: "I build" })}
@@ -108,6 +84,13 @@ export function Hero() {
                 </span>
               </span>
             </h1>
+
+            <p
+              data-fade
+              className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-[1.15rem]"
+            >
+              {t(ui.heroSub)}
+            </p>
 
             <div
               data-fade
@@ -147,73 +130,31 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Columna derecha: consola de arranque */}
-          <div className="py-8 sm:py-10 lg:py-14 lg:pl-10">
-            <div className="box p-4">
-              <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5" aria-hidden="true">
-                <span className="size-2 border border-line-2" />
-                <span className="size-2 border border-line-2" />
-                <span className="size-2 border border-accent bg-accent" />
-                <span className="ml-auto font-mono text-[0.6rem] text-muted">
-                  zsh — 80x24
-                </span>
-              </div>
-
-              <div className="space-y-1 font-mono text-[0.72rem] leading-relaxed">
-                {boot.slice(0, lines).map((line, i) => (
-                  <p
-                    key={i}
-                    className={
-                      i === boot.length - 1
-                        ? "text-accent"
-                        : i === 0
-                          ? "text-fg"
-                          : "text-muted"
-                    }
-                  >
-                    {t(line)}
-                  </p>
-                ))}
-                {lines >= boot.length && (
-                  <p className="flex items-center gap-1.5 text-fg">
-                    <span className="text-accent">$</span>
-                    <span className="caret" aria-hidden="true" />
-                  </p>
-                )}
-              </div>
+          {/* Turnero real: lo que ve el cliente y lo que ve el local */}
+          <div className="hero-stage">
+            <div data-phone className="hero-phone-back">
+              <Phone
+                src="/turnero/panel.webp"
+                alt={t({
+                  es: "Panel de una barbería con los turnos del día",
+                  en: "Barbershop panel with the day's bookings",
+                })}
+                width={720}
+                height={1284}
+                priority
+              />
             </div>
-
-            <p
-              data-fade
-              className="mt-5 border-l-2 border-accent pl-3 font-mono text-[0.78rem] leading-relaxed text-muted"
-            >
-              {t(ui.heroSub)}
-            </p>
-
-            <div
-              data-fade
-              className="mt-5 grid grid-cols-3 border border-line"
-            >
-              {[
-                { v: "840", l: { es: "tests", en: "tests" } },
-                {
-                  v: String(projects.length + otherProjects.length),
-                  l: { es: "proyectos", en: "projects" },
-                },
-                { v: "6+", l: { es: "años", en: "years" } },
-              ].map((stat, i) => (
-                <div
-                  key={stat.v}
-                  className={`px-3 py-2.5 ${i < 2 ? "border-r border-line" : ""}`}
-                >
-                  <div className="font-mono text-[1.1rem] leading-none font-bold text-accent tabular-nums">
-                    {stat.v}
-                  </div>
-                  <div className="mt-1 font-mono text-[0.56rem] tracking-[0.1em] text-muted uppercase">
-                    {t(stat.l)}
-                  </div>
-                </div>
-              ))}
+            <div data-phone className="hero-phone-front">
+              <Phone
+                src="/turnero/horario.webp"
+                alt={t({
+                  es: "Pantalla para elegir el horario del turno",
+                  en: "Screen to pick a booking time",
+                })}
+                width={720}
+                height={1476}
+                priority
+              />
             </div>
           </div>
         </div>

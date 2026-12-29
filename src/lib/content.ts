@@ -941,8 +941,8 @@ export const ui = {
   heroTitleA: { es: "Listo para sumar", en: "Ready to join" },
   heroTitleB: { es: "a tu equipo.", en: "your team." },
   heroSub: {
-    es: "Construyo backend .NET y frontends React que aguantan producción. Trabajo 100% remoto, con entregas claras y plazos que se cumplen. Si tenés un sistema que arreglar o uno nuevo que sacar adelante, hablemos.",
-    en: "I build .NET backends and React frontends that hold up in production. Fully remote, with clear deliverables and deadlines that are met. If you have a system to fix or a new one to ship, let's talk.",
+    es: "Turnos, pedidos y sistemas a medida para negocios, con .NET y React. También arreglo los que otro dejó a medias.",
+    en: "Booking, ordering and custom systems for businesses, built with .NET and React. I also fix the ones someone else left half-done.",
   },
   ctaWork: { es: "Ver proyectos", en: "See projects" },
   ctaServices: { es: "Ver servicios", en: "See services" },

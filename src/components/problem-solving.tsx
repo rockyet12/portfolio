@@ -139,7 +139,7 @@ export function ProblemSolving() {
                 </p>
               </div>
               <div className="border-l-2 border-neon pl-3">
-                <p className="font-mono text-[0.58rem] tracking-[0.14em] uppercase" style={{ color: "var(--color-neon)" }}>
+                <p className="font-mono text-[0.58rem] tracking-[0.14em] uppercase" style={{ color: "#e08abb" }}>
                   {t({ es: "Qué me costó", en: "What it cost me" })}
                 </p>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
