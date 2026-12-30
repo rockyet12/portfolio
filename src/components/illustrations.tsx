@@ -1828,7 +1828,7 @@ function FlingRanchArt() {
 }
 
 const otherArt: Record<string, () => ReactNode> = {
-  "Fling Ranch": FlingRanchArt,
+  "Rancho Salvaje": FlingRanchArt,
   "Tienda don Pedro": TiendaArt,
   "Vida Agua": VidaAguaArt,
   Inventario: InventarioArt,

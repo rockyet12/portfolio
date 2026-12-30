@@ -481,7 +481,7 @@ export type OtherProject = {
 
 export const otherProjects: OtherProject[] = [
   {
-    name: "Fling Ranch",
+    name: "Rancho Salvaje",
     description: {
       es: "Mi juego en desarrollo para Roblox: lanzás bestias y la distancia decide su rareza. La web de Rockyet Games tiene novedades y una mini demo jugable.",
       en: "My game in development for Roblox: you fling beasts and distance decides their rarity. The Rockyet Games site (in Spanish) has news and a playable mini demo.",
